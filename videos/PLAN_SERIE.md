@@ -19,14 +19,16 @@ Los tres primeros usan el motor y las reglas de `why-not-now-2027/PROPUESTA.md`.
 - Por qué engancha: es una competencia, el espectador elige a uno y espera el final.
 
 ## Video 1: LAST PLACE (carrera, ~60–70 s)
-Coche y circuito inventados, sin logos ni nombres reales.
-1. Cabina en primera persona, va P1. Lluvia, volante, manos, espejos.
-2. Lo pasan rivales con nombre: DOUBT, FEAR, PRESSURE. P1 → P4 → P11 → P20. El motor se apaga, la cámara sale a la vista lateral que parece 2D.
-3. Sin música. Recuerdos cálidos: carro de cartón; el papá vende su carro y se va a pie; la mamá cose el traje de noche; duermen en la camioneta junto a la pista.
-4. Dentro del casco, una nota: "God is with you. — Mom". Radio del papá: "WE'RE STILL HERE, SON."
-5. Vuelve el beat en el primer cuadro en que ya acelera. Pasa a PRESSURE, FEAR y DOUBT; cada nombre se rompe.
-6. Última curva, meta, P1. No levanta el trofeo: se lo da a su papá.
-7. Cierre: el niño del carro de cartón, los papás empujándolo. "THEY NEVER LET YOU QUIT. DON'T START NOW."
+Pedido: que se entienda al instante que es Fórmula 1, lo más parecido posible, y con el momento de McQueen cuando el carro futurista lo pasa mientras va ganando.
+Aspecto F1: monoplaza con halo, alerones y ruedas descubiertas; volante con pantalla y luces de cambio; semáforo de 5 luces rojas; pianos rojos y blancos; pits; torre de posiciones P1–P20; radio con el ingeniero; chispas y lluvia. Sin el logo oficial ni escuderías reales; carros y personajes propios, no los de la película.
+1. Cinco luces rojas, se apagan. Cabina en primera persona, va P1 y va ganando.
+2. En el espejo aparece un carro negro futurista, silencioso, con luces azules: su nombre es TOO LATE. Se le pone al lado, lo mira y lo pasa sin esfuerzo. La cámara sale a la vista lateral que parece 2D.
+3. Se desespera y fuerza el carro: DOUBT, FEAR y PRESSURE también lo pasan. P1 → P4 → P11. Pierde el control, trompo en cámara lenta, queda parado. P20. Se corta la música.
+4. Sin música. Recuerdos cálidos: carro de cartón; el papá vende su carro y se va a pie; la mamá cose el traje de noche; duermen en la camioneta junto a la pista.
+5. Dentro del casco, una nota: "God is with you. — Mom". Radio del papá: "WE'RE STILL HERE, SON." Enciende el motor.
+6. Vuelve el beat en el primer cuadro en que ya acelera. Pasa a PRESSURE, FEAR y DOUBT; cada nombre se rompe.
+7. Última vuelta, rueda a rueda con TOO LATE. Lo pasa en la última curva. Meta, P1. Le da el trofeo a su papá.
+8. Cierre: el niño del carro de cartón, los papás empujándolo. "THEY NEVER LET YOU QUIT. DON'T START NOW."
 
 ## Video 2: WHO REACHES THE TOP? (roles, ~35–40 s)
 Cinco cuerdas paralelas en una montaña, contador de días: MOTIVATION, TALENT, EGO, DISCIPLINE, FAITH.
