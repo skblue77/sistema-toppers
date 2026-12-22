@@ -92,7 +92,7 @@ const cuerpoTL=(()=>{const F=new Fusion();
  return F})();
 const anillo=r=>{const F=new Fusion();for(let i=0;i<3;i++)F.add(new T.RingGeometry(r-.045,r,24,1,i*TAU/3+.12,TAU/3-.34),NEO,{glow:1,ink:0,p:[0,0,.018]});F.add(new T.RingGeometry(.03,.06,20),NEO,{glow:1,ink:0,p:[0,0,.018]});for(let i=0;i<3;i++)F.add(placa([[.09,-.012],[.09,.012],[r-.08,.03],[r-.08,-.03]],.01),'#2a3350',{m:M4([0,0,.012],[0,0,i*TAU/3]),ink:0});return F};
 const an1=anillo(.30),an2=anillo(.315);
-export const relojTex=s=>canvas(512,232,(x,w,h)=>{x.scale(2,2);w/=2;h/=2;x.fillStyle='#04070f';x.beginPath();x.roundRect(2,2,w-4,h-4,40);x.fill();x.shadowColor='#58c4ff';x.shadowBlur=22;x.fillStyle='#c9efff';x.font='700 100px Etiqueta2';x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+4);x.fillText(s,w/2,h/2+4)});
+export const relojTex=(s,oro=s!='0:00')=>canvas(512,232,(x,w,h)=>{x.scale(2,2);w/=2;h/=2;x.fillStyle='#04070f';x.beginPath();x.roundRect(2,2,w-4,h-4,40);x.fill();x.shadowColor=oro?'#ff9a2a':'#58c4ff';x.shadowBlur=22;x.fillStyle=oro?'#ffe2a0':'#c9efff';x.font='700 100px Etiqueta2';x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+4);x.fillText(s,w/2,h/2+4)});
 export class Futuro{
  constructor(par,env){const g=this.g=new T.Group();par.add(g);const B=this.b=new T.Group();g.add(B);
   const liv=librea((x,v,txt)=>{x.fillStyle='#10131e';x.fillRect(-3,-1.3,6,2.6);if(v=='lado'){x.fillStyle='#1b2134';poli(x,[[3,.05],[1.7,.30],[.6,.26],[-.6,.20],[-3,.35],[-3,-.1],[3,-.1]],'#1a2033');txt('0:00',-1.92,.72,.17,{c:'#9fdcff',inc:-.25});for(const X of[.35,.2,.05])raya(x,[[X,.62],[X-.18,.30]],'#24304e',.03)}else{for(const s of[-1,1]){poli(x,[[3,s*.12],[1.3,s*.20],[.2,s*.36],[-.4,s*.5],[-.4,s*.42],[.2,s*.28],[1.3,s*.13],[3,s*.05]],'#1d2540')}}});
