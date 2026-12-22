@@ -14,7 +14,7 @@ const mix=(a,b,k)=>typeof a=='number'?a+(b-a)*k:Array.isArray(a)?a.map((v,i)=>v+
 export function K(t,ks){if(t<=ks[0][0])return ks[0][1];for(let i=1;i<ks.length;i++)if(t<=ks[i][0]){const a=ks[i-1],b=ks[i];return mix(a[1],b[1],(E[b[2]||'io'])((t-a[0])/(b[0]-a[0])))}return ks.at(-1)[1]}
 export function rng(s=1){s=(s*7919+13)%2147483647;return()=>(s=s*16807%2147483647)/2147483647}
 export const noise=(t,s=0)=>Math.sin(t*1.7+s*3.1)*.5+Math.sin(t*2.9+s*7.7)*.3+Math.sin(t*5.3+s*1.3)*.2;
-export const BEAT=.5853,B=n=>24.27+BEAT*n;
+export {BEAT,Q} from './tiempos.mjs';
 
 /* ---------- luz y materiales ---------- */
 export function Env(o={}){const u={uAmb:{value:C(o.amb||'#ffffff')},uShade:{value:C(o.shade||'#8a90b0')},uL:{value:V(...(o.L||[-.4,.8,.6]))},uRim:{value:C(o.rim||'#000000')},uRimD:{value:V(...(o.rimD||[1,.3,-.4]))},uFogC:{value:C(o.fog||'#05070d')},uFogN:{value:o.fn??30},uFogF:{value:o.ff??80},uInk:{value:C(o.ink||'#07080d')}};
@@ -64,12 +64,12 @@ export class Streaks{constructor(par,{n=300,box=[8,8,6],vel=[0,-9,0],len=.35,w=.
  fragmentShader:`uniform vec3 col;uniform float op;varying vec2 q;varying float a;void main(){vec2 d=abs(q-.5)*2.;float k=${disc?'1.-smoothstep(0.,1.,length(d))':'(1.-smoothstep(.2,1.,d.x))*(1.-smoothstep(.4,1.,d.y))'};gl_FragColor=vec4(col,k*a*op);}`}));this.m.frustumCulled=false;par.add(this.m)}
  set(t,ctr,op){this.u.t.value=t;ctr&&this.u.ctr.value.copy(ctr);if(op!=null){this.u.op.value=op;this.m.visible=op>.004}}}
 // estallido de particulas: nacen en puntos y vuelan
-export class Burst{constructor(par,{n=400,c='#ffd58a',c2='#ffffff',size=.05,src,vel,grav=0,life=2,seed=3,stag=.6}){const r=rng(seed),g=new T.InstancedBufferGeometry(),b=new T.PlaneGeometry(1,1);g.index=b.index;g.attributes.position=b.attributes.position;g.attributes.uv=b.attributes.uv;
+export class Burst{constructor(par,{n=400,c='#ffd58a',c2='#ffffff',size=.05,src,vel,grav=0,life=2,seed=3,stag=.6,trail=0,add=true}){const r=rng(seed),g=new T.InstancedBufferGeometry(),b=new T.PlaneGeometry(1,1);g.index=b.index;g.attributes.position=b.attributes.position;g.attributes.uv=b.attributes.uv;
  const p=[],v=[],s=[];for(let i=0;i<n;i++){p.push(...src(r,i));v.push(...vel(r,i));s.push(r(),r())}
  g.setAttribute('p',new T.InstancedBufferAttribute(new Float32Array(p),3));g.setAttribute('v',new T.InstancedBufferAttribute(new Float32Array(v),3));g.setAttribute('s',new T.InstancedBufferAttribute(new Float32Array(s),2));g.instanceCount=n;
- this.u={t:{value:0},g:{value:grav},life:{value:life},sz:{value:size},c:{value:C(c)},c2:{value:C(c2)},stag:{value:stag}};
- this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:this.u,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:`attribute vec3 p,v;attribute vec2 s;uniform float t,g,life,sz,stag;varying vec2 q;varying float a,k;void main(){q=uv;k=s.x;float L=life*(.6+.6*s.y),tt=t-s.x*stag,u=clamp(tt/L,0.,1.);float dr=(1.-exp(-2.2*u))/2.2*L*1.6;vec3 w=(modelMatrix*vec4(p,1.)).xyz+v*dr+vec3(0,g*tt*tt*.5,0)+.12*vec3(sin(tt*4.+s.y*30.),sin(tt*3.+s.x*30.),cos(tt*4.+s.x*50.))*u;a=tt<0.?0.:smoothstep(0.,.06,u)*pow(1.-u,1.2);vec4 e=viewMatrix*vec4(w,1.);e.xy+=(uv-.5)*sz*(.5+1.3*s.y);gl_Position=projectionMatrix*e;}`,
- fragmentShader:`uniform vec3 c,c2;varying vec2 q;varying float a,k;void main(){float d=length(q-.5)*2.;gl_FragColor=vec4(mix(c,c2,step(.7,k)),a*pow(max(0.,1.-d),1.4));}`}));this.m.frustumCulled=false;par.add(this.m)}
+ this.u={t:{value:0},g:{value:grav},life:{value:life},sz:{value:size},c:{value:C(c)},c2:{value:C(c2)},stag:{value:stag},tr:{value:trail}};
+ this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:this.u,transparent:true,depthWrite:false,blending:add?T.AdditiveBlending:T.NormalBlending,vertexShader:`attribute vec3 p,v;attribute vec2 s;uniform float t,g,life,sz,stag,tr;varying vec2 q;varying float a,k;vec3 P(float tt,float L){float u=clamp(tt/L,0.,1.);float dr=(1.-exp(-2.2*u))/2.2*L*1.6;return (modelMatrix*vec4(p,1.)).xyz+v*dr+vec3(0,g*tt*tt*.5,0)+.12*vec3(sin(tt*4.+s.y*30.),sin(tt*3.+s.x*30.),cos(tt*4.+s.x*50.))*u;}void main(){q=uv;k=s.x;float L=life*(.6+.6*s.y),tt=t-s.x*stag,u=clamp(tt/L,0.,1.);a=tt<0.?0.:smoothstep(0.,.06,u)*pow(1.-u,1.2);vec4 e=viewMatrix*vec4(P(tt,L),1.);if(tr>0.){vec4 z=viewMatrix*vec4(P(max(0.,tt-tr),L),1.);vec2 d=e.xy-z.xy;float n=length(d);d=n>1e-4?d/n:vec2(0,1);float w=sz*(.5+.8*s.y);e.xy=mix(z.xy-d*w*.5,e.xy+d*w*.5,uv.y)+vec2(d.y,-d.x)*(uv.x-.5)*w;}else e.xy+=(uv-.5)*sz*(.5+1.3*s.y);gl_Position=projectionMatrix*e;}`,
+ fragmentShader:`uniform vec3 c,c2;uniform float tr;varying vec2 q;varying float a,k;void main(){float d=length(q-.5)*2.;float m=tr>0.?pow(max(0.,1.-abs(q.x-.5)*2.),1.1)*q.y*q.y*(1.-smoothstep(.88,1.,q.y))*1.6:pow(max(0.,1.-d),1.4);gl_FragColor=vec4(mix(c,c2,step(.7,k)),a*m);}`}));this.m.frustumCulled=false;par.add(this.m)}
  set(t){this.u.t.value=t;this.m.visible=t>0&&t<this.u.life.value*1.3+this.u.stag.value}}
 export class Ribbon{constructor(par,m,n=10){this.n=n;this.g=new T.BufferGeometry();this.a=new Float32Array(n*6);this.g.setAttribute('position',new T.BufferAttribute(this.a,3));this.g.setAttribute('normal',new T.BufferAttribute(new Float32Array(n*6).map((_,i)=>i%3==2?1:0),3));this.g.setAttribute('uv',new T.BufferAttribute(new Float32Array(n*4),2));const ix=[];for(let i=0;i<n-1;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);this.g.setIndex(ix);this.m=new T.Mesh(this.g,m);this.m.frustumCulled=false;par.add(this.m)}
  set(f,w){for(let i=0;i<this.n;i++){const k=i/(this.n-1),p=f(k),h=w(k)/2;this.a.set([p[0],p[1]-h,p[2],p[0],p[1]+h,p[2]],i*6)}this.g.attributes.position.needsUpdate=true}}
@@ -104,7 +104,7 @@ export class Out{constructor(sc=1){this.w=Math.round(W*sc);this.h=Math.round(H*s
  {t:{value:null},dd:{value:null},b0:{value:null},b1:{value:null},b2:{value:null},z:{value:null},n:{value:.05},f:{value:400},fo:{value:8},ra:{value:3},bl:{value:.5},vg:{value:1},gr:{value:.03},ca:{value:1},fl:{value:0},fa:{value:0},sa:{value:1},co:{value:1},dof:{value:0},sd:{value:0},zm:{value:0},fc:{value:post.flashC},ti:{value:post.tint},li:{value:post.lift}});
  this.c=document.createElement('canvas');this.c.width=this.w;this.c.height=this.h;this.x=this.c.getContext('2d',{willReadFrequently:true})}
  q(m,rt){qm.material=m;this.R.setRenderTarget(rt);this.R.render(qs,qc)}
- frame(upd,N,t){const R=this.R,p=post;R.setClearColor(0,0);R.setRenderTarget(this.a);R.clear();let sc,tx;
+ frame(upd,N,t){this.t=t;const R=this.R,p=post;R.setClearColor(0,0);R.setRenderTarget(this.a);R.clear();let sc,tx;
   for(let i=0;i<N;i++){const r=upd(N>1?(i/(N-1)-.5):0);sc=r.scene;if(i==(N>>1))tx=r.texts;const j=[[0,0],[.25,-.25],[-.25,.25],[-.35,-.35],[.35,.35],[.1,.45],[-.45,.1],[.45,-.1]][i%8];cam.setViewOffset(this.w,this.h,N>1?j[0]*1.2:0,N>1?j[1]*1.2:0,this.w,this.h);
    R.setRenderTarget(this.s);R.render(sc,cam);R.autoClear=false;this.mAcc.uniforms.t.value=this.s.texture;this.mAcc.uniforms.k.value=1/N;this.q(this.mAcc,this.a);R.autoClear=true}
   cam.clearViewOffset();const F=this.mF.uniforms;
@@ -113,7 +113,5 @@ export class Out{constructor(sc=1){this.w=Math.round(W*sc);this.h=Math.round(H*s
   this.b.forEach(([a,b],i)=>{const u=this.mBl.uniforms;const go=(s,d,x,y)=>{u.t.value=s.texture;u.d.value.set(x/a.width,y/a.height);this.q(this.mBl,d)};if(i)go(this.b[i-1][0],a,.01,.01);go(a,b,1.3,0);go(b,a,0,1.3);go(a,b,2.6,0);go(b,a,0,2.6);F['b'+i].value=a.texture});
   F.t.value=this.a.texture;Object.entries({bl:p.bloom,vg:p.vig,gr:p.grain,ca:p.ca,fl:p.flash,fa:p.fade,sa:p.sat,co:p.con,dof:cl(p.dof),sd:(t*30%97)*1.37,zm:p.zoom}).forEach(([k,v])=>F[k].value=v);
   this.q(this.mF,null);this.x.drawImage(R.domElement,0,0);this.text(tx||[]);return this.c}
- // textos anclados al mundo, siempre nitidos
- text(L){const x=this.x,k=this.w/W;for(const o of L){if(!(o.a>.01))continue;let px,py;if(o.at){const v=o.at.clone().project(cam);px=(v.x*.5+.5)*W;py=(-v.y*.5+.5)*H}else{px=o.x??W/2;py=o.y}
-  py+=(o.dy||0);const ln=o.s.split('\n'),z=o.z||46;x.save();x.scale(k,k);x.font=`${o.w||700} ${z}px Inter`;x.letterSpacing=(o.ls??3)+'px';x.textAlign='center';x.textBaseline='alphabetic';let mw=Math.max(...ln.map(l=>x.measureText(l).width));px=cl(px,mw/2+(o.m??64),W-mw/2-(o.m??64));py=cl(py,150,1560);
-  const rise=(1-ou(o.a))*14;x.globalAlpha=cl(o.a)*(o.op??1);x.lineJoin='round';ln.forEach((l,i)=>{const yy=py+rise+(i-(ln.length-1))*z*1.24;x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=14*k;x.strokeStyle=o.st||'rgba(6,8,13,.92)';x.lineWidth=z*.19;x.strokeText(l,px,yy);x.shadowColor=o.gl||'transparent';x.shadowBlur=(o.gl?26:0)*k;x.fillStyle=o.c||'#f4f1e4';x.fillText(l,px,yy)});x.restore()}}}
+ // los textos se pintan al final, siempre nitidos (ver textos.js)
+ text(L){this.pinta&&this.pinta(this.x,this.w/W,L,this.t)}}

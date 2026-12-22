@@ -1,4 +1,4 @@
-import * as M from '../motor.js';import {T,V,C,cl,lp,ss,io,ou,inn,back,K,B,BEAT,TAU,noise,cam,post,shot,mat,inkMat,mesh,box,glow,plane,flat,Streaks,Burst,rng,canvas} from '../motor.js';
+import * as M from '../motor.js';import {T,V,C,cl,lp,ss,io,ou,inn,back,K,BEAT,TAU,noise,cam,post,shot,mat,inkMat,mesh,box,glow,plane,flat,Streaks,Burst,rng,canvas} from '../motor.js';import {E} from '../tiempos.mjs';import {sobre} from '../textos.js';
 import {Char,gait,pose,mixP,KP,cone,orient,LightHand,P0} from '../personajes.js';import {dome,cloudTex,boltTex} from '../mundo.js';
 import {FontLoader} from 'three/addons/loaders/FontLoader.js';import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';
 export const R=.42,HH=.24,N=70,XT=N*R,YT=N*HH;
@@ -21,8 +21,9 @@ const cl1=[],cl2=[];{const r=rng(31);for(let i=0;i<16;i++){const m=flat(stormCl[
  for(let i=0;i<34;i++){const z=i<26?-14-r()*80:5+r()*3.5,w=(i<26?26+r()*30:9+r()*7);const p=plane(S,w,w*.45,flat(dawnCl[i%3],{op:.95}),[0,0,z]);p.renderOrder=i<26?-5-(-z)*.001:4;cl2.push([p,(r()-.5)*(i<26?130:40),i<26?(-z-14)*.055-r()*2:-3.2-r()*1.5,z])}}
 const rain=new Streaks(S,{n:900,box:[9,9,9],vel:[-3.2,-15,1],len:.55,w:.011,c:'#a9bfee',op:.5}),drift=new Streaks(S,{n:130,box:[7,8,7],vel:[.25,.5,0],len:0,w:.045,c:'#ffd99a',op:.9,sway:.25,disc:true,seed:12}),speed=new Streaks(S,{n:90,box:[8,9,6],vel:[0,20,0],len:2.2,w:.012,c:'#cfe0ff',op:.4,seed:6});
 const bolts=[11,12,13,17].map(s=>{const p=plane(S,9,18,flat(boltTex(s),{add:true}),[0,0,-24]);p.renderOrder=-6;return p}),flashB=glow(S,[0,0,-30],50,'#8fb2ff',0);flashB.renderOrder=-7;
-const FL=[[.12,0,-5,9],[1.75,1,4.5,8],[2.95,2,-3,10],[4.12,3,3,9],[35.4,2,4,9]];
+export const FL=[[.12,0,-5,9],[4*BEAT,1,-4.2,8],[7*BEAT,2,3.4,10],[9*BEAT+.02,3,3,9],[E.regreso+.2,1,-3.5,9],[E.regreso+2.62,0,4,9],[E.subida+1.77,2,4,9]];
 function lightning(t,x,y){let f=0;bolts.forEach(b=>b.visible=false);for(const[t0,i,dx,dy]of FL){const d=t-t0;if(d<0||d>.55)continue;const e=Math.exp(-d*7)*(d<.05?1:(d>.09&&d<.13?.25:1));bolts[i].visible=true;bolts[i].material.opacity=e;bolts[i].position.set(x+dx,y+dy-4,-24);flashB.position.set(x+dx,y+dy,-30);f=Math.max(f,e)}flashB.material.opacity=f*.6;return f}
+const haloTM=glow(S,[0,0,-6],11,'#3f66bd',0);haloTM.renderOrder=-4;
 /* personajes */
 export const hero=new Char(S,env,{hoodie:1,eyes:1,band:1,shadow:1,snk:1,col:heroCol});
 const TM=new Char(S,env,{s:2.3,w:1.12,inkT:.02,inkC:'#02030a',col:{skin:'#0b0d18',top:'#0a0c16',top2:'#0a0c16',pant:'#070911',shoe:'#070911',sole:'#070911'}});TM.disC.value.set('#ffc868');
@@ -44,33 +45,40 @@ const digits=[];const dg=new T.Group();S.add(dg);export const ready=new FontLoad
 const ground=x=>Math.min(N,Math.floor(x/R+1e-4))*HH,line=x=>Math.min(N,x/R-.5)*HH;
 export function place(ch,u,o){const x=u*o.D;const p=gait(u,{ground:y=>ground(y),line,...o});ch.at(x,line(x),o.z||0);return p}
 function tmAt(x,p,o={}){TM.at(x,line(x)-.1,o.z??0);TM.set(p,{t:0});}
-function smokeAt(t,k=1){TM.g.updateMatrixWorld();smoke.forEach(([s,a,b,c,d],i)=>{const src=[TM.p.ch,TM.p.hip,TM.H,TM.p.uaL,TM.p.uaR,TM.p.thL,TM.p.thR][i%7].getWorldPosition(V());const f=(t*(.5+.4*a)+b)%1;s.position.set(src.x-f*1.5-(a-.5)*.5,src.y+(c-.2)*.8+f*.7,src.z+(d-.5)*.7-.35);const z=(.75+1.1*f)*(.8+a*.6);s.scale.set(z,z,1);s.material.opacity=.62*Math.sin(Math.PI*f)*k;s.visible=k>.01})}
+function smokeAt(t,k=1){const e=TM.g.scale.x/2.3;TM.g.updateMatrixWorld();smoke.forEach(([s,a,b,c,d],i)=>{const src=[TM.p.ch,TM.p.hip,TM.H,TM.p.uaL,TM.p.uaR,TM.p.thL,TM.p.thR][i%7].getWorldPosition(V());const f=(t*(.5+.4*a)+b)%1;s.position.set(src.x-(f*1.5+(a-.5)*.5)*e,src.y+((c-.2)*.8+f*.7)*e,src.z+((d-.5)*.7-.35)*e);const z=(.75+1.1*f)*(.8+a*.6)*e;s.scale.set(z,z,1);s.material.opacity=.62*Math.sin(Math.PI*f)*k;s.visible=k>.01})}
 const loc=(ch,w)=>{ch.g.updateMatrixWorld();const v=ch.g.worldToLocal(w.clone());return[v.x,v.y,v.z]};
 function base(t,x,y,k){mood(k);dS.position.copy(cam.position);dD.position.copy(cam.position);dS.material.opacity=1;dD.material.opacity=k;dD.visible=k>.01;
  cl1.forEach(([p,a,b,z],i)=>{p.visible=k<.99;p.position.set(x+((a-t*(.5+.03*-z)-x*.0)%70+70)%70-35,y+b+2,z);p.material.opacity=.8*(1-k)});
  cl2.forEach(([p,a,b,z],i)=>{p.visible=k>.01;p.position.set(XT-4+a+t*.25,YT-6.2+b+Math.sin(t*.4+i)*.12,z);p.material.opacity=.95*k});}
-function hideAll(){bolts.forEach(b=>b.visible=false);flashB.material.opacity=0;face.visible=true;TM.g.rotation.set(0,0,0);for(let i=0;i<3;i++)M.light(env,i,V(0,-99,0),'#000',1);for(const c of[mom,dad,TM])c.g.visible=false;hand.g.visible=hand2.g.visible=false;chain.forEach(c=>c.visible=false);smoke.forEach(s=>s[0].visible=false);rays.forEach(r=>r.visible=false);mist.forEach(m=>m[0].visible=false);dg.visible=false;platform.visible=false;speed.m.visible=drift.m.visible=false;burst.m.visible=burst2.m.visible=false;wrapC.forEach(c=>c.visible=false);[mom,dad,hero].forEach(c=>c.sh&&(c.sh.visible=false))}
+const LIMPIA=[];function hideAll(){LIMPIA.forEach(f=>f());rain.m.visible=false;haloTM.visible=false;haloTM.scale.setScalar(11);faceG.material.opacity=.55;bolts.forEach(b=>b.visible=false);flashB.material.opacity=0;face.visible=true;TM.g.rotation.set(0,0,0);TM.g.scale.setScalar(2.3);for(let i=0;i<3;i++)M.light(env,i,V(0,-99,0),'#000',1);for(const c of[mom,dad,TM])c.g.visible=false;hand.g.visible=hand2.g.visible=false;chain.forEach(c=>c.visible=false);smoke.forEach(s=>s[0].visible=false);rays.forEach(r=>r.visible=false);mist.forEach(m=>m[0].visible=false);dg.visible=false;platform.visible=false;speed.m.visible=drift.m.visible=false;burst.m.visible=burst2.m.visible=false;wrapC.forEach(c=>c.visible=false);[mom,dad,hero].forEach(c=>c.sh&&(c.sh.visible=false))}
 const burst=new Burst(S,{n:900,c:'#ffb648',c2:'#fff3cf',size:.085,life:2.1,stag:.5,src:r=>{const a=r()*TAU;return[(r()-.5)*1.7+Math.cos(a)*.3,.3+r()*4.1,(r()-.5)*1.4]},vel:r=>[(r()-.35)*3.2,1.4+r()*3.4,(r()-.5)*2.6]}),burst2=new Burst(S,{n:240,c:'#ffd27a',c2:'#ffffff',size:.05,life:.9,stag:.05,src:()=>[0,0,0],vel:r=>{const a=r()*TAU,b=r()*TAU;return[Math.cos(a)*3*r(),Math.sin(a)*3*r(),Math.sin(b)*2*r()]}});
 const CLOSE={blink:0};
-/* ========== ESCENA 1: lucha 0-5.85 ========== */
-const T1=4.1;export function lucha(t){hideAll();const D=2*R,uu=x=>9+x/(2*BEAT);const ts=Math.min(t,T1),u=uu(ts)+.0;hero.g.visible=TM.g.visible=true;TM.dis.value=0;hero.disableOrange();
- let p=place(hero,u,{D,duty:.62,lift:.2,hipH:.79,bob:.035,lean:.5,arm:.05,kick:.05,headP:.05});const hv=Math.sin(TAU*2*u)*.03;p={...p,hl:[.27,1.1+hv,.07],hrr:[.2,1.17+hv,-.05],el:[-.2,-1,.6],er:[-.2,-1,-.6],hy:-.35};
- const x=hero.g.position.x,y=hero.g.position.y;const ut=u/2+.12;let q=gait(ut,{D:D*2/2.3,duty:.62,lift:.16,hipH:.74,bob:.03,lean:.42,ground:z=>ground(z*2.3)/2.3,line:z=>line(z*2.3)/2.3,headP:.08,kick:.05});TM.g.scale.setScalar(2.3);const tx=x-2.35;TM.at(tx,line(tx),-.25);q={...q,hy:-.62,bend:.42,hr:.0};
- let fall=t>T1?t-T1:0;const cp=V(x+.05,y+1.36,0);
- q.hl=loc(TM,V(x-1.0,y+1.75+.1*Math.sin(t*2),.35));q.hrr=loc(TM,V(x-.35+.15*Math.sin(t*1.7),y+2.7+.12*Math.sin(t*2.3),-.55));
- const tgt=V(),roll=[0];let texts=[];
+/* ========== ESCENA 1: la subida (12 pulsos). Cerca -> se revela la sombra -> se rinde -> cae ========== */
+const T1=9*BEAT,TK=2.05;           // T1: tiron de la cadena; TK: empieza a fallarle el cuerpo
+const uu=t=>{const g=t<TK?t:TK+(q=>q-q*q/2)(cl((t-TK)/1.15))*1.15;return 9.14+g/(2*BEAT)};
+const cae=pose({hip:[-.15,.52,0],lean:.52,bend:.42,hp:.16,hl:[.50,.55,.19],hrr:[.26,.66,-.17],fl:[.30,.31,.12],fr:[-.45,-.09,-.12],pl:0,pr:1.15,el:[-.3,-.6,.8],er:[-.5,-.3,-1],kr:[1,-.5,-.1]});
+export function lucha(t){hideAll();const D=2*R,ts=Math.min(t,T1),u=uu(ts);hero.g.visible=TM.g.visible=true;TM.dis.value=0;hero.disableOrange();
+ const tir=Math.exp(-((ts/BEAT/2%1))*7)*(1-ss(TK,TK+.5,t));   // la cadena lo frena cada dos pasos
+ let p=place(hero,u,{D,duty:.62,lift:.2,hipH:.78,bob:.035,lean:.56-.16*tir,arm:.05,kick:.05,headP:.06-.12*tir});const hv=Math.sin(TAU*2*u)*.03;p={...p,hl:[.27,1.1+hv,.07],hrr:[.2,1.17+hv,-.05],el:[-.2,-1,.6],er:[-.2,-1,-.6],hy:-.35};
+ const kn=ss(TK+.25,TK+1.05,t),tb=Math.sin(t*31)*.006*kn;p=mixP(p,{...cae,lean:cae.lean+tb+.02*Math.sin(t*2.6),hp:cae.hp+.5*tb,hy:-.3},kn);
+ const x=hero.g.position.x,y=hero.g.position.y,tx=x-2.35+.42*ss(TK+.5,T1-.7,t),ut=tx/(D*2/2.3)/2.3*1.0+.12;let q=gait(ut,{D:D*2/2.3,duty:.62,lift:.16*(1-kn*.8),hipH:.74,bob:.03,lean:.42,ground:z=>ground(z*2.3)/2.3,line:z=>line(z*2.3)/2.3,headP:.08,kick:.05});const ec=ss(TK+.6,T1-.6,t),tz=lp(-.25,.42,ec);TM.at(tx,line(tx),tz);q={...q,hy:lp(-.62,-.4,ec),bend:lp(.42,.56,ec),lean:lp(q.lean,.62,ec),hp:lp(q.hp,.10,ec),hr:0};
+ const fall=t>T1?t-T1:0;  // se le echa encima y le apoya la mano
+ q.hl=loc(TM,V(x-1.0,y+1.75+.1*Math.sin(t*2),.35).lerp(V(x-.72,y+1.12,.46),ec));q.hrr=loc(TM,V(x-.35+.15*Math.sin(t*1.7),y+2.7+.12*Math.sin(t*2.3),-.55).lerp(V(x-.02,y+1.50+.02*Math.sin(t*2.6),-.30),ec));
  if(!fall){TM.set(q,{t});hero.set(p,{hood:1,band:1,t,wind:.95});
  }else{const k=ss(0,.35,fall),z=1.9*ou(fall/.8),drop=1.1*fall-.5*10.5*fall*fall;const fp=pose({hip:[0,.9,0],lean:-.35,bend:-.2,hp:-.35,hl:[.45,1.55+.1*Math.sin(t*17),.45],hrr:[.25,1.75+.1*Math.cos(t*15),-.4],fl:[.55,.35+.08*Math.sin(t*13),.12],fr:[.35,.2+.08*Math.cos(t*14),-.14],pl:-.4,pr:-.2,el:[.2,-1,.6],er:[.2,-1,-.6]});
-  const slip=ss(0,.12,fall);const mp=mixP(p,fp,k);if(fall<.2)mp.fl=[mp.fl[0]-.35*slip,mp.fl[1],mp.fl[2]];hero.at(x-1.25*fall,y+drop,z,0,1.45*io(fall/1.5));hero.set(mp,{hood:1,band:1,t,wind:1});
-  TM.at(tx-.35-.8*fall,line(tx)+drop*1.0-1.0*ss(.1,1.4,fall),-.25+z*.75,0,.85*io(fall/1.5));TM.set({...q,...{hl:loc(TM,hero.world(V(-.1,1.3,.3))),hrr:loc(TM,hero.world(V(-.05,1.75,-.35)))}},{t})}
- hero.g.updateMatrixWorld();const a=hero.p.ch.localToWorld(V(-.13,.13,.0)),b=TM.world(TM.wL);wrapC.forEach(c=>c.visible=true);setChain(a,b,.12+.05*Math.sin(t*5),Math.round(cl(a.distanceTo(b)/.1,8,30)),t);smokeAt(t);
- // camara
- const hx=hero.g.position.x,hy=hero.g.position.y;const yaw=K(t,[[0,.06],[1.2,0],[2.1,-.08],[3.75,-1.02],[4.1,-1.08],[5.0,-.5]]),pit=K(t,[[0,-.06],[1.9,0],[3.75,.36],[4.25,.4],[5.1,.1]]),h=K(t,[[0,6.6],[.55,5.5,'ou'],[2.2,5.3],[3.9,4.7],[4.3,4.5],[5.85,3.6]]);
- const bc=hero.world(V(0,1.0,0)),fk=ss(4.15,4.7,t);shot(V(lp(hx-lp(.62,.35,ss(2,3.8,t)),bc.x-.05,fk),lp(hy+lp(1.95,1.7,ss(2,3.8,t)),bc.y+.25,fk),hero.g.position.z*lp(.8,1,fk)),h,K(t,[[1.8,17],[3.8,42],[5,40]]),yaw,pit,K(t,[[0,.02],[4.1,-.03],[5.85,-.55,'in']]),.8+2.2*ss(4.1,4.6,t),t);
- base(t,x,y,0);dS.rotation.y=0;stairs(x);env.uP0.value.copy(TM.world(TM.headW.clone().add(V(.45,0,.1))));env.uPC0.value.set('#4f8fe8');env.uPR0.value=2.6;env.uPR0.value*=1;env.uPR0.value=3;
+  hero.at(x-1.25*fall,y+drop,z,0,1.45*io(fall/1.5));hero.set(mixP(p,fp,k),{hood:1,band:1,t,wind:1});
+  TM.at(tx-.35*ss(0,.2,fall)-.8*fall,line(tx)+drop*1.0-1.0*ss(.1,1.4,fall),tz+z*.7,0,.85*io(fall/1.5));TM.set({...q,hl:loc(TM,hero.world(V(-.1,1.3,.3))),hrr:loc(TM,hero.world(V(-.05,1.75,-.35)))},{t})}
+ hero.g.updateMatrixWorld();const a=hero.p.ch.localToWorld(V(-.13,.13,.0)),b=TM.world(TM.wL);wrapC.forEach(c=>c.visible=true);setChain(a,b,(.05+.14*(1-tir))*(1+.4*kn)+.05*Math.sin(t*5),Math.round(cl(a.distanceTo(b)/.1,8,30)),t);smokeAt(t);
+ // camara: medio plano del chico -> se abre y aparece la sombra -> gira por delante y abajo -> cae con el
+ const hx=hero.g.position.x,hy=hero.g.position.y,hz=hero.g.position.z,f0=T1-4.1,fk=ss(T1+.05,T1+.6,t),bc=hero.world(V(0,1.0,0));
+ const ox=K(t,[[0,.06],[1.55,-.02],[2.75,-.62],[3.3,-.55],[T1,-.40]]),oy=K(t,[[0,1.24],[1.55,1.27],[2.75,2.0],[3.3,1.9],[T1,1.42]]);
+ const yaw=K(t,[[0,-.72],[1.55,-.52],[2.75,-.04],[3.2,-.06],[T1,-.86],[T1+.9,-.5]]),pit=K(t,[[0,.02],[1.55,.0],[2.75,-.02],[3.2,0],[T1,.24],[T1+1,.1]]),h=K(t,[[0,2.62],[1.55,2.95],[2.75,6.5],[3.3,6.1],[T1-.1,4.35],[T1+.2,4.3],[7.03,3.6]]);
+ shot(V(lp(hx+ox,bc.x-.05,fk),lp(hy+oy,bc.y+.25,fk),hz*lp(.8,1,fk)),h,K(t,[[0,30],[1.55,30],[2.75,19],[3.2,20],[T1,40]]),yaw,pit,K(t,[[0,.035],[1.55,.02],[2.75,0],[T1,-.03],[7.03,-.55,'in']]),.9+2.2*ss(T1,T1+.5,t)+.7*tir,t);
+ base(t,x,y,0);dS.rotation.y=0;stairs(x);env.uP0.value.copy(TM.world(TM.headW.clone().add(V(.45,0,.1))));env.uPC0.value.set('#4f8fe8');env.uPR0.value=3.2;
+ const tw=TM.world(TM.headW.clone());haloTM.visible=true;haloTM.position.set(tw.x-.2,tw.y+.2,-6);haloTM.material.opacity=.36*ss(1.5,2.8,t)*(1-ss(T1+.2,T1+.9,t));
  const f=lightning(t,x,y);env.uAmb.value.lerp(C('#e6eeff'),f*.75);face.visible=true;faceG.material.opacity=.5+.08*Math.sin(t*23)*Math.sin(t*7);
- rain.u.vel.value.set(-3.2,-15,1);rain.set(t,cam.position.clone().lerp(V(hx,hy+1.5,0),.5),.55);speed.u.vel.value.set(0,20,0);speed.set(t,V(hx,hy+1,hero.g.position.z+1),.5*ss(4.4,5,t));
- Object.assign(post,{bloom:.7,bt:.62,vig:1,lift:post.lift.set('#02040a')&&post.lift,flash:Math.max(f*.05,ss(5.68,5.85,t)*.95),shutter:.7,dof:.8,focus:cam.position.distanceTo(V(hx-.6,hy+1.4,hero.g.position.z)),range:9});post.flashC.set('#dcebff');
- texts=[{s:'TOMORROW',at:TM.world(TM.headW.clone().add(V(0,.3,0))),dy:-26,a:Math.min(ss(.15,.5,t),1-ss(4.3,4.6,t)),z:44,c:'#a9d2ff',ls:9},{s:"I CAN'T DO THIS\nANYMORE",at:hero.world(hero.headW.clone().add(V(.1,.25,0))),dy:-20,a:Math.min(ss(2.35,2.7,t),1-ss(4.35,4.6,t)),z:46}];
- return{scene:S,texts}}
-export const kit={S,env,hero,TM,mom,dad,hand,hand2,face,faceG,chain,setChain,smokeAt,smoke,wrapC,burst,burst2,rain,drift,speed,stairs,base,lightning,hideAll,loc,ground,line,rays,mist,dg,digits,platform,dD,dS,mood,cl2,dawnMat:dawnCl.map(m=>flat(m,{op:.96}))};
+ rain.u.vel.value.set(-3.2,-15,1);rain.set(t,cam.position.clone().lerp(V(hx,hy+1.5,0),.5),.55);speed.u.vel.value.set(0,20,0);speed.set(t,V(hx,hy+1,hz+1),.5*ss(T1+.3,T1+.9,t));
+ Object.assign(post,{bloom:.7,bt:.62,vig:1,flash:Math.max(f*.05,ss(6.86,7.03,t)*.95),shutter:.55,dof:K(t,[[0,1],[1.6,1],[2.6,.7]]),focus:cam.position.distanceTo(V(hx+lp(.05,-.5,ss(1.6,2.7,t)),hy+1.4,hz)),range:K(t,[[0,3.2],[1.6,3.2],[2.7,9]])});post.lift.set('#02040a');post.flashC.set('#dcebff');
+ const fin=1-ss(T1+.35,T1+.65,t);
+ return{scene:S,texts:[sobre(TM,'TOMORROW',{z:60,c:'#a6d0ff',gl:'rgba(70,140,255,.95)',alto:lp(.36,.28,ss(3.2,4.4,t)),a:Math.min(ss(2.1,2.4,t),fin)}),sobre(hero,'DEPRESSION',{z:lp(58,48,ss(1.6,2.7,t)),a:fin,jit:.8+2.5*kn*(t>T1?0:1)*.4}),{s:"I CAN'T DO THIS\nANYMORE.",at:hero.world(hero.headW.clone().add(V(.1,.3,0))),dy:-122,a:Math.min(ss(2.62,2.85,t),1-ss(T1+.08,T1+.26,t)),z:60}]}}
+export const kit={LIMPIA,haloTM,S,env,hero,TM,mom,dad,hand,hand2,face,faceG,chain,setChain,smokeAt,smoke,wrapC,burst,burst2,rain,drift,speed,stairs,base,lightning,hideAll,loc,ground,line,rays,mist,dg,digits,platform,dD,dS,mood,cl2,dawnMat:dawnCl.map(m=>flat(m,{op:.96}))};
