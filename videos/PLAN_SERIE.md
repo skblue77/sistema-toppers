@@ -1,0 +1,43 @@
+# Serie de videos: análisis y plan (investigación, nada producido todavía)
+
+Un video por fase. Orden: 1) carrera, 2) roles, 3) silla vacía, 4) historia de Claude.
+Los tres primeros usan el motor y las reglas de `why-not-now-2027/PROPUESTA.md`.
+
+## Referencia A: historia de Claude (33 s, 576×576, 30 fps, textos en ucraniano; llega hasta Sonnet 5.5)
+- Música ~89 BPM (pulso 0.67 s). Los cortes caen casi siempre cada 2 pulsos: 2.7, 4.03, 5.33, 6.67, 8.0, 10.0, 12.2, 13.33, 14.7, 16.0, 17.33, 18.0.
+- 0–18 s: una tarjeta por modelo. Nombre enorme en Inter Bold, año naranja, fondo distinto por época: papel científico claro, papel negro, franjas de color, galaxia de partículas, destello azul, estrellas a velocidad luz, brillo naranja.
+- Tabla comparativa: modelo / contexto / fecha, sube como rodillo y resalta la fila actual (9 000, 100 000, 200 000).
+- Transiciones: inversión blanco/negro en el pulso, destello blanco, desenfoque, acercamiento continuo. Grano y leve temblor.
+- 18–33 s, el giro: chat ("haz un edit sobre ti") → código que se escribe → galaxia que se vuelve el logo → editor de video con el propio edit → exportar 99 % → logo final.
+- Se puede hacer entero con código; no necesita imágenes ni videos de internet.
+
+## Referencia B: roles (28 s, 576×1024, 30 fps)
+- Son 5 roles: DISCIPLINE, OBSESSION, EGO, TALENT, MOTIVATION. Edificio cortado, un cuarto por rol.
+- Música ~152 BPM. Pregunta fija arriba y contador DAY 1 → 495.
+- Quien se rinde queda a oscuras: MOTIVATION (~día 4–8), TALENT (~15–30). DISCIPLINE cumple la meta de 365 y para. OBSESSION y EGO siguen; EGO acaba vendado.
+- La cámara se acerca a medida que quedan menos. La ventana pasa de noche a amanecer. Remate de 3 líneas, la última en rojo.
+- Por qué engancha: es una competencia, el espectador elige a uno y espera el final.
+
+## Video 1: LAST PLACE (carrera, ~60–70 s)
+Coche y circuito inventados, sin logos ni nombres reales.
+1. Cabina en primera persona, va P1. Lluvia, volante, manos, espejos.
+2. Lo pasan rivales con nombre: DOUBT, FEAR, PRESSURE. P1 → P4 → P11 → P20. El motor se apaga, la cámara sale a la vista lateral que parece 2D.
+3. Sin música. Recuerdos cálidos: carro de cartón; el papá vende su carro y se va a pie; la mamá cose el traje de noche; duermen en la camioneta junto a la pista.
+4. Dentro del casco, una nota: "God is with you. — Mom". Radio del papá: "WE'RE STILL HERE, SON."
+5. Vuelve el beat en el primer cuadro en que ya acelera. Pasa a PRESSURE, FEAR y DOUBT; cada nombre se rompe.
+6. Última curva, meta, P1. No levanta el trofeo: se lo da a su papá.
+7. Cierre: el niño del carro de cartón, los papás empujándolo. "THEY NEVER LET YOU QUIT. DON'T START NOW."
+
+## Video 2: WHO REACHES THE TOP? (roles, ~35–40 s)
+Cinco cuerdas paralelas en una montaña, contador de días: MOTIVATION, TALENT, EGO, DISCIPLINE, FAITH.
+MOTIVATION sale primero y suelta. TALENT se duerme en un saliente. EGO corta la cuerda de otro y cae. DISCIPLINE sube al mismo paso. FAITH es quien más cae, y siempre algo la sostiene.
+Final: DISCIPLINE llega y baja la mano para subir a FAITH. "TALENT STARTS. DISCIPLINE CLIMBS. FAITH HOLDS."
+
+## Video 3: THE EMPTY SEAT (fútbol, ~60 s)
+Un niño mira siempre una silla vacía en la grada: su papá trabaja a esa hora. Años de partidos y la silla sigue vacía. En la final va perdiendo y ve al papá con el uniforme del trabajo, de pie junto a la reja: siempre estuvo ahí, llegaba tarde y se quedaba atrás.
+"HE WAS ALWAYS THERE."
+
+## Video 4: historia de Claude (~35–40 s, vertical, inglés)
+Modelos: 1 (mar 2023, 9K), 2 (jul 2023, 100K), 2.1 (nov 2023, 200K), 3 (mar 2024), 3.5 Sonnet (jun 2024), 3.7 Sonnet (feb 2025), 4 (may 2025), Opus 4.5 (nov 2025), Opus 5 (jul 2026), Opus 5.5 (22 sep 2026), Opus 5.6 (21 dic 2026).
+Segunda mitad: chat → código → juego 3D, gráfica, documento, página web → escenas reales de los videos 1–3 en el editor → "Yes. Claude made this video."
+Antes de producirlo: comprobar cada fecha y cifra en la fuente oficial de Anthropic. Solo mostrar capacidades reales.
