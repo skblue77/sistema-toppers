@@ -17,7 +17,7 @@ Short vertical 1080×1920, 30 fps, 78.8 s. Texto en inglés, sin voz: música y 
 | 26–30.2 | El dibujo cobra vida: carrito de cartón | YOUR FIRST RACE. | Ruedas, risa, pájaros |
 | 30.2–35.7 | El papá vende su carro para comprarle el kart | HE SOLD HIS CAR SO YOU COULD DRIVE YOURS. | Carro viejo, pasos |
 | 35.7–41.4 | La mamá cose de madrugada | SHE GAVE UP HER SLEEP SO YOU COULD DREAM. | Máquina de coser, grillos |
-| 41.4–44.7 | El viento da vuelta al dibujo | "God is with you. — Mom" | Papel, coro lejano |
+| 41.4–44.7 | El viento da vuelta al dibujo; de aquí hasta la meta corre con esa frase enfrente | "God is with you. — Mom" | Papel, coro lejano |
 | 44.7–47.9 | Los papás siguen en la grada vacía | WE'RE STILL HERE, SON. | Radio, latido |
 | 47.9–49.5 | Abre los ojos, baja la visera | FINAL LAP | Visera, motor que sube |
 | **49.47**–57.2 | **Ya va acelerando.** Rompe PRESSURE, DOUBT y FEAR | P4 · P3 · P2 | **Vuelve la canción** en ese cuadro |
