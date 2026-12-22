@@ -60,7 +60,7 @@ La prueba (`prueba/`) midió 0.45 s por cuadro con 3 procesos a la vez. Todavía
 Para repetirla: `cd prueba && npm install && node render.js 0 126 1 q`
 
 ## 4. Riesgos
-- **Música:** las referencias traen la canción mezclada con sus propios efectos. Hace falta un archivo limpio o separarla, y no se garantiza una separación perfecta. Usarla en la versión A puede causar silencio o reclamo por derechos.
+- **Música:** las referencias traen la canción mezclada con sus propios efectos. Demucs ya corrió sobre el video de 47 s (16 s de proceso) y la divide en 4 pistas; falta comprobar de oído qué tan limpia queda. Entre 14 y 24 s casi no hay música en esa referencia, así que ese tramo hay que completarlo. Lo ideal es un archivo limpio de la canción. Usarla en la versión A puede causar silencio o reclamo por derechos.
 - **Contenido propio:** se replica el estilo y la técnica, no los personajes, marcas ni escenas de esos creadores.
 
 ## 5. Control de calidad de la fase 2
