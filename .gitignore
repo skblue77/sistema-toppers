@@ -1,2 +1,5 @@
 node_modules/
 out/
+# cancion de terceros: se regenera con montar_musica.py
+videos/*/audio/*.m4a
+videos/*/audio/*.mp4
