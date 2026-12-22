@@ -1,6 +1,8 @@
 # WHY NOT NOW? (2027): análisis y propuesta
 
-Short vertical 1080×1920, 30 fps, 47 s. Texto en inglés, sin voz: solo música y efectos.
+Short vertical 1080×1920, 30 fps. Texto en inglés, sin voz: solo música y efectos.
+
+La versión 1 duró 47 s. **La versión 2, la vigente, dura 72 s** y está descrita en la sección 6; las secciones 2 y 3 cuentan la idea original.
 
 ## 1. Qué hacen las referencias
 
@@ -78,3 +80,44 @@ Para repetirla: `cd prueba && npm install && node render.js 0 126 1 q`
 1. Bocetos de las 12 escenas. 2. Animación en baja resolución. 3. Comparación lado a lado con la referencia. 4. Revisión cuadro a cuadro: pies, manos, bordes, texto legible y fuera de los botones de la app. 5. Sincronía de efectos y volumen (−14 LUFS). 6. Render final.
 
 Después, el motor queda como plantilla: para otro video basta con dar el tema.
+
+## 6. Versión 2 (72 s)
+
+### Qué se pidió
+Escenas y textos más lentos, que se note TOMORROW, una etiqueta de estado al inicio como la de la referencia de 29 s, la venda quitada despacio con "tú eres mi hijo" y mejor animación.
+
+### Línea de tiempo final
+| Tiempo | Música | Escena | Texto |
+|---|---|---|---|
+| 0.0–7.0 | Fuerte | Sube la escalera bajo la tormenta. La sombra lo jala con una cadena y cae | DEPRESSION · TOMORROW · I CAN'T DO THIS ANYMORE. |
+| 7.0–12.4 | Tono suspendido | Cuarto y teléfono: pasan los meses | I'LL START TOMORROW. → NEXT MONTH. → NEXT YEAR. |
+| 12.4–15.6 | El tono baja | La mamá toca la puerta con la cena; él no abre | MOM · DINNER IS READY, SON. |
+| 15.6–18.95 | Se apaga | El papá deja unos tenis nuevos y sale a trabajar | nota: Whenever you're ready. — Dad |
+| 18.95–21.35 | **Nada** | Espalda con espalda, la puerta en medio. Ella llora y le escribe | MOM · DEPRESSION |
+| 21.35–24.35 | **Nada** | 11:59 PM: le llega el mensaje y el teléfono se apaga | Happy new year, son. I love you. |
+| 24.35–28.65 | **Nada** | Reza | GOD… · HELP ME. |
+| 28.65–35.75 | **Nada** | La mano de luz le quita la venda despacio, se ven sus ojos, le seca la lágrima y lo levanta | YOU ARE MY SON. → WHY NOT NOW? |
+| 35.75–37.6 | Impulso | Cordones, perilla, puerta | — |
+| **37.62** | **Beat** | **Ya va corriendo.** Flexiones, pesas, la mesa con sus papás. TOMORROW se encoge | DAY 1 · DAY 30 · DAY 90 · DAY 200 |
+| 49.1–54.0 | Beat, luego se corta | Vuelve a la escalera, TOMORROW es gigante y lo tumba; **la mano lo atrapa** | DAY 364 |
+| 54.0–62.8 | Beat | Sube con fuerza, amanece y TOMORROW se deshace. Sus papás lo esperan arriba | DAY 365 · MOM · DAD |
+| 62.8–66.3 | Beat | Abrazo; la escalera resulta ser **2027** | SON · I DIDN'T DO IT ALONE. |
+| 66.3–72.2 | Beat que se va | TOMORROW se rompe y queda la respuesta | DON'T WAIT FOR TOMORROW → START NOW. |
+
+### Reglas para los próximos videos
+- **Lectura:** cada frase se ve completa por lo menos 0.6 s + 1 s por cada 12 letras, y nunca menos de 1.5 s. Las etiquetas, 1 s o más. Se mide con `node revisa_textos.js`.
+- **Momentos emotivos:** 4 s como mínimo, una sola acción por plano y cámara lenta pero nunca quieta.
+- **Etiquetas sobre la cabeza:** nombran lo que el personaje carga (DEPRESSION, blanca), a su enemigo (TOMORROW, azul), a su familia (MOM, DAD, crema) y el avance (DAY N, naranja). La que abre el video vuelve cambiada al final: DEPRESSION pasa a ser SON.
+- **El beat vuelve justo en el primer cuadro de la acción.** El hueco sin música se llena con efectos.
+- **Poses:** un brazo o una rodilla que atraviesa otra parte del cuerpo rompe el contorno negro. Hay que mirar cada escena lenta en tamaño real antes del render final.
+- **Peso:** el archivo para TikTok, por debajo de 70 MB.
+
+### Cómo se rehace
+    cd motor && npm install                                  # three; además hace falta Playwright con Chromium
+    node render.js 0 2166 1 ../cuadros 1 0                   # 1.3 s por cuadro con 4 a la vez (dividir el rango)
+    node revisa_textos.js                                    # lectura, textos que se pisan, zona segura
+    # sonido: ver audio/SONIDOS.md
+    ffmpeg -framerate 30 -i ../cuadros/%04d.jpg -i mezcla.wav -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 320k video.mp4
+
+
+Las fuentes de `motor/recursos/fuentes/` son libres (SIL Open Font License 1.1; la licencia va dentro de cada archivo).
