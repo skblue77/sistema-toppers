@@ -88,7 +88,7 @@ const cuerpoTL=(()=>{const F=new Fusion();
   F.add(new T.CylinderGeometry(.335,.335,.03,44),'#090b12',{r:[Math.PI/2,0,0],p:[1.75,.375,s*1.022]});F.add(new T.CylinderGeometry(.355,.355,.03,44),'#090b12',{r:[Math.PI/2,0,0],p:[-1.9,.385,s*1.076]});
   F.caja(.05,.028,.50,'#dff4ff',[2.93,.172,s*.52],{glow:1,ink:0,r:[0,s*.22,0]})}
  F.add(placa([[1.1,.05],[1.1,.13],[-1.4,.13],[-1.6,.05]],1.62),NG2);F.caja(.10,.03,1.70,NG,[-3.14,1.13,0]);F.caja(.03,.034,1.66,NEO,[-3.20,1.13,0],{glow:1,ink:0});F.caja(.03,.05,1.35,NEO,[-2.97,.56,0],{glow:1,ink:0});
- F.caja(.04,.02,.52,'#dff4ff',[3.06,.160,0],{glow:1,ink:0});
+ F.caja(.04,.02,.52,'#dff4ff',[3.076,.160,0],{glow:1,ink:0});
  return F})();
 const anillo=r=>{const F=new Fusion();for(let i=0;i<3;i++)F.add(new T.RingGeometry(r-.045,r,24,1,i*TAU/3+.12,TAU/3-.34),NEO,{glow:1,ink:0,p:[0,0,.018]});F.add(new T.RingGeometry(.03,.06,20),NEO,{glow:1,ink:0,p:[0,0,.018]});for(let i=0;i<3;i++)F.add(placa([[.09,-.012],[.09,.012],[r-.08,.03],[r-.08,-.03]],.01),'#2a3350',{m:M4([0,0,.012],[0,0,i*TAU/3]),ink:0});return F};
 const an1=anillo(.30),an2=anillo(.315);

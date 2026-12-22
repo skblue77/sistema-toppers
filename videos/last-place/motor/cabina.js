@@ -45,7 +45,7 @@ export class Cabina{
   const n=Math.round(cl(o.rpm??.5)*15),bl=o.rpm>.97&&(t*30|0)%4<2;this.led.forEach(([m,q,c],i)=>{const on=(i<n&&!bl)||(o.ledRojo&&i>=0&&((t*8|0)%2==0));const col=o.ledRojo?'#ff2d22':c;m.material.color.set(on?col:'#1a1d28');q.material.color.set(col);q.material.opacity=on?.8:0});
   this.pinta(o.pant||{});this.pg.material.opacity=o.pant?.off?0:.10;
   const w=o.viento??.5,vu=o.vuelta||0;this.hoja.rotation.set((-.10-.30*w)+noise(t*9,3)*.10*w,vu+noise(t*7,1)*.16*w,noise(t*5.3,2)*.05*w);this.papel.rotation.set(0,-Math.PI/2,.05,'YXZ');this.rayo.material.opacity=o.rayo||0;
-  this.esp.forEach((p,i)=>p.br.material.opacity=(o.azul||0)*(i==(o.ladoAzul??0)?1:.0));this.usaEsp=o.espejo}
+  this.esp.forEach((p,i)=>p.br.material.opacity=(o.azul||0)*(i==(o.ladoAzul??0)?1:.0));this.usaEsp=o.espejo??1}   // los espejos siempre reflejan lo que viene atras
  // mundo: escena para el espejo
  pre(R,S){if(!this.usaEsp)return;const p=this.A.mundo(.80,.95,.45*(this.usaEsp==2?-1:1)),q=this.A.mundo(-40,.55,(this.usaEsp==2?-1:1)*1.6);this.cr.position.copy(p);this.cr.up.set(0,1,0);this.cr.lookAt(q);this.cr.updateMatrixWorld();const v=[this.A.g.visible];this.A.g.visible=false;R.setRenderTarget(this.rt);R.render(S,this.cr);this.A.g.visible=v[0]}
  // enciende la vista de cabina (esconde la carroceria y el casco)

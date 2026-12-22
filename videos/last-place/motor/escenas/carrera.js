@@ -4,14 +4,14 @@ import {S,G,env,A,Z,R,Ca,Ro,Ll,Sa,CK,OCULTA,base,pon,est,toma,ps,rel,cierra,tagC
 const voz=(s,y,a,o={})=>({s,x:o.x??540,y,z:60,a,...o});
 /* 1. parrilla: en sus ojos, cinco luces rojas */
 const sal=t=>{const u=Math.max(0,t-E.salida);return[-8+.5*31*u*u-Math.max(0,u-1.9)*Math.max(0,u-1.9)*15.5*.0,-3+3*ss(.5,3,u)]};
-export function grilla(t){base(t,0,{bt:.80,vig:.25});const n=X.luces.filter(x=>t>=x).length,off=t>=E.salida-.001;P.luz5(off?0:n);pon(A,sal,t,{roc:0});Ca.usa(true);const ul=n?t-X.luces[n-1]:9,gol=Math.exp(-ul*9);light(env,0,ps(24,0,6.6),'#ff3a20',75,off?0:(.10*n+.30*gol));
+export function grilla(t){base(t,0,{bt:.80,vig:.25});const n=X.luces.filter(x=>t>=x).length,off=t>=E.salida-.001;P.luz5(off?0:n);pon(A,sal,t,{roc:0});pel.forEach(([n,s0,o])=>pon(R[n],()=>[s0,o],t,{roc:0}));Ca.usa(true);const ul=n?t-X.luces[n-1]:9,gol=Math.exp(-ul*9);light(env,0,ps(24,0,6.6),'#ff3a20',75,off?0:(.10*n+.30*gol));
  const rev=.34+.05*noise(t*9,2)+.45*Math.exp(-Math.pow((t-1.05)/.13,2))+.55*ss(1.70,2.12,t);Ca.set({t,rpm:cl(rev),pant:{m:'1',v:0,p:1,d:'HOLD'},viento:.12,dir:noise(t*1.3,4)*.03});
  Ca.ojo({t,sh:.5+.8*ss(1.6,2.2,t)+gol*.8,fov:lp(90,80,ss(0,2.2,t)),y:lp(.045,.085,ss(0,1.6,t)),p:lp(-.015,.045,ss(0,1.2,t))});Ll.set(t,.55,V());
  return cierra({texts:[voz('THIS RACE',250,dur(t,.12,2.12,.16,.10),{z:76}),voz('IS YOUR LIFE.',345,dur(t,.34,2.14,.16,.10),{z:76,c:'#ffb469'})],over:(x,c)=>{visera(x,c,t,{v:.12,n:20,z:.8});aro(x,.7)}})}
 /* 2. salida: la camara sale por el halo, se da vuelta y ve al peloton atras */
 const pel=[['FEAR',-16,3,.90],['DOUBT',-24,-3,.86],['PRESSURE',-32,3,.84],['OTRO1',-40,-3,.80],['OTRO2',-48,3,.78],['OTRO3',-56,-3,.76]];
 export function salida(t){base(t,0,{shutter:.7});const u=t-E.salida,e=pon(A,sal,t,{roc:u>.25?1:0,cerca:2.2}),out=ss(1.28,2.15,u),dentro=u<1.60;
- pel.forEach(([n,s0,o,k],i)=>{if(u>1.2)pon(R[n],tt=>{const q=Math.max(0,tt-E.salida-.05);return[s0+.5*31*k*q*q,o+(i%2?1.6:-1.7)*ss(.8,3,q)*(i<3?1:.4)]},t,{rn:40,rg:20})});
+ pel.forEach(([n,s0,o,k],i)=>{pon(R[n],tt=>{const q=Math.max(0,tt-E.salida-.05);return[s0+.5*31*k*q*q,o+(i%2?1.6:-1.7)*ss(.8,3,q)*(i<3?1:.4)]},t,u>1.2?{rn:40,rg:20}:{roc:0})});
  if(dentro){Ca.usa(true);A.g.updateMatrixWorld(true)}const g=marcha(e.v),kick=Math.exp(-u*5);
  if(dentro){Ca.set({t,rpm:g.rpm,pant:{m:g.m,v:g.kmh,p:1,d:'GO GO GO'},viento:.2+.6*ss(0,1.2,u),dir:.10*Math.sin(u*7)*Math.exp(-u*1.2)})}
  if(u<1.28)Ca.ojo({t,sh:1.4+3.2*kick,fov:80+20*ss(0,.5,u),y:.085*(1-ss(0,.5,u)),p:.045-.03*ss(0,.4,u)+.06*kick,r:.02*Math.sin(u*9)*kick});

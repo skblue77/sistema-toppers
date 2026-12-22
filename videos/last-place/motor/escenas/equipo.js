@@ -22,7 +22,7 @@ export function toma(p,m,fov=50,o={}){const t=o.t||0,s=o.sh||0;cam.near=o.near||
 export const ps=(s,o,y=0)=>P.pos(s,o,y);
 // punto relativo a un carro (sin su cabeceo): x adelante, y arriba, z derecha
 export const rel=(c,x,y,z)=>{const h=c.e.h,p=c.e.p;return V(p.x+Math.cos(h)*x+Math.sin(h)*z,y,p.z-Math.sin(h)*x+Math.cos(h)*z)};
-export const cierra=(o={})=>{Ro.fin(o.roc||'#aebce8');Ch.fin();const cb=o.cab;return{scene:S,refl:P.refl,pre:(R,O)=>{P.clima(KC,o.clima);P.tam(R,O);if(cb&&Ca.g.visible)Ca.pre(R,S);o.pre&&o.pre(R,O)},texts:o.texts||[],over:o.over}};
+export const cierra=(o={})=>{Ro.fin(o.roc||'#aebce8');Ch.fin();return{scene:S,refl:P.refl,pre:(R,O)=>{P.clima(KC,o.clima);P.tam(R,O);if(Ca.g.visible)Ca.pre(R,S);o.pre&&o.pre(R,O)},texts:o.texts||[],over:o.over}};
 // etiqueta que flota sobre un carro
 export const TG={YOU:{c:'#fff6e2',gl:'rgba(255,140,40,.95)',st:'rgba(60,24,6,.78)'},'TOO LATE':{c:'#c4ebff',gl:'rgba(60,150,255,.95)',st:'rgba(4,14,34,.85)'},FEAR:{c:'#ead7ff',gl:'rgba(160,90,240,.95)'},DOUBT:{c:'#d8fff6',gl:'rgba(90,200,190,.9)'},PRESSURE:{c:'#ffdcd4',gl:'rgba(255,70,60,.95)'},MOM:{c:'#fff1d6',gl:'rgba(255,190,110,.8)'},DAD:{c:'#fff1d6',gl:'rgba(255,190,110,.8)'},SON:{c:'#fff1d6',gl:'rgba(255,190,110,.8)'}};
 export const tagC=(c,s,o={})=>{const p=c.mundo(o.x??-.3,(c==Z?1.32:1.28)+(o.sube||0),0);const f=p.clone().sub(cam.position),n=V();cam.getWorldDirection(n);const z=o.z||58,dd=f.dot(n),nx=dd>.5?Math.abs(p.clone().project(cam).x):9,vis=ss(1.6,3.4,dd)*(1-ss(.98,1.22,nx));return{tag:1,s,at:p,dy:-z*.7,...TG[s],...o,z,a:(o.a??1)*vis}};
