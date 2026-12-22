@@ -71,12 +71,9 @@ A(sub(.35,120,58,.03,.09,2,.6),16.5,-15,.5,small=-6,big=-9,name='se cierra la pu
 for q in(16.9,17.4,17.9,18.4):tic(q,-19)
 M.log+=[(16.9,'reloj del pasillo',-19)]
 A(rms(np.stack([filt(R.standard_normal(n_(7)),60,260) for _ in range(2)],1),.0045)*env(7,[(0,0),(.4,1),(6.6,1),(7,0)])[:,None],16.5,0)
-sb=banco('llanto')
-if sb is None:
-    for i,q in enumerate((16.85,17.2,17.5,17.95,18.3)):   # sollozo sintetico: aire + voz que se quiebra
-        d=.3;t=tt(d);f0=(430-60*(t/d)+26*np.sin(TAU*9*t))*(1-.05*i/4);p=TAU*np.cumsum(f0)/SR;v=sum(np.sin(h*p)/h**1.1 for h in range(1,14));v=sosfilt(butter(2,[480,1250],'bp',fs=SR,output='sos'),v)+.4*sosfilt(butter(2,[2300,3300],'bp',fs=SR,output='sos'),v)
-        A(norm(filt(norm(v)+.9*respira('in',d,i+60),300,4200))*env(d,[(0,0),(.05,.7),(.16,1),(.3,0)]),q,-15-1.2*(i%2),.4,small=-7,big=-20,name='sollozo de la mama (sintetico)')
-else:A(sb,16.72,-9,.35,small=-8,big=-20,name='llanto de la mama')
+sb=banco('llanto')   # si no hay otra grabacion: respiracion quebrada y quejidos reales (CC0); sus tiempos calzan con SOB en casa.js
+if sb is None:sb=fade(norm(esc('3-112557-A-23',2.50,4.72,170)),.02,.30);sb=norm(sb/(np.sqrt(media(sb**2,.12))+.03)**.55)   # empareja: el primer quejido no tapa a los demas
+A(sb,16.79,-11,.32,small=-7,big=-19,name='llanto de la mama')
 for i in range(4):A(toque(90+i),16.95+i*.5,-26,-.5,small=-10)
 # ============ 6. 11:59 - SE APAGA (18.7-21) ============
 t=tt(.42);v=np.tanh(3*np.sin(TAU*158*t))*(.75+.25*np.sin(TAU*31*t));A(norm(filt(v,120,2600))*env(.42,[(0,0),(.02,1),(.38,1),(.42,0)]),18.76,-15,small=-14,name='vibra: mensaje de Mom')

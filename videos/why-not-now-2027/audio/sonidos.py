@@ -68,11 +68,13 @@ def pagina(seed=0):
     t=tt(d);r=np.random.default_rng(seed);fl=.6+.4*np.sign(np.sin(TAU*(38+r.uniform(-6,6))*t+2*np.sin(TAU*9*t)));fl=media(fl,.00136);return norm(y*fl)
 def toque(seed=0):
     r=np.random.default_rng(seed);t=tt(.07);return norm(np.sin(TAU*210*t)*np.exp(-t/.011)*.8+filt(r.standard_normal(len(t)),1800,6500)*np.exp(-t/.0035)*.5+np.sin(TAU*1250*t)*np.exp(-t/.006)*.25)
-def respira(kind,dur,seed=0):  # aire por la boca: ruido con formantes
-    r=np.random.default_rng(seed);x=r.standard_normal(n_(dur));o=0
-    F={'in':[(900,.5,.5),(1900,.35,.9),(3600,.4,1.),(6200,.4,.45)],'out':[(520,.5,1.),(1250,.4,.8),(2500,.35,.4),(4300,.4,.18)]}[kind]
-    for f,b,a in F:o=o+a*rms(sosfilt(butter(2,[f*2**-b,f*2**b],'bp',fs=SR,output='sos'),x),.1)
-    e=env(dur,[(0,0),(dur*.55,.8),(dur*.8,1),(dur,0)] if kind=='in' else [(0,0),(dur*.12,1),(dur*.4,.55),(dur,0)]);return norm(o*e**1.3)
+_AIRE={}
+def respira(kind,dur,seed=0,tono=.88):  # respiracion real grabada (CC0), recortada a la duracion pedida
+    if not _AIRE:
+        y=esc('2-95567-A-23',0,5,220)
+        for k,L in(('out',((.08,.6),(1.28,1.82),(2.46,3.0))),('in',((.66,1.25),(1.88,2.45),(3.07,3.6)))):_AIRE[k]=[norm(y[n_(p):n_(q)]) for p,q in L]
+    L=_AIRE[kind];x=L[seed%len(L)];k=max(tono,len(x)/SR/dur*.8) if len(x)/SR/dur<1.5 else tono*1.12;x=ritmo(x,k);m=n_(dur);x=x[:m] if len(x)>=m else np.pad(x,(0,m-len(x)))
+    return norm(fade(x,.012 if kind=='out' else .03,dur*.45))
 def brillo(dur,dens,seed=0,base=830.6,esc_=(0,2,4,7,9,12,14,16,19,21,24),d=.22):
     """destellos: granos de campanita en escala; dens [(t,granos/s)]"""
     r=np.random.default_rng(seed);y=np.zeros((n_(dur+.8),2));q=0.;a=np.array(dens,float)

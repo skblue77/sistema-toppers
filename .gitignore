@@ -6,3 +6,4 @@ videos/*/audio/*.mp4
 node_modules
 videos/*/audio/banco/
 __pycache__/
+videos/*/entrega/
