@@ -10,13 +10,13 @@ export class Cabina{
   for(const s of[1,-1]){for(const[a,b]of[[[1.98,.47,.13],[1.82,.47,.68]],[[1.52,.49,.16],[1.80,.47,.68]],[[2.02,.33,.10],[1.83,.24,.68]]])F.vara([a[0],a[1],s*a[2]],[b[0],b[1],s*b[2]],.0155,'#2c303e');
    F.add(curva([[.47,.655,s*.20],[.40,.668,s*.262],[.20,.69,s*.285],[-.10,.70,s*.29],[-.4,.71,s*.27]],.040,26,12),'#fff',{liv:2});F.add(curva([[.46,.690,s*.19],[.39,.704,s*.248],[.20,.728,s*.268],[-.10,.738,s*.272]],.013,26,8),'#fff3df');F.add(placa([[.45,.44],[.45,.66],[-.4,.70],[-.4,.44]],.02),'#1a1d29',{p:[0,0,s*.27],ink:0});
    // espejo
-   F.vara([.70,.66,s*.27],[.86,.79,s*.395],.009,'#20232e');F.add(loft([[.846,.822,s*.405,.098,.042],[.88,.822,s*.405,.102,.047],[.94,.822,s*.405,.070,.026]],{n:22,m:2}),'#fff',{liv:2})}
+   F.vara([.70,.66,s*.27],[.86,.79,s*.395],.009,'#20232e');F.add(loft([[.8425,.822,s*.405,.1035,.0465,7,7],[.852,.822,s*.405,.1075,.0505,6,6],[.89,.822,s*.405,.102,.046,4,4],[.945,.822,s*.405,.066,.026,3,3]],{n:40,m:2}),'#fff',{liv:2})}
   F.add(placa([[.42,.44],[.50,.66],[.44,.665],[.36,.44]],.5),'#141722',{ink:0});
   F.mesh(env,{liv:pinta(Y),acc:Y.a,glos:.8,ink:.006},g);
   // halo visto desde adentro
   const HF=new Fusion();HF.add(curva([[-.45,.86,.36],[-.2,1.06,.37],[.08,1.145,.30],[.29,1.16,.15],[.355,1.155,0],[.29,1.16,-.15],[.08,1.145,-.30],[-.2,1.06,-.37],[-.45,.86,-.36]],.030,54,14),'#3a4052');HF.add(curva([[.355,1.155,0],[.42,1.0,0],[.60,.655,0]],.0108,18,12),'#3a4052');HF.mesh(env,{glos:.7,ink:.005},g);
   // espejos: imagen real de atras
-  this.rt=new T.WebGLRenderTarget(420,170,{type:T.HalfFloatType});this.cr=new T.PerspectiveCamera(17,420/170,.4,300);const mm=new T.MeshBasicMaterial({map:this.rt.texture});this.esp=[1,-1].map(s=>{const p=new T.Mesh(new T.PlaneGeometry(.178,.070),mm);p.position.set(.842,.822,s*.405);p.rotation.y=-Math.PI/2;p.scale.x=-1;p.material.side=T.DoubleSide;g.add(p);const br=glow(g,[.82,.822,s*.405],[.5,.34],'#6fc8ff',0);p.br=br;return p});
+  this.rt=new T.WebGLRenderTarget(420,170,{type:T.HalfFloatType});this.cr=new T.PerspectiveCamera(17,420/170,.4,300);const mm=new T.MeshBasicMaterial({map:this.rt.texture});this.esp=[1,-1].map(s=>{const p=new T.Mesh(new T.PlaneGeometry(.190,.077),mm);p.position.set(.8405,.822,s*.405);p.rotation.y=-Math.PI/2;p.scale.x=-1;p.material.side=T.DoubleSide;g.add(p);const br=glow(g,[.82,.822,s*.405],[.42,.24],'#6fc8ff',0);br.material.depthTest=false;p.br=br;return p});
   // volante
   const D=this.D=new T.Group();D.position.set(.385,.655,0);D.quaternion.copy(RV);g.add(D);const R=this.R=new T.Group();D.add(R);
   const VF=new Fusion();VF.add(placa([[-.100,.088],[.100,.088],[.128,.070],[.132,.02],[.126,-.055],[.095,-.088],[-.095,-.088],[-.126,-.055],[-.132,.02],[-.128,.070]],.022,{b:.006}),'#1b1e2a');

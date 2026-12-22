@@ -15,7 +15,7 @@ export const CURVAS={c1:700,c2:1050,ultima:1580};   // donde empieza cada curva
 export const S=new T.Scene(),G=new T.Group();S.add(G);
 const CH=[],reg=(o,s,ld,l=45,det=0)=>{const c=pos(s,0);CH.push({o,c,ld,l,det});return o};
 export const lado={izq:true,der:true,lejos:300};S.background=C('#0c1226');
-export const env=M.Env({amb:'#c6d0f4',shade:'#5a669e',L:[.25,.85,.45],rim:'#8fb6ff',rimD:[-.6,.6,-.5],fog:'#1c2547',fn:60,ff:260,ink:'#05070f'});env.uGlo={value:C('#bcd4ff')};
+export const env=M.Env({amb:'#c6d0f4',shade:'#5a669e',L:[.25,.85,.45],rim:'#8fb6ff',rimD:[-.6,.6,-.5],fog:'#222d57',fn:60,ff:260,ink:'#05070f'});env.uGlo={value:C('#bcd4ff')};
 export const envP=env;
 const D1=dome(G,{seed:31,stops:[[0,'#070b1c'],[.25,'#0f1735'],[.40,'#1d2a56'],[.47,'#31406f'],[.495,'#5a5f8c'],[.505,'#2a3560'],[1,'#141b36']],clouds:[{n:120,y0:.06,y1:.40,r0:26,r1:90,sx:5,c:['#0b1026','#121a38','#1a2448'],a:.7},{n:60,y0:.26,y1:.46,r0:12,r1:36,sx:9,c:['#33416f','#27335d'],a:.5}]});
 const D2=dome(G,{seed:32,stops:[[0,'#3a4f9a'],[.20,'#6a6fb4'],[.34,'#c0809f'],[.42,'#ff9d6c'],[.475,'#ffc777'],[.50,'#ffe7ae'],[.52,'#c98a78'],[1,'#5a4a6a']],sun:[.5,.462,'#ffc05c',46,'#fff7dc'],clouds:[{n:70,y0:.10,y1:.40,r0:16,r1:50,sx:7,c:['#ff9f86','#ffc08a','#e07f94'],a:.42},{n:50,y0:.05,y1:.30,r0:20,r1:60,sx:6,c:['#7a6fb0','#a47aa8'],a:.4}]});
@@ -63,7 +63,7 @@ const letras=(s,b,c)=>canvas(1024,128,(x,w,h)=>{x.fillStyle=b;x.fillRect(0,0,w,h
 const AV=[['KEEP GOING','#1d2344','#fff3df'],['FAITH','#ff7a1c','#fff7ea'],['NEVER QUIT','#e9ecf6','#1d2344'],['ONE MORE LAP','#1c5b8a','#eaf6ff'],['DREAM BIG','#c23340','#fff0e6']].map(a=>mat(env,'#ffffff',{map:letras(...a),band:1,side:T.DoubleSide}));
 const tira=(s0,s1,o,y0,y1,m,rep,o2=o,ds=6)=>{const p=[],u=[],n=[],ix=[];let i=0;for(let s=s0;s<=s1+.01;s+=ds){const a=pos(s,o,y0),b=pos(s,o2,y1);p.push(a.x,a.y,a.z,b.x,b.y,b.z);u.push((s-s0)/rep,0,(s-s0)/rep,1);const h=rumbo(s),sg=o>0?-1:1;for(let k=0;k<2;k++)n.push(Math.sin(h)*sg,.2,Math.cos(h)*sg);if(i)ix.push(i*2-2,i*2-1,i*2,i*2-1,i*2+1,i*2);i++}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setIndex(ix);const q=new T.Mesh(g,m);G.add(q);return q};
 export const luces=[];const TROZO=60;
-const mGente=[mat(env,'#ffffff',{map:gT[0],soft:1,side:T.DoubleSide,glow:.16})],mAla=new T.MeshBasicMaterial({map:alam,transparent:true,opacity:.30,depthWrite:false,side:T.DoubleSide});
+const mGente=[mat(env,'#ffffff',{map:gT[0],soft:1,side:T.DoubleSide,glow:.30})],mAla=new T.MeshBasicMaterial({map:alam,transparent:true,opacity:.30,depthWrite:false,side:T.DoubleSide});
 // muro con caucho/colores, postes, vallas
 export const muroEn=(s,ld)=>{const k=curvaEn(s),kk=Math.abs(k)>.002;return ld*(Math.sign(k)==-ld&&kk?19:(s>-300&&s<430)?10.4:12.2)};   // por fuera de la curva hay escapatoria
 {const oS=[-1,1].map(ld=>{const a=[];for(let s=INI;s<=LARGO;s++)a.push(muroEn(s,ld));return suave(a,26)});const mu=(s,ld)=>oS[ld>0?1:0][cl(Math.round(s-INI),0,oS[0].length-1)];
@@ -101,7 +101,7 @@ export function luz5(n){semaforo.forEach((L,i)=>L.forEach(([m,g])=>{const v=i<n;
 const mz=(u,a,b,k)=>u.value.set(a).lerp(C(b),k);
 export function clima(k,o={}){const w=o.moj??lp(1,.35,ss(.35,1,k));D1.position.copy(cam.position);D2.position.copy(cam.position);D1.position.y=D2.position.y=0;D2.material.opacity=ss(0,.75,k);D2.rotation.y=(o.sol??0);D1.rotation.y=o.sol??0;
  lejos.forEach(m=>{m.position.set(cam.position.x,m.userData.h/2-9,cam.position.z);m.material.color.copy(m.userData.c1).lerp(m.userData.c2,k)});
- mz(env.uAmb,'#c6d0f4','#fff0dc',k);mz(env.uShade,'#5a669e','#8a7298',k);mz(env.uRim,'#8fb6ff','#ffc27a',k);mz(env.uFogC,'#1c2547','#e2a184',k);mz(env.uGlo,'#bcd4ff','#fff0cc',k);env.uFogN.value=lp(60,90,k);env.uFogF.value=lp(260,420,k);
+ mz(env.uAmb,'#c6d0f4','#fff0dc',k);mz(env.uShade,'#5a669e','#8a7298',k);mz(env.uRim,'#8fb6ff','#ffc27a',k);mz(env.uFogC,'#222d57','#e2a184',k);mz(env.uGlo,'#bcd4ff','#fff0cc',k);env.uFogN.value=lp(60,90,k);env.uFogF.value=lp(260,420,k);
  mz(pU.uAsf,'#5c668c','#7a7488',k);mz(pU.uFue,'#7280b0','#a08a90',k);mz(pU.uPas,'#2d5570','#6b7a4e',k);pU.uWet.value=w;pU.uLuz.value=lp(1.2,.15,k);pU.uSol.value=k;luces.forEach((l,i)=>l.material.opacity=(i%2?.16:.55)*(1-.8*k));lado.k=k;S.background.set(k>.5?'#e2a184':'#0c1226')}
 // que se dibuja: lejos de la camara nada; en el reflejo, sin contornos ni detalles
 const vis=(re)=>{const L=lado.lejos+(lado.k||0)*110,p=cam.position;for(const q of CH){const d=Math.hypot(q.c.x-p.x,q.c.z-p.z)-q.l;q.o.visible=(q.ld<0?lado.izq:lado.der)&&d<(re?Math.min(L,190):L)&&!(re&&q.det)}};
