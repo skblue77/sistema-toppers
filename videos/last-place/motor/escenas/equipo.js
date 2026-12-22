@@ -14,7 +14,7 @@ let KC=0;export function base(t,k=0,o={}){KC=k;for(const q of OCULTA)q.visible=f
 export const est=(f,t)=>{const q=f(t),e=.016,b=f(t+e),a=f(t-e),v=(b[0]-a[0])/(2*e),vo=(b[1]-a[1])/(2*e);return{s:q[0],o:q[1],d:q[2]||0,v,vo,p:P.pos(q[0],q[1]),h:P.rumbo(q[0])-Math.atan2(vo,Math.max(12,Math.abs(v)))}};
 export function pon(c,f,t,o={}){const e=est(f,t),e2=est(f,t+.05),e1=est(f,t-.05),ac=(e2.v-e1.v)/.1,k=P.curvaEn(e.s),al=e.v*e.v*k+(e2.vo-e1.vo)/.1;c.ver(true);const vb=Math.min(1,Math.abs(e.v)/60);
  const cab=cl(ac*.0006,-.016,.016)+noise(t*31,c.id||1)*.0022*vb,rol=cl(-al*.0007,-.03,.03)+noise(t*27,(c.id||1)+4)*.0016*vb;
- c.set(e.p,e.h+e.d,{giro:o.giro??e.s,dir:-(k*3.6*2.4+(e2.vo-e1.vo)*.010)+(o.dir||0),cab,rol,alto:noise(t*23,(c.id||1)+9)*.004*vb+(o.alto||0),mira:o.mira,ladea:o.ladea,agacha:o.agacha,luz:o.luz??((t*7|0)%2?1:.45),cara:o.cara});c.e=e;
+ c.set(e.p,e.h+e.d,{giro:o.giro??e.s,giroD:o.giroD,dir:-(k*3.6*2.4+(e2.vo-e1.vo)*.010)+(o.dir||0),cab,rol,alto:noise(t*23,(c.id||1)+9)*.004*vb+(o.alto||0),mira:o.mira,ladea:o.ladea,agacha:o.agacha,luz:o.luz??((t*7|0)%2?1:.45),cara:o.cara});c.e=e;
  if(o.roc!==0)Ro.carro(tt=>{const q=est(f,tt),ch=o.chorro?o.chorro(tt):0;if(ch>.02)return{p:q.p,h:q.h+q.d,hv:q.h+q.d+Math.PI,v:ch};return{p:q.p,h:q.h+q.d*(o.rocd??0),hv:q.h,v:Math.abs(q.v)}},t,{sem:NS++,k:o.roc??1,n:o.rn,g:o.rg,cerca:o.cerca,vk:o.vk,rojo:c==Z?0:(o.rojo??.6),vida:o.vida});return e}
 TODOS.forEach((c,i)=>c.id=i+1);
 // camara libre: p y m vectores del mundo

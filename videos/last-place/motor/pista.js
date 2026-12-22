@@ -63,6 +63,8 @@ const letras=(s,b,c)=>canvas(1024,128,(x,w,h)=>{x.fillStyle=b;x.fillRect(0,0,w,h
 const AV=[['KEEP GOING','#1d2344','#fff3df'],['FAITH','#ff7a1c','#fff7ea'],['NEVER QUIT','#e9ecf6','#1d2344'],['ONE MORE LAP','#1c5b8a','#eaf6ff'],['DREAM BIG','#c23340','#fff0e6']].map(a=>mat(env,'#ffffff',{map:letras(...a),band:1,side:T.DoubleSide}));
 const tira=(s0,s1,o,y0,y1,m,rep,o2=o,ds=6)=>{const p=[],u=[],n=[],ix=[];let i=0;for(let s=s0;s<=s1+.01;s+=ds){const a=pos(s,o,y0),b=pos(s,o2,y1);p.push(a.x,a.y,a.z,b.x,b.y,b.z);u.push((s-s0)/rep,0,(s-s0)/rep,1);const h=rumbo(s),sg=o>0?-1:1;for(let k=0;k<2;k++)n.push(Math.sin(h)*sg,.2,Math.cos(h)*sg);if(i)ix.push(i*2-2,i*2-1,i*2,i*2-1,i*2+1,i*2);i++}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setIndex(ix);const q=new T.Mesh(g,m);G.add(q);return q};
 export const luces=[];const TROZO=60;
+// una tribuna llena de gente, para tomas sueltas
+export const llena=(s0,s1,o,y0,y1,o2,rep=34)=>tira(s0,s1,o,y0,y1,mGente[0],rep,o2,15);
 export const malla=k=>{mAla.opacity=.30*k};
 const mGente=[mat(env,'#ffffff',{map:gT[0],soft:1,side:T.DoubleSide,glow:.30})],mAla=new T.MeshBasicMaterial({map:alam,transparent:true,opacity:.30,depthWrite:false,side:T.DoubleSide});
 // muro con caucho/colores, postes, vallas
