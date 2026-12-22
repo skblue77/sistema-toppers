@@ -110,6 +110,9 @@ Escenas y textos más lentos, que se note TOMORROW, una etiqueta de estado al in
 - **Etiquetas sobre la cabeza:** nombran lo que el personaje carga (DEPRESSION, blanca), a su enemigo (TOMORROW, azul), a su familia (MOM, DAD, crema) y el avance (DAY N, naranja). La que abre el video vuelve cambiada al final: DEPRESSION pasa a ser SON.
 - **El beat vuelve justo en el primer cuadro de la acción.** El hueco sin música se llena con efectos.
 - **Poses:** un brazo o una rodilla que atraviesa otra parte del cuerpo rompe el contorno negro. Hay que mirar cada escena lenta en tamaño real antes del render final.
+- **Contornos cortados:** si un personaje se apoya en la pared o el piso, su contorno negro queda a medias y salen puntas. Se arregla con `atras()` (empuja la pared en profundidad) y `sentado()` (quita esos contornos y pone una sombra de contacto).
+- **Caras con luz cálida:** los ojos tienen que verse negros y nítidos. Umbral de resplandor `bt` de .92 o más y `uGlow` de .4 en la piel; con más resplandor la cara se lava.
+- **Lágrimas:** clase `Lagrima` de `motor/lagrimas.js` (crece, resbala, deja rastro, cae y salpica).
 - **Peso:** el archivo para TikTok, por debajo de 70 MB.
 
 ### Cómo se rehace
@@ -117,7 +120,11 @@ Escenas y textos más lentos, que se note TOMORROW, una etiqueta de estado al in
     node render.js 0 2166 1 ../cuadros 1 0                   # 1.3 s por cuadro con 4 a la vez (dividir el rango)
     node revisa_textos.js                                    # lectura, textos que se pisan, zona segura
     # sonido: ver audio/SONIDOS.md
-    ffmpeg -framerate 30 -i ../cuadros/%04d.jpg -i mezcla.wav -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 320k video.mp4
+    # video: color exacto y sin bandas en los fondos oscuros
+    ffmpeg -framerate 30 -i ../cuadros/%04d.jpg -i mezcla.wav \
+      -vf "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+full_chroma_inp+bicubic,format=yuv420p" \
+      -c:v libx264 -preset slow -crf 19 -x264-params "aq-mode=3:deblock=-1,-1:psy-rd=1.0,0.20" \
+      -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 320k -movflags +faststart video.mp4
 
 
 Las fuentes de `motor/recursos/fuentes/` son libres (SIL Open Font License 1.1; la licencia va dentro de cada archivo).
