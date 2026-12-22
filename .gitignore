@@ -3,3 +3,6 @@ out/
 # cancion de terceros: se regenera con montar_musica.py
 videos/*/audio/*.m4a
 videos/*/audio/*.mp4
+node_modules
+videos/*/audio/banco/
+__pycache__/

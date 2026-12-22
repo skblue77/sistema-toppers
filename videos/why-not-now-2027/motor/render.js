@@ -1,0 +1,8 @@
+// node render.js <inicio> <fin> <paso> <carpeta> [escala] [submuestras] [desfase cada n]
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),p=require('path');
+const [,,a,b,step,dir,sc='1',N='0',list='']=process.argv;fs.mkdirSync(dir,{recursive:true});
+(async()=>{const s=http.createServer((q,r)=>{const f=p.join(__dirname,q.url=='/'?'index.html':q.url.split('?')[0]=='/'?'index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':'text/html'});r.end(fs.readFileSync(f))}).listen(0);
+const B=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const g=await B.newPage();g.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n').slice(0,4).join(' | ')));g.on('console',m=>{const x=m.text();if(m.type()=='error'||/ERROR|THREE/.test(x))console.log(x.slice(0,900))});
+await g.goto('http://localhost:'+s.address().port+'/?sc='+sc);await g.waitForFunction('window.ready',null,{timeout:25000});const T=[];if(list)list.split(',').forEach(x=>T.push(Math.round(+x*30)));else for(let i=+a;i<+b;i+=+step)T.push(i);
+const t0=Date.now();let n=0;for(const i of T){const f=p.join(dir,String(i).padStart(4,'0')+'.jpg');if(!list&&+sc==1&&fs.existsSync(f)&&process.env.SKIP)continue;const d=await g.evaluate(([i,N])=>window.frame(i/30,N),[i,+N]);fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));n++}
+console.log(n,'cuadros',((Date.now()-t0)/Math.max(1,n)/1000).toFixed(2),'s/c');await B.close();s.close()})().catch(e=>{console.log('FALLO',e.message);process.exit(1)})
