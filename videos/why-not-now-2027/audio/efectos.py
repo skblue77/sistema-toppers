@@ -149,7 +149,7 @@ campanita(TQ,80,-12,0,2.4,name='LA TOCA: toque de luz');campanita(TQ+.02,85,-19,
 cristales(TQ+.05,-16,.05,40,1.5,840,'la palabra DEPRESSION se rompe');A(barrido(1.15,[(0,1500),(.4,3800),(1.15,6500)],.6,[(0,0),(.15,.6),(.5,1),(1.15,0)],61),X['venda']-.08,-14,big=-10,small=-10,name='la venda se desliza y se hace polvo')
 aire(X['ojos']+.1,'in',.75,-9.5,.05,'abre los ojos: respira hondo',small=-9,big=-18);aire(X['ojos']+1.0,'out',.95,-13,.05,small=-9)
 LS=X['lagrimaSeca'];tela(LS-.1,.4,-20,.1,1300,10,small=-9,name='le seca la lagrima');campanita(LS+.02,83,-20,.1,1.3)
-A(filt(PAL,None,6000),AG-.012,-6.5,name='le da la mano');A(sub(.3,130,70,.03,.09,2,.5),AG+.03,-24);tela(AG+.05,.5,-17,0,800,11,small=-10)
+tela(AG-.62,.62,-18,-.25,1100,12,small=-10,name='estira el brazo hacia la luz');A(filt(PAL,None,6000),AG-.012,-6.5,name='le da la mano');A(sub(.3,130,70,.03,.09,2,.5),AG+.03,-24);tela(AG+.05,.5,-17,0,800,11,small=-10)
 for i,q in enumerate((PQ+.02,PQ+.6)):latido(q,-13+i)
 A(barrido(CO-AG-.12,[(0,300),(.6,3400),(CO-AG-.12,4600)],.9,[(0,0),(.35,.28),(CO-AG-.2,1),(CO-AG-.12,0)],63),AG+.12,-8,big=-16,name='se pone de pie')
 # musica de la luz: VI - III - V de la cancion, con instrumentos reales; se corta antes de los cordones
