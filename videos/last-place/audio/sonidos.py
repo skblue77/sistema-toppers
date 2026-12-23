@@ -5,8 +5,9 @@ SR=44100;TAU=2*np.pi
 ESC=os.environ.get('ESC50','/home/user/karolpiczak/esc-50/audio/');BANCO=os.environ.get('BANCO',os.path.join(os.path.dirname(os.path.abspath(__file__)),'banco'))
 R=np.random.default_rng(2027)
 SONIC=os.environ.get('SONIC','/usr/share/sonic-pi/samples/');SF2=os.environ.get('SF2','/usr/share/sounds/sf2/FluidR3_GM.sf2')
-TUN=.14    # la cancion esta 14 centesimos por encima de La 440: todo lo que tiene nota se afina con ella
-nota=lambda m:440*2**((m+TUN-69)/12)
+TUN=.22    # la cancion esta 22 centesimos por encima de La 440: todo lo que tiene nota se afina con ella
+TRAS=-2    # las partituras estan escritas en Re menor / Fa mayor; la cancion esta en Do menor / Mi bemol mayor: todo suena un tono mas abajo
+nota=lambda m:440*2**((m+TRAS+TUN-69)/12)
 n_=lambda s:int(round(s*SR))
 tt=lambda s:np.arange(n_(s))/SR
 db=lambda d:10**(d/20)
@@ -29,14 +30,14 @@ def sonic(name,k=1.,lo=None,hi=None,a=0,b=None):  # muestra CC0 de Sonic Pi, est
 def orq(notas,prog,dur,bateria=False,seed=0):   # con la variable CACHE (carpeta) guarda lo ya tocado y no lo repite
     c=os.environ.get('CACHE')
     if not c:return orq_(notas,prog,dur,bateria,seed)
-    import hashlib;f=os.path.join(c,hashlib.md5(repr((notas,prog,dur,bateria,seed,TUN,SF2)).encode()).hexdigest()+'.npy')
+    import hashlib;f=os.path.join(c,hashlib.md5(repr((notas,prog,dur,bateria,seed,TUN,TRAS,SF2)).encode()).hexdigest()+'.npy')
     if os.path.exists(f):return np.load(f)
     os.makedirs(c,exist_ok=True);y=orq_(notas,prog,dur,bateria,seed);np.save(f,y);return y
 def orq_(notas,prog,dur,bateria=False,seed=0):
     """instrumento real: notas [(t,midi,duracion,fuerza)], prog = programa General MIDI. Sale estereo y afinado con la cancion"""
     k=2**(TUN/12) if not bateria else 1.;ch=9 if bateria else 0;ev=[(0,bytes([0xC0|ch,prog]))]
     for t,m,d,v in notas:
-        for q in np.atleast_1d(m):ev+=[(t*k,bytes([0x90|ch,int(q),int(v)])),((t+d)*k,bytes([0x80|ch,int(q),0]))]
+        for q in np.atleast_1d(m)+(0 if bateria else TRAS):ev+=[(t*k,bytes([0x90|ch,int(q),int(v)])),((t+d)*k,bytes([0x80|ch,int(q),0]))]
     ev.sort(key=lambda e:e[0]);tr=b'';u=0
     def vl(n):
         o=[n&127];n>>=7
@@ -109,7 +110,7 @@ def brisa(d,seed=0,f0=240,raf=2.,alto=1.):
     r=np.random.default_rng(seed)
     def cam(k,lo,hi):q=np.random.default_rng(seed*7+k);m=int(d*raf*(1+.3*k))+3;return np.interp(tt(d),np.linspace(0,d,m),q.uniform(lo,hi,m))
     x=r.standard_normal(n_(d));return norm((filt(x,40,f0)*2.2+alto*filt(x,f0,f0*3)*cam(1,.1,.8))*cam(0,.25,1.)**1.6)
-def brillo(dur,dens,seed=0,base=nota(80),esc_=(0,2,4,7,9,12,14,16,19,21,24),d=.22):
+def brillo(dur,dens,seed=0,base=nota(77),esc_=(0,2,4,7,9,12,14,16,19,21,24),d=.22):
     """destellos: granos de campanita en escala; dens [(t,granos/s)]"""
     r=np.random.default_rng(seed);y=np.zeros((n_(dur+.8),2));q=0.;a=np.array(dens,float)
     while q<dur:

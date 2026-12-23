@@ -6,7 +6,7 @@ import {aro} from '../cabina.js';import {visera} from '../agua.js';import {torre
 const libre=g=>t=>{const q=g(t),e=.016,a=g(t-e),b=g(t+e);return[q[0],q[1],q[2]+Math.atan2((b[1]-a[1])/(2*e),Math.max(12,Math.abs(b[0]-a[0])/(2*e)))]};
 const choque=(t,t0,k=9)=>t<t0?0:Math.exp(-(t-t0)*k);
 // posiciones de la remontada, para la torre
-export const puesto=t=>K(t,[[R(1)+.45,20],[R(2)+.10,12,'lin'],[R(2)+.78,5,'lin'],[R(2)+.93,5],[R(2)+1.12,4],[R(3)+.92,4],[R(3)+1.12,3],[R(4)+.88,3],[R(4)+1.08,2],[E.fin,2]]);
+export const puesto=t=>K(t,[[R(1)+.29,20],[R(1)+1.453,14,'lin'],[R(2)+.087,14],[R(2)+.61,5,'lin'],[R(2)+.93,5],[R(2)+1.12,4],[R(3)+.92,4],[R(3)+1.12,3],[R(4)+.88,3],[R(4)+1.08,2],[E.fin,2]]);
 const latido=t=>Math.exp(-((t-E.arranca)%BEAT)*7);
 const torreR=(x,t,o={})=>{const p=puesto(t),mv=Math.abs(puesto(t+.05)-puesto(t-.05))>.01;torre(x,t,{pos:p,vuelta:'LAP',vuelta2:'57/57',flecha:mv?1:0,pulso:mv?.9:.35*latido(t),...o})};
 /* 16. vuelve el ritmo: patina, da la vuelta en una cortina de agua y sale de frente */
@@ -37,7 +37,7 @@ export function pasa(t){const u=t-E.pasa,b=cl(Math.floor(u/BAR),0,2),q=u-b*BAR,t
  if(b==2){base(t,lp(.62,.86,q/BAR),{shutter:.7,vig:.25,bt:.92});P.lado.der=false;const s0=268,v=70,sF=tt=>s0+v*(tt-t0),d=x=>-7.6+6.4*x+2.35*x*x,f=tt=>{const x=tt-t0;return[sF(tt)+d(x),lp(-.6,2.3,ss(-.1,.45,x))]};
   const eF=pon(RV.FEAR,tt=>[sF(tt),-1.5],t,{roc:.7,rn:50,rg:26,mira:-1.0*dur(q,.55,1.45,.25,.2)}),e=pon(A,f,t,{roc:.8,rn:64,rg:40,cerca:3});Ch.carro(x=>{const g=est(f,x);return{p:g.p,h:g.h,v:g.v}},t,{n:60,sem:3});
   const k=q/BAR,cx=lp(-1.6,4.6,Math.pow(ss(-.1,1.7,q),1.1)),yaw=lp(.10,-.42,ss(.3,1.55,q)),D=lp(12.6,10.8,k),c=ps(sF(t)+cx,.6);toma(V(c.x-Math.sin(yaw)*D,lp(.95,.75,k),c.z+Math.cos(yaw)*D),V(c.x,lp(2.15,1.95,k),c.z),lp(60,56,k),{t,sh:.9+1.6*choque(t,t0+.88,5)});
-  tx.push(nombre(RV.FEAR,'FEAR',t,t0,t0+.88,t0+1.50,{z:78,sube:.75}),tagC(A,'YOU',{z:74,a:dur(t,t0+1.0,E.muro-.02,.14,.04)}));post.flash=.18*choque(t,t0+.88,12);Ll.set(t,.10*(1-ss(0,.7,q)),V(v,0,0))}
+  tx.push(nombre(RV.FEAR,'FEAR',t,t0,t0+.88,t0+1.50,{z:78,sube:.75}),tagC(A,'YOU',{z:74,a:dur(t,t0+.97,E.muro-.02,.10,.04)}));post.flash=.18*choque(t,t0+.88,12);Ll.set(t,.10*(1-ss(0,.7,q)),V(v,0,0))}
  return cierra({texts:tx,clima:b==2?{sol:Math.PI/2-.12}:{sol:0},over:(x,c)=>{ov&&ov(x,c);torreR(x,t)}})}
 
 const parp=(u,t,w=.06)=>Math.exp(-Math.pow((u-t)/w,2)),loc=(ch,w)=>{ch.g.updateMatrixWorld();const v=ch.g.worldToLocal(w.clone());return[v.x,v.y,v.z]};
@@ -58,7 +58,7 @@ export function muro(t){const u=t-E.muro;base(t,.92,{vig:.25,bt:.94,shutter:.75}
  const a=dur(t,E.muro+.02,E.duelo-.02,.10,.05);return cierra({clima:{sol:-Math.PI/2+.30},texts:[FAM(mR,'MOM',{z:54,a}),FAM(dR,'DAD',{z:54,a})],over:x=>torreR(x,t)})}
 /* 19. el duelo */
 const frenoZ=glow(S,[0,-9,0],3,'#ff2a18',0);OCULTA.push(frenoZ);
-const linea=E.meta,sF=t=>t>=linea-BEAT?-2.85-6.4*(linea-t):-2.85-6.4*BEAT-80*(linea-BEAT-t);   // carro de YOU en la recta final: la trompa toca la raya justo en el golpe
+const linea=E.meta,sF=t=>t>=linea-BEAT?-2.85-6.4*(linea-t):-2.85-6.4*BEAT-128*(linea-BEAT-t);   // carro de YOU en la recta final: la trompa toca la raya justo en el golpe
 export function duelo(t){const u=t-E.duelo,b=cl(Math.floor(u/BAR+1e-6),0,3),q=u-b*BAR,t0=R(6+b),tx=[];let ov=null,sol=0,tw=1;
  if(b==0){base(t,.95,{shutter:.75,vig:.28,bt:.92});const v=85,sA=tt=>-396+v*(tt-t0),d=x=>28-18*x+2.8*x*x,f=tt=>[sA(tt),-.35+.25*Math.sin((tt-t0)*3)],z=tt=>[sA(tt)+d(tt-t0),1.15+.15*Math.sin((tt-t0)*4)];
   pon(A,f,t,{roc:.30,rn:40,rg:30,cerca:5});pon(Z,z,t,{roc:.40,rn:44,rg:24,luz:1.5});for(const[g,s,n]of[[f,1,90],[z,2,70]])Ch.carro(x=>{const w=est(g,x);return{p:w.p,h:w.h,v:w.v}},t,{n,sem:s});
@@ -73,7 +73,7 @@ export function duelo(t){const u=t-E.duelo,b=cl(Math.floor(u/BAR+1e-6),0,3),q=u-
  if(b==3){const fin=t>=linea-BEAT-.001,f=x=>[sF(x),1.12],dZ=x=>x>=linea-BEAT?-.62:lp(1.5,-.62,ss(.05,1.05,x-t0)),z=x=>[sF(x)+dZ(x),-1.13];base(t,.95,{shutter:fin?.35:.75,vig:fin?.5:.28,bt:.92});tw=0;sol=Math.PI-.10;pon(A,f,t,{roc:.25,rn:40,rg:30});pon(Z,z,t,{roc:.25,rn:40,rg:20,luz:1.3});
   if(!fin){for(const[g,s]of[[f,1],[z,2]])Ch.carro(x=>{const w=est(g,x);return{p:w.p,h:w.h,v:w.v}},t,{n:90,sem:s});const k=q/(BAR-BEAT);toma(rel(A,lp(12.6,10.3,k),lp(.66,.48,k),lp(-2.3,-.85,k)),rel(A,-1.5,lp(1.62,1.38,k),lp(-1.12,-1.10,k)),lp(58,56,k),{t,sh:1.7+2*choque(t,t0,5)+2*choque(t,t0+BEAT,6),r:lp(.04,-.03,k)})}
   else{const k=(t-linea+BEAT)/BEAT;toma(V(lp(2.7,2.45,k),.36,lp(4.6,4.2,k)),V(lp(-2.2,-1.75,k),lp(.98,.95,k),.1),lp(50,47,k),{t,sh:.15,r:.03});post.sat=.80}
-  const jt=ss(t0+BEAT-.02,t0+BEAT+.10,t),pr=Z.mundo(-.3,1.32,0).project(cam),X0=(pr.x*.5+.5)*W,Y0=(-pr.y*.5+.5)*H-50,mx=ss(t0+BEAT-.28,t0+BEAT-.02,t),pp=1+.55*choque(t,t0+BEAT,11);
+  const jt=ss(t0+BEAT-.02,t0+BEAT+.035,t),pr=Z.mundo(-.3,1.32,0).project(cam),X0=(pr.x*.5+.5)*W,Y0=(-pr.y*.5+.5)*H-50,mx=ss(t0+BEAT-.28,t0+BEAT-.02,t),pp=1+.55*choque(t,t0+BEAT,17);
   tx.push({tag:1,s:'TOO LATE',x:lp(X0,540,mx),y:lp(Y0,575,mx),z:lp(66,112,mx),...TG['TOO LATE'],c:'#ffffff',a:ss(t0,t0+.08,t),pop:1+.12*choque(t,t0+BEAT,9),jit:3*choque(t,t0+BEAT,4)});if(jt>0)tx.push({tag:1,s:'NEVER',x:540,y:425,z:150,c:'#ffdf7a',gl:'rgba(255,140,30,1)',st:'rgba(70,24,4,.85)',a:jt,pop:pp,jit:3*choque(t,t0+BEAT,4)});if(!fin)post.flash=Math.max(post.flash,.16*choque(t,t0+BEAT,12))}
  return cierra({texts:tx,clima:{sol},over:(x,c)=>{ov&&ov(x,c);if(tw)torreR(x,t,{a:b==1?1-ss(0,.2,q):b==2?1:1})}})}
 
@@ -98,7 +98,7 @@ export function meta(t){const u=t-E.meta,b=u>=BAR-1e-6,q=u-BAR,tx=[];let ov=null
   cf.canon(t,[[3,.4,7.6,.2,-.8,E.meta],[3,.4,-7.6,.2,.8,E.meta],[-6,.4,7.2,.3,-.6,E.meta+.05],[-6,.4,-7.2,.3,.6,E.meta+.05]],.17);fuegos(t,[[-60,24,-9,E.meta+.12],[-72,30,8,E.meta+.40],[-55,19,3,E.meta+.75],[-80,27,-20,E.meta+.95]]);
   // la bandera pasa por delante de la camara
   const fl=ss(.04,.22,u),wv=Math.sin(u*8.1),pl=cam.localToWorld(V(1.02+.7*(1-fl)+.05*wv,.62+.10*wv,-3.3));banG.m.visible=vaB.visible=fl>.01;banG.m.position.copy(pl);banG.m.quaternion.copy(cam.quaternion);banG.m.rotateZ(-.12+.26*wv);banG.set(onda(1.15,.80,t,{dir:-1,a:.15,s:13,n:5}));vaB.position.copy(pl);vaB.quaternion.copy(cam.quaternion);vaB.rotateZ(-.12+.26*wv);
-  for(const[s,y,z0,c,g]of[['NEVER',425,150,'#ffdf7a','rgba(255,140,30,1)'],['TOO LATE',575,112,'#ffffff',TG['TOO LATE'].gl]])if(u<.75)tx.push({tag:1,s,x:540,y,z:z0,c,gl:g,st:'rgba(20,14,34,.85)',a:1,brk:cl(u/.72)});ov=x=>lugar(x,t,{s:'P1',x:540,y:475,z:330,a:cl((u-.16)/.20)*(1-ss(BAR-.03,BAR,u)),c:'#ffd257',gl:'rgba(255,150,40,.9)'})}
+  for(const[s,y,z0,c,g]of[['NEVER',425,150,'#ffdf7a','rgba(255,140,30,1)'],['TOO LATE',575,112,'#ffffff',TG['TOO LATE'].gl]])if(u<.37)tx.push({tag:1,s,x:540,y,z:z0,c,gl:g,st:'rgba(20,14,34,.85)',a:1,brk:cl(u/.35)});ov=x=>lugar(x,t,{s:'P1',x:540,y:475,z:330,a:cl((u-.25)/.10)*(1-ss(BAR-.03,BAR,u)),c:'#ffd257',gl:'rgba(255,150,40,.9)'})}
  else{sol=0;const f=x=>[44+36*(x-E.meta-BAR),0],e=pon(A,f,t,{roc:0});Ca.usa(true);cab=1;const fl=noise(t*2.3,3);Ca.set({t,rpm:.3,pant:{m:'4',v:124,p:1,pc:'#ffd257',d:'WINNER',dc:'#ffd257'},viento:.22,vuelta:Math.PI+.10*fl,dir:.05*Math.sin(q*3)});papelLuz(.22);light(env,2,A.mundo(.10,1.05,.12),'#ffd08a',1.5,.35);const k=ss(0,1.55,q);
   Ca.ojo({t,sh:.35,fov:lp(62,52,k),hacia:[.12,.835,.004],mira:[.436,.822,.0035],k:1,km:1,r:.03*Math.sin(q*1.4)});post.dof=.75;post.focus=.34;post.range=.9;cf.lluvia(t,V(cam.position.x+5.5,0,cam.position.z),[8,6,7],.12,1.5);fuegos(t,[[150,46,-14,E.meta+BAR+.02],[160,58,12,E.meta+BAR+.30],[150,40,20,E.meta+BAR+.62],[170,62,-24,E.meta+BAR+.85]]);ov=x=>aro(x,.25)}
  return cierra({texts:tx,clima:{sol},over:(x,c)=>ov&&ov(x,c)})}

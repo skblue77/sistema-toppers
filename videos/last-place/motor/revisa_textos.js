@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),p=require('path');
 const paso=+(process.argv[2]||1/15),NP=4;
 (async()=>{const s=http.createServer((q,r)=>{const f=p.join(__dirname,q.url.split('?')[0]=='/'?'index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':/\.m?js$/.test(f)?'text/javascript':f.endsWith('.html')?'text/html':'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(0);
-const {E}=await import('./tiempos.mjs'),fin=E.fin,ts=[];for(let t=paso/2;t<fin;t+=paso)ts.push(t);const M=new Map();
+const {FIN:fin}=await import('./tiempos.mjs'),ts=[];for(let t=paso/2;t<fin;t+=paso)ts.push(t);const M=new Map();
 await Promise.all([...Array(NP)].map(async(_,w)=>{const B=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const g=await B.newPage();g.on('pageerror',e=>console.log('ERR',e.message));
  await g.goto('http://localhost:'+s.address().port+'/?sc=.1');await g.waitForFunction('window.ready',null,{timeout:60000});
  for(let i=w;i<ts.length;i+=NP)M.set(ts[i],await g.evaluate(t=>{window.frame(t,1);return window.textos()},ts[i]));await B.close()}));

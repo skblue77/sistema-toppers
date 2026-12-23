@@ -1,6 +1,6 @@
 // 0:00 a 0:22  La salida, el carro que llega y lo pasa, la caida hasta el ultimo lugar
 import {T,V,C,cl,lp,ss,io,ou,inn,back,K,noise,cam,post,light,glow,TAU,canvas,flat,H,W} from '../motor.js';
-import {S,G,env,A,Z,R,Ca,Ro,Ll,Sa,CK,OCULTA,base,pon,est,toma,ps,rel,cierra,tagC,marcha,ondaA} from './equipo.js';import * as P from '../pista.js';import {aro} from '../cabina.js';import {visera} from '../agua.js';import {torre,lugar} from '../tele.js';import {dur} from '../textos.js';import {E,X,Q,BEAT,BAR} from '../tiempos.mjs';
+import {S,G,env,A,Z,R,Ca,Ro,Ll,Sa,CK,OCULTA,base,pon,est,toma,ps,rel,cierra,tagC,marcha,ondaA} from './equipo.js';import * as P from '../pista.js';import {aro} from '../cabina.js';import {visera} from '../agua.js';import {torre,lugar} from '../tele.js';import {dur} from '../textos.js';import {E,X,Q,BEAT,BAR,video,P as P0,PULSO} from '../tiempos.mjs';
 const voz=(s,y,a,o={})=>({s,x:o.x??540,y,z:60,a,...o});
 /* 1. parrilla: en sus ojos, cinco luces rojas */
 const sal=t=>{const u=Math.max(0,t-E.salida);return[-8+.5*31*u*u-Math.max(0,u-1.9)*Math.max(0,u-1.9)*15.5*.0,-3+3*ss(.5,3,u)]};
@@ -12,7 +12,8 @@ export function grilla(t){base(t,0,{bt:.80,vig:.25});const n=X.luces.filter(x=>t
 const pel=[['FEAR',-16,3,.90],['DOUBT',-24,-3,.86],['PRESSURE',-32,3,.84],['OTRO1',-40,-3,.80],['OTRO2',-48,3,.78],['OTRO3',-56,-3,.76]];
 export function salida(t){base(t,0,{shutter:.7});const u=t-E.salida,e=pon(A,sal,t,{roc:u>.25?1:0,cerca:2.2}),out=ss(1.28,2.15,u),dentro=u<1.60;
  pel.forEach(([n,s0,o,k],i)=>{pon(R[n],tt=>{const q=Math.max(0,tt-E.salida-.05);return[s0+.5*31*k*q*q,o+(i%2?1.6:-1.7)*ss(.8,3,q)*(i<3?1:.4)]},t,u>1.2?{rn:40,rg:20}:{roc:0})});
- if(dentro){Ca.usa(true);A.g.updateMatrixWorld(true)}const g=marcha(e.v),kick=Math.exp(-u*5);
+ if(dentro){Ca.usa(true);A.g.updateMatrixWorld(true)}const pz=Math.max(0,(video(t)-P0(0))/PULSO),g=marcha(42/3.6*pz),cambio=pz>=1?Math.exp(-(pz%1)*7):0,kick=Math.exp(-u*5)+.35*cambio;   // una marcha por pulso de la cancion (igual que audio/carros.py)
+
  if(dentro){Ca.set({t,rpm:g.rpm,pant:{m:g.m,v:g.kmh,p:1,d:'GO GO GO'},viento:.2+.6*ss(0,1.2,u),dir:.10*Math.sin(u*7)*Math.exp(-u*1.2)})}
  if(u<1.28)Ca.ojo({t,sh:1.4+3.2*kick,fov:80+20*ss(0,.5,u),y:.085*(1-ss(0,.5,u)),p:.045-.03*ss(0,.4,u)+.06*kick,r:.02*Math.sin(u*9)*kick});
  else{const w=cl((u-1.28)/1.0),q=io(w),pt=K(w,[[0,[-.06,.905,0]],[.34,[1.9,1.42,.10],'in'],[.7,[6.2,1.30,-1.2],'lin'],[1,[8.6,.80,-2.0],'ou']]),dx=.10*(u-2.2);const p=rel(A,pt[0]+Math.max(0,u-2.28)*.5,pt[1],pt[2]+Math.max(0,u-2.28)*.35),an=lp(0,Math.PI-.19,io(cl((w-.12)/.80)));const L=9,h=A.e.h,m=V(p.x+Math.cos(h-an)*L,lp(p.y+.1,.95,q),p.z-Math.sin(h-an)*L*-1);
@@ -32,14 +33,14 @@ export function espejo(t){const u=t-E.espejo;base(t,0);const f=rec(150,78,x=>-1.
 /* 5. TOO LATE se pone al lado, sin ruido, y lo mira */
 const zT=tt=>{const q=tt-E.rival;return[300+80*q-lp(17,-.35,io(cl(q/1.22)))+.15*Math.sin(q*3),1.62]},zL=tt=>{const q=tt-E.rival;return[300+80*q+.75+.15*Math.sin(q*3),2.35]},aT=tt=>[300+80*(tt-E.rival),-1.55+.06*Math.sin(tt*3)];
 export function rival(t){const u=t-E.rival,b2=u>=BAR;base(t,0,{shutter:.6});const gz=b2?ss(BAR+.10,BAR+.62,u):0,ga=b2?ss(BAR+.74,BAR+1.0,u):0;const e=pon(A,aT,t,{mira:-.0,cerca:3}),ez=pon(Z,b2?zL:zT,t,{mira:1.38*gz,roc:.7,rn:36,rg:18});light(env,0,Z.mundo(.3,.9,-.9),'#4fb0ff',7,1.0);
- ['FEAR','DOUBT'].forEach((n,i)=>pon(R[n],rec(262-i*12,79.5,i?1.4:-2)(E.rival),t,{rn:30,rg:12}));const tx=[],st=Math.floor(Math.max(0,u-BAR)/(BEAT/2));
- if(!b2){const k=ss(0,1.15,u);toma(rel(A,lp(9.0,12.0,k),lp(1.05,.66,k),lp(2.9,1.75,k)),rel(A,-1.2,lp(1.15,1.02,k),lp(.75,1.56,k)),lp(56,60,k),{t,sh:1.1,r:.02});tx.push(tagC(Z,'TOO LATE',{z:66,a:dur(t,E.rival+.18,E.rival+BAR,.15,.04)}),tagC(A,'YOU',{z:60,a:dur(t,E.rival+.02,E.rival+BAR,.1,.04)}))}
+ ['FEAR','DOUBT'].forEach((n,i)=>pon(R[n],rec(262-i*12,79.5,i?1.4:-2)(E.rival),t,{rn:30,rg:12}));const tx=[],st=Math.floor(Math.max(0,u-BAR)/(.97/4)+1e-6);
+ if(!b2){const k=ss(0,1.60,u);toma(rel(A,lp(9.0,12.0,k),lp(1.05,.66,k),lp(2.9,1.75,k)),rel(A,-1.2,lp(1.15,1.02,k),lp(.75,1.56,k)),lp(56,60,k),{t,sh:1.1,r:.02});tx.push(tagC(Z,'TOO LATE',{z:66,a:dur(t,E.rival+.18,E.rival+BAR,.15,.04)}),tagC(A,'YOU',{z:60,a:dur(t,E.rival+.02,E.rival+BAR,.1,.04)}))}
  else if(u<BAR+.97){const q=u-BAR,k=st*.055+q*.06;A.k.visible=false;Z.hora(((t*4)|0)%2?'0:00':'0:00');const p=rel(A,lp(1.05,.62,cl(k*2.4)),lp(1.22,1.10,cl(k*2.4)),lp(.55,1.25,cl(k*2.4))),m=Z.mundo(.06,lp(.80,.87,cl(k*2.4)),0);toma(p,m,lp(36,19,cl(k*2.4)),{t,sh:.6,r:-.035+(st%2?.012:0)})}
  else{const q=u-BAR-.97,k=q/.58;A.k.visible=false;CK.g.visible=true;CK.set({eyes:1,brow:1.1,blink:.5*Math.exp(-Math.pow((q-.10)/.045,2)),dy:-.62*ss(0,.22,q)});CK.g.rotation.set(0,-.62*ss(-.05,.25,q),0);light(env,1,A.mundo(.5,1.0,1.0),'#59b8ff',2.4,1.5);toma(A.mundo(lp(1.30,1.10,k),1.02,lp(.74,.62,k)),A.mundo(-.06,.855,.02),30,{t,sh:.9,r:.05})}
  Ll.set(t,.6,V(e.v,0,0));return cierra({texts:tx,over:(x)=>{torre(x,t,{pos:1,vuelta:'LAP',vuelta2:'38/57',a:1-ss(0,.3,u)})}})}
 /* 6. cae: TOO LATE se va como si nada y detras pasan FEAR, DOUBT, PRESSURE... */
 const estela=[1,-1].map(s=>{const g=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:C('#58c4ff'),transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));S.add(g);OCULTA.push(g);return g});
-const cae=t=>K(t,[[Q(6)+.28,1],[Q(6)+.60,2],[Q(7)+.76,2],[Q(7)+.98,3],[Q(7)+1.02,3],[Q(7)+1.28,4],[Q(8)+.35,4],[Q(8)+.6,5],[Q(8)+1.5,11,'lin']]);
+const cae=t=>K(t,[[Q(6)+.30,1],[Q(6)+.58,2],[Q(7)+.76,2],[Q(7)+.98,3],[Q(7)+1.02,3],[Q(7)+1.28,4],[Q(8)+.37,4],[Q(8)+.6,5],[Q(8)+1.5,11,'lin']]);
 export function caida(t){const u=t-E.caida,b=Math.floor(u/BAR),q=u-b*BAR;base(t,0,{shutter:.7});const tx=[],pp=cae(t),mv=Math.abs(cae(t+.03)-cae(t-.03))>.01;let vC=V(80,0,0),cab=0,po=x=>{};const s0=[540,-40,60][b];
  if(b==0){const a=tt=>[s0+72*(tt-E.caida),-1.5+.35*Math.sin((tt-E.caida)*8)*Math.exp(-(tt-E.caida)*2.2)],z=tt=>{const x=tt-E.caida;return[s0+72*x-.75+(x>0?40*x*x+26*x:0),2.35-1.6*ss(.35,1.3,x)]};pon(A,a,t,{cerca:4.5,roc:.55});const ez=pon(Z,z,t,{roc:.8,rn:40,rg:20,luz:1.6});const k=ss(0,1.5,q);toma(rel(A,lp(-5.0,-7.4,k),lp(1.55,2.1,k),lp(1.2,.6,k)),rel(A,12,lp(.75,.9,k),lp(.9,.3,k)),lp(66,74,Math.exp(-q*3)*-1+1),{t,sh:1.0+3*Math.exp(-q*3.5),r:.03*Math.exp(-q*2)});
   ondaA.visible=q<.5;ondaA.position.copy(Z.mundo(-3.2,.8,0));ondaA.rotation.y=Math.PI/2;ondaA.scale.setScalar(.6+9*ou(q/.5));ondaA.material.opacity=.7*(1-ss(0,.5,q));

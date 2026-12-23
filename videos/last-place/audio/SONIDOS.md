@@ -12,11 +12,16 @@ Todo sale de la misma línea de tiempo que la animación. Si cambia una escena, 
 Sale `mezcla.wav` (canción + efectos), `solo_efectos.wav` y `hoja_de_efectos.txt` (qué suena en cada segundo).
 `pistas/` son las cuatro pistas de la canción separadas con demucs. En Ubuntu: `apt install ffmpeg fluidsynth fluid-soundfont-gm sonic-pi-samples` y `pip install numpy scipy soundfile soxr`. ESC-50: `git clone https://github.com/karolpiczak/ESC-50`.
 
+## Los dos relojes
+Las escenas están animadas en su propio tiempo (el *guion*). `../motor/tiempos.mjs` dice en qué pulso de la canción cae cada momento (`ANCLAS`) y `tiempo.py` hace la misma cuenta para el sonido. Para cambiar de canción solo se tocan `PULSO`, `G0`, `V0` y `ANCLAS`; imagen, motores y efectos se acomodan solos.
+
+La canción es la del primer video (WHY NOT NOW?). Medidas: pulso real 0.585135 s; el ritmo vuelve en 21.321 s; Do menor, 17 centésimos por encima de La 440. Sus partes, en pulsos desde ese golpe: −36…−20 bombo cada medio pulso; −20…−4 tono suspendido que cae; 0…64 el golpe, con micro-silencios en 15, 31, 47 y 63. Se acelera 0.3 % para que dos pulsos sean 35 cuadros exactos.
+
 ## Cómo está hecho
-- **Motores (`motores.py`, `carros.py`):** cada carro suena según sus revoluciones, su distancia y su velocidad en la escena, con efecto Doppler. El carro de YOU cambia de marcha en los mismos instantes que se ven en el volante.
+- **Motores (`motores.py`, `carros.py`):** cada carro suena según sus revoluciones, su distancia y su velocidad en la escena, con efecto Doppler. El carro de YOU cambia de marcha en los mismos instantes que se ven en el volante, y casi siempre en un golpe de la canción. Con ritmo, los motores bajan un poco en cada golpe para dejarlo pasar.
 - **TOO LATE no tiene motor:** es una turbina real. Por eso da miedo: casi no se oye hasta que está al lado.
-- **Música:** la canción calla en el trompo y vuelve en el primer cuadro de la remontada (49.47 s). En los recuerdos suena la misma melodía con piano, cajita y cuerdas.
-- **Silencio (64.58–64.97 s):** se callan la canción, los motores y el público. Solo quedan un latido y el aire que toma.
+- **Música:** la canción se cae en el trompo (16.2 s) y vuelve en el primer cuadro de la remontada (49.7 s). En los recuerdos suena su misma melodía con piano, cajita y cuerdas. Al bajo se le suman armónicos: esta canción vive por debajo de 60 Hz y un celular no llega ahí.
+- **Silencio (65.6–66.0 s):** es el micro-silencio de la propia canción. Se callan también los motores y el público. Solo quedan un latido y el aire que toma.
 
 ## Reglas que funcionaron
 - Los sonidos reales van casi secos.
@@ -24,7 +29,8 @@ Sale `mezcla.wav` (canción + efectos), `solo_efectos.wav` y `hoja_de_efectos.tx
 - Los pasos necesitan su cola completa (medio segundo) para sonar a pasos.
 - El público se arma con 3 capas cercanas y 14 lejanas. Con menos, parece gente hablando.
 - Cada sonido se revisó solo y dentro de la mezcla con un clasificador (YAMNet) y se midió que no quedara tapado.
-- Volumen final: −14.3 LUFS, pico −1.5 dB.
+- La música va 3 a 7 dB por encima de los efectos mientras hay carrera, también medida solo en lo que reproduce un celular (320–9000 Hz).
+- Volumen final: −13.9 LUFS, pico −1.5 dB.
 
 ## Fuentes
 Todo es CC0 (dominio público), salvo FluidR3 GM, que es MIT. La canción no está incluida en el repositorio.
