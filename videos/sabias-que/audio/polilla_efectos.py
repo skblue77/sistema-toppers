@@ -1,28 +1,6 @@
 """Efectos y mezcla de LA POLILLA.  python polilla_efectos.py carpeta_con_musica_y_voz salida"""
-import sys,os,numpy as np,soundfile as sf
-import sonidos as so
-so.TUN=-.05;so.TRAS=0        # la cancion esta en Mi menor, 5 centesimos por debajo de La 440
-from sonidos import *
-from scipy.signal import resample_poly
-FIN=45.667;CORTE=33.3;AMOR=34.93;BX,BY,RO=540,790,286
-M=Mezcla(FIN);A=M.add;B=lambda n,**k:norm(banco(n,**k));rg=np.random.default_rng(5)
-def curva(t,p):p=np.array(p,float);return np.interp(t,p[:,0],p[:,1])
-def cubre(a,b,p,x,g,nombre='',pan=None):   # ambiente con curva de volumen (y paneo opcional)
-    n=min(n_(b-a),len(x));t=a+np.arange(n)/SR;x=x[:n] if x.ndim>1 else np.repeat(x[:n,None],2,1);y=x*curva(t,p)[:,None]
-    if pan is not None:q=np.clip(pan(t),-1,1);y=y*np.stack([np.minimum(1,1-q*.75),np.minimum(1,1+q*.75)],1)
-    A(y,a,g,name=nombre)
-def aire(t,d,g,f0=500,f1=2600,pan=0,s=0,nombre='',pk=.6,bw=.9):A(barrido(d,[(0,f0),(d*pk,f1),(d,f0*1.2)],bw,[(0,0),(d*pk,1),(d,0)],s),t-d*pk,g,pan,small=-14,name=nombre)
-def pop(t,g=-15,k=1.,nombre=''):d=.09;q=tt(d);f=(420+520*np.minimum(1,q/.035))*k;A(fade(np.sin(TAU*np.cumsum(f)/SR)*np.exp(-q/.026),.002,.02),t,g,small=-16,name=nombre)
-def camp(t,m,g,pan=0,d=.7,nombre=''):   # campanita afinada con la cancion
-    f=nota(m);A(modal([f,f*2.0,f*3.01,f*5.4],[d,d*.5,d*.25,d*.08],[1,.35,.18,.12],d*3,.10,int(m)),t,g,pan,small=-12,big=-14,name=nombre)
-def vidrio(t,g,k=1.,s=0,pan=0,nombre=''):   # toque en la bombilla: vidrio fino + cuerpo
-    A(modal(np.array([2140,3380,4870,6450,8100])*k,[.075,.05,.032,.02,.012],[1,.75,.5,.35,.2],.45,.6,s),t,g,pan,small=-13,name=nombre);A(sub(.16,210,120,.02,.05,1.6,.3),t,g-3,pan)
-def crac(t,g,s=0,nombre=''):   # el corazon que se parte
-    q=np.random.default_rng(s);y=np.zeros(n_(.5))
-    for i,z in enumerate(np.r_[0,np.sort(q.uniform(.012,.20,9))]):
-        e=filt(q.standard_normal(n_(.05)),900,7000)*np.exp(-tt(.05)/q.uniform(.002,.009))*(1 if i==0 else q.uniform(.15,.6));k=n_(z);y[k:k+len(e)]+=e
-    A(norm(y),t,g,small=-12,name=nombre);A(sub(.5,150,52,.05,.16,2.2,.4),t,g+1);A(modal([1310,1975,2790],[.12,.08,.05],[1,.6,.4],.4,.3,s),t+.02,g-8,big=-10)
-def tic(t,g,k=1.,pan=0):A(modal([1850*k,3100*k,5200*k],[.012,.008,.004],[1,.5,.3],.05,.5,int(t*97)),t,g,pan)
+from efectos import *
+BX,BY,RO=540,790,286
 # ----------- ambientes -----------
 GRI=lambda d,s=0:np.stack([bucle(esc('4-195707-A-13',(0,1.5)[c],5,900),d+.1)[:n_(d)] for c in(0,1)],1);GRI_=rms(GRI(27),.06)
 cubre(0,27,[(0,.8),(2.2,.8),(2.35,1.35),(4.0,1.35),(4.1,.12),(6.9,.12),(7.1,.7),(10.8,.7),(11.2,.8),(16.6,.8),(17.2,.45),(21.2,.45),(21.3,.7),(23.7,.6),(23.9,.25),(26.9,.2),(27,0)],GRI_,-9,'grillos de la noche')
@@ -107,18 +85,5 @@ for k in(32.4,32.5,32.6,32.7):A(modal([3900,6200],[.02,.012],[1,.5],.1,.6,int(k*
 A(B('q_apaga'),33.255,-2.5,small=-9,big=-16,name='clic: se apaga');A(sub(.7,95,34,.08,.26,2.,.4),33.3,-9,big=-14)
 for z in(33.52,33.68,33.79):A(modal([5200*rg.uniform(.9,1.1),7400],[.02,.012],[1,.5],.1,.3,int(z*50)),z,-27,rg.uniform(-.3,.3))
 # ----------- clip: solo un refuerzo, manda la cancion -----------
-A(barrido(.75,[(0,250),(.72,3200),(.75,3200)],1.2,[(0,0),(.70,1),(.75,0)],41),AMOR-.75,-15,name='sale el rayo');A(sub(1.3,120,34,.09,.45,2.2,.4),AMOR,-7,name='AMOR');A(barrido(2.0,[(0,900),(2,200)],1.4,[(0,1),(.4,.5),(2,0)],42),AMOR,-17)
-# ----------- mezcla -----------
-if __name__=='__main__':
-    D,out=sys.argv[1:3];os.makedirs(out,exist_ok=True);N=M.N;t=np.arange(N)/SR;E=lambda k,d:float(os.environ.get(k,d))
-    def lee(f):
-        x,sr=sf.read(D+'/'+f,always_2d=True);x=resample_poly(x,147,160,axis=0) if sr==48000 else x;x=np.repeat(x,2,1) if x.shape[1]==1 else x;return np.pad(x,((0,max(0,N-len(x))),(0,0)))[:N]
-    voz=lee('voz.wav')*db(E('VOZ',-2.5));mus=lee('musica.wav')*db(E('MUS',-6.3));fx=filt(M.out(),35)*db(E('EFX',.8))
-    e=np.sqrt(media((voz**2).mean(1),.05));h=np.clip(e/.03,0,1);from scipy.ndimage import maximum_filter1d,uniform_filter1d
-    q=h[::441];q=maximum_filter1d(q,31);q=uniform_filter1d(q,21);h=np.interp(np.arange(N),np.arange(len(q))*441,q)     # la musica baja cuando habla y vuelve sola en las pausas
-    SUBE=E('SUBE',3.5);mus*=db(np.interp(t,[0,.1,33.3,33.9,34.8,34.92,45.0,45.62,45.667],[SUBE,SUBE,SUBE,SUBE+2,SUBE+5,E('CLIP',11),E('CLIP',11),E('CLIP',11)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
-    fx*=db(-E('BAJA',3)*h)[:,None]
-    sf.write(out+'/p_voz.wav',voz,SR,subtype='FLOAT');sf.write(out+'/p_mus.wav',mus,SR,subtype='FLOAT');sf.write(out+'/p_fx.wav',fx,SR,subtype='FLOAT')
-    g=db(E('GAN',.1));sf.write(out+'/mezcla.wav',limitar((voz+mus+fx)*g),SR,subtype='PCM_24')
-    y=(voz+fx)*g*db(2);y[n_(FIN-.05):]*=np.linspace(1,0,N-n_(FIN-.05))[:,None];sf.write(out+'/sin_cancion.wav',limitar(y),SR,subtype='PCM_24')
-    open(out+'/hoja_de_efectos.txt','w').write('\n'.join(f'{a:6.2f}s  {n}' for a,n,_ in sorted(M.log)));print(len(M.log),'efectos con nombre')
+clip_final()
+if __name__=='__main__':mezclar()
