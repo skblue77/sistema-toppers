@@ -1,0 +1,5 @@
+// Orden de las escenas: [desde, hasta, escena, submuestras]
+import {E} from './tiempos.mjs';import * as A from './escenas/practica.js';import * as B from './escenas/lenta.js';import * as D from './escenas/final.js';
+export const listo=null;
+export const tramos=[[E.base,E.salida,A.base,10],[E.salida,E.motiv,A.salida,12],[E.motiv,E.talent,A.motiv,12],[E.talent,E.excusas,A.talent,12],[E.excusas,E.ego,A.excusas,12],[E.ego,E.solo,A.ego,12],[E.solo,E.velador,B.solo,12],[E.velador,E.cinco,B.vete,8],[E.cinco,E.calle,B.cinco,8],[E.calle,E.duda,B.calle,12],[E.duda,E.m1,B.duda,8],[E.m1,E.m2,B.m1,12],[E.m2,E.m3,B.m2,14],[E.m3,E.m4,B.m3,14],[E.m4,E.estadio,B.m4,14],
+ [E.estadio,E.fM,D.estadio,12],[E.fM,E.fT,D.fM,12],[E.fT,E.fX,D.fT,12],[E.fX,E.fE,D.fX,12],[E.fE,E.banca,D.fE,14],[E.banca,E.tablero,D.banca,8],[E.tablero,E.jugada,D.tablero,10],[E.jugada,E.aire,D.jugada,14],[E.aire,E.gol,D.aire,8],[E.gol,E.red,D.gol,16],[E.red,E.pasto,D.red,12],[E.pasto,E.festejo,D.pasto,8],[E.festejo,E.tunel,D.festejo,12],[E.tunel,E.vacio,D.tunel,8],[E.vacio,E.todos,D.vacio,8],[E.todos,E.negro,D.todos,8],[E.negro,E.fin,D.negro,8]];

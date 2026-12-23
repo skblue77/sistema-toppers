@@ -1,0 +1,23 @@
+// Lo que va fijo arriba: la pregunta y, debajo, la hora de la practica / la noche numero tanto / el marcador
+import {W,cl,lp,ss,K,ou,io} from './motor.js';import {cajas} from './textos.js';import {P,V,R,E,X,S0,PULSO} from './tiempos.mjs';
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abfgcd','-':'g'};
+function barra(x,s,h){const w=h*.56,g=h*.10,q=h*.018,H=h/2;const hz=y=>{x.moveTo(q+g*.5,y);x.lineTo(q+g,y-g/2);x.lineTo(w-q-g,y-g/2);x.lineTo(w-q-g*.5,y);x.lineTo(w-q-g,y+g/2);x.lineTo(q+g,y+g/2);x.closePath()},vt=(a,y0)=>{x.moveTo(a,y0+q+g*.5);x.lineTo(a+g/2,y0+q+g);x.lineTo(a+g/2,y0+H-q-g);x.lineTo(a,y0+H-q-g*.5);x.lineTo(a-g/2,y0+H-q-g);x.lineTo(a-g/2,y0+q+g);x.closePath()};({a:()=>hz(0),g:()=>hz(H),d:()=>hz(h),f:()=>vt(0,0),b:()=>vt(w,0),e:()=>vt(0,H),c:()=>vt(w,H)})[s]()}
+// numeros rojos de reloj; cx,cy centro; h altura
+export function led(x,s,cx,cy,h,o={}){const w=h*.56,pa=h*.25,an=c=>c==':'?h*.10:c==' '?h*.12:w,T=[...s].reduce((a,c)=>a+an(c)+pa,-pa);x.save();x.translate(cx-T/2,cy-h/2);x.transform(1,0,-.07,1,h*.035,0);
+ for(const[bl,c]of[[h*.55,'#ff2a20'],[h*.16,'#ff5a48'],[0,'#ff8a76']]){let p=0;x.shadowColor='rgba(255,40,30,.95)';x.shadowBlur=bl*(o.k||1);x.fillStyle=c;for(const ch of s){x.save();x.translate(p,0);x.beginPath();if(ch==':'){if(o.dp!==0){x.arc(h*.05,h*.28,h*.065,0,7);x.moveTo(h*.115,h*.72);x.arc(h*.05,h*.72,h*.065,0,7)}}else if(ch!=' ')for(const q of SEG[ch])barra(x,q,h);x.fill();x.restore();p+=an(ch)+pa}}x.restore();return T}
+export function linea(x,s,y,z,w,ls,c,a,gl,k='hud'){if(a<.01)return;x.save();x.globalAlpha=a;x.font=`${w} ${z}px Inter`;x.letterSpacing=ls+'px';x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';const m=x.measureText(s).width,cx=W/2+ls/2;x.shadowColor='rgba(3,6,16,.8)';x.shadowBlur=z*.4;x.strokeStyle='rgba(6,9,18,.85)';x.lineWidth=z*.16;x.strokeText(s,cx,y);x.shadowColor=gl||'transparent';x.shadowBlur=gl?z*.5:0;x.fillStyle=c;x.fillText(s,cx,y);x.restore();cajas.push({s,a,x0:W/2-m/2,x1:W/2+m/2,y0:y-z*.76,y1:y+z*.06,k})}
+const Y1=196,Y2=262;
+const hora=m=>{const h=Math.floor(m/60),q=Math.floor(m%60);return`${h}:${String(q).padStart(2,'0')}`};
+// minutos desde las 0:00 (PM): el reloj corre cada vez que alguien se va
+const RELOJ=[[P(4),542],[P(9),548],[P(10),561],[P(15),568],[P(16),584],[P(20.5),589],[P(21.5),598],[P(26.5),603],[S0,641],[E.velador,645],[E.cinco,646],[E.calle,646],[E.duda,646],[V(0),647]];
+const minuto=t=>{let i=0;if(t<RELOJ[0][0])return 540;while(i<RELOJ.length-1&&t>=RELOJ[i+1][0])i++;const[a,m]=RELOJ[i],n=RELOJ[i+1];return n&&(i%2==0)&&i<8?lp(m,n[1],cl((t-a)/(n[0]-a))):m};
+const NOCHES=[[V(0),1],[V(2),47],[V(4),121],[V(6),214]];
+// cuando se esconde: el letrero del +5, la chilena en el aire (solo el marcador) y el festejo
+const tapa=(t,a,b,d=.18)=>1-ss(a-d,a,t)*(1-ss(b,b+d,t));
+export function hud(t,o={}){const n=(o.a??1)*tapa(t,X.alza-.22,E.jugada)*tapa(t,E.festejo,E.tunel),nm=n*tapa(t,X.recu[0]-.3,R(.2),.3);return x=>{
+  if(t<P(1.2)){const k=io((t-P(0))/(PULSO*.9));linea(x,'PRACTICE IS OVER.',300,46,700,4,'#dfe8ff',(1-ss(0,.35,k)),'rgba(120,160,255,.5)','voz');const pop=1+.10*Math.exp(-Math.max(0,t-.12)*9);linea(x,'WHO STAYS?',lp(420,Y1,k),lp(118,34,k)*pop,k>.6?700:900,lp(3,6,k),'#f6f8ff',1,'rgba(120,160,255,.65)',k>.6?'hud':'voz')}
+  else linea(x,'WHO STAYS?',Y1,34,700,6,'rgba(226,234,255,.92)',n);
+  const a=n*ss(P(.8),P(1.6),t);if(a<.01)return;
+  if(t<V(0)){if(t>=E.calle&&t<E.duda)return;x.save();x.globalAlpha=a;const s=hora(minuto(t)),w=led(x,s,W/2-34,Y2-10,50,{dp:(t*2%1)<.62?1:0});x.font='800 28px Inter';x.fillStyle='#ff6a58';x.shadowColor='rgba(255,40,30,.9)';x.shadowBlur=14;x.textAlign='left';x.fillText('PM',W/2-34+w/2+16,Y2+14);x.restore()}
+  else if(t<E.estadio){const q=[...NOCHES].reverse().find(q=>t>=q[0]),i=NOCHES.indexOf(q),z=i?NOCHES[i-1][1]:0,v=i?Math.round(lp(z,q[1],ou((t-q[0])/.22))):1,p=1+.16*Math.exp(-(t-q[0])*9);linea(x,'NIGHT '+v,Y2+10,62*p,800,4,'#ffeec4',a,'rgba(255,190,80,.75)')}
+  else{const g=t>=X.entra,seg=t<E.banca?88*60+(t-E.estadio)*14:t<E.tablero?89*60+40+(t-E.banca)*4:t<E.jugada?90*60:Math.min(94*60+58,90*60+(t-E.jugada)*46);const m=Math.floor(seg/60),q=Math.floor(seg%60);if(t<E.festejo){x.save();x.globalAlpha=nm*.62;x.fillStyle='#070b1c';x.beginPath();x.roundRect(W/2-120,Y2-48,240,g?80:128,18);x.fill();x.restore();const p=g?1+.25*Math.exp(-(t-X.entra)*5):1;linea(x,g?'1 – 0':'0 – 0',Y2+10,62*p,800,2,g?'#ffeec4':'#ffffff',a*(nm/(n||1)),g?'rgba(255,190,80,.75)':'rgba(120,160,255,.5)');if(!g){x.save();x.globalAlpha=a*(nm/(n||1));led(x,`${m}:${String(q).padStart(2,'0')}`,W/2,Y2+48,38,{k:.55});x.restore()}}}}}

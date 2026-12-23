@@ -1,0 +1,2 @@
+import {E} from './tiempos.mjs';import * as A from './escenas/practica.js';import * as B from './escenas/lenta.js';export const listo=null;
+export const tramos=[[E.base,E.salida,A.base,8],[E.salida,E.motiv,A.salida,8],[E.motiv,E.talent,A.motiv,8],[E.talent,E.excusas,A.talent,8],[E.excusas,E.ego,A.excusas,8],[E.ego,E.solo,A.ego,8],[E.solo,E.velador,B.solo,8],[E.velador,E.cinco,B.vete,8],[E.cinco,E.calle,B.cinco,8],[E.calle,E.duda,B.calle,8],[E.duda,E.m1,B.duda,8],[E.m1,E.m2,B.m1,8],[E.m2,E.m3,B.m2,8],[E.m3,E.m4,B.m3,8],[E.m4,E.estadio,B.m4,8]];
