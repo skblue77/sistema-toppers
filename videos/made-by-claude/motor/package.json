@@ -1,0 +1,8 @@
+{
+ "name": "made-by-claude",
+ "private": true,
+ "type": "commonjs",
+ "dependencies": {
+  "three": "^0.188.0"
+ }
+}

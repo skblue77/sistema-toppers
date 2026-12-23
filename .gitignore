@@ -6,3 +6,6 @@ videos/*/audio/*.mp4
 node_modules
 __pycache__/
 videos/*/entrega/
+# material oficial de terceros (se baja con baja_clips.sh) y cuadros
+videos/*/motor/clips
+videos/*/audio/*.wav

@@ -1,6 +1,6 @@
 # Serie de videos: análisis y plan (investigación, nada producido todavía)
 
-Un video por fase. Orden: 1) carrera, 2) roles, 3) silla vacía, 4) historia de Claude.
+Un video por fase. Orden: 1) carrera, 2) roles, 3) historia de Claude, 4) fútbol (con un personaje general, sin nombre ni logo de nadie real).
 Los tres primeros usan el motor y las reglas de `why-not-now-2027/PROPUESTA.md`.
 
 ## Referencia A: historia de Claude (33 s, 576×576, 30 fps, textos en ucraniano; llega hasta Sonnet 5.5)
@@ -41,7 +41,6 @@ Final: DISCIPLINE llega y baja la mano para subir a FAITH. "TALENT STARTS. DISCI
 Un niño mira siempre una silla vacía en la grada: su papá trabaja a esa hora. Años de partidos y la silla sigue vacía. En la final va perdiendo y ve al papá con el uniforme del trabajo, de pie junto a la reja: siempre estuvo ahí, llegaba tarde y se quedaba atrás.
 "HE WAS ALWAYS THERE."
 
-## Video 4: historia de Claude (~35–40 s, vertical, inglés)
-Modelos: 1 (mar 2023, 9K), 2 (jul 2023, 100K), 2.1 (nov 2023, 200K), 3 (mar 2024), 3.5 Sonnet (jun 2024), 3.7 Sonnet (feb 2025), 4 (may 2025), Opus 4.5 (nov 2025), Opus 5 (jul 2026), Opus 5.5 (22 sep 2026), Opus 5.6 (21 dic 2026).
-Segunda mitad: chat → código → juego 3D, gráfica, documento, página web → escenas reales de los videos 1–3 en el editor → "Yes. Claude made this video."
-Antes de producirlo: comprobar cada fecha y cifra en la fuente oficial de Anthropic. Solo mostrar capacidades reales.
+## Edit de Claude: MADE BY CLAUDE (54 s, vertical, inglés)
+Hecho el 23 de diciembre de 2026, antes que el de fútbol. Guion final, fuentes y cómo se rehace: `made-by-claude/PROPUESTA.md`.
+Pedido: el mismo formato de la referencia (nombre + año), la misma canción, nuestro estilo y videos oficiales que sorprendan en vez de demostraciones gráficas propias.
