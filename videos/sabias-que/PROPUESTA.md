@@ -81,6 +81,7 @@ alcanzarle la boca. Hasta que un día… se va volando. Sin mirar atrás. Tú ta
 corazón. Y cuando ya no te necesitó, se fue. Y nunca… fue tuya.
 - Fuentes: Davies, Kilner y Noble (1998), https://pmc.ncbi.nlm.nih.gov/articles/PMC1689031 (la cría pide comida tan
   rápido como un nido entero); que se le paran encima para darle de comer: National Geographic y Robert Fuller.
+- "Día 17": la cría del cuco deja el nido entre los 17 y los 21 días, https://pmc.ncbi.nlm.nih.gov/articles/PMC1702381
 - El ave es un carricero común. Alimentan los dos, macho y hembra; el video habla de "el pajarito".
 
 Descartadas: la ballena de 52 hercios (no está probado que las demás no la oigan) y las ratas de Richter
