@@ -143,11 +143,8 @@ Todos los videos de esta serie llevan la voz "Brian - Warm, Smooth, Confident" d
    Las escenas siguen escritas con los tiempos de antes (los de las tablas de arriba); `tiempos.json` los guarda.
 4. `musica_serie.py` alarga la canción sin volver a la introducción.
 
-Pendiente: EL NIDO y LA PLANTA QUE CUENTA siguen con la voz anterior (Piper, `arma_serie.py`), porque ElevenLabs cerró el plan
-gratis de la cuenta antes de grabarlos. En LA PLANTA la voz todavía dice "Tú también luchaste por ella".
-
 ## Voz y sonidos
-Voz: Brian, de ElevenLabs; en EL NIDO y LA PLANTA, por ahora, Piper `es_ES-davefx-medium` (CC0). Todo lo de abajo es CC0, revisado el 23 de diciembre de 2026.
+Voz: Brian, de ElevenLabs. Todo lo de abajo es CC0, revisado el 23 de diciembre de 2026.
 
 | Archivo | Para qué | Autor y número |
 |---|---|---|

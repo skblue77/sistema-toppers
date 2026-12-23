@@ -5,6 +5,7 @@ from scipy.signal import resample_poly
 from guiones import G
 AQ=os.path.dirname(os.path.abspath(__file__));SR=48000;N=int(45.667*SR);FINVOZ=33.1;vid=sys.argv[1];g=G[vid];TI=json.load(open(AQ+'/tiempos.json'))[vid];PED=json.load(open(AQ+'/pedidos.json')).get(vid,{}) if os.path.exists(AQ+'/pedidos.json') else {}
 NUM={'365':'trescientos sesenta y cinco','1869':'mil ochocientos sesenta y nueve','*4 c':'*cuatro c','*25 ':'*veinticinco '}   # como se escribe -> como se dice
+REF={('nido','i'):2.0,('nido','v'):1.15,('planta','h'):1.2,('planta','g'):1.15}   # frases que Brian dijo muy bajito
 n1=lambda s:re.sub(r'[^a-z0-9]','',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn'))
 o=f'mus/{vid}';os.makedirs(o,exist_ok=True);subprocess.run(['ffmpeg','-v','error','-y','-i',f'brian/{vid}.mp3','-ac','1','-ar',str(SR),o+'/toma.wav'],check=True);x,_=sf.read(o+'/toma.wav')
 d='sherpa-onnx-nemo-fast-conformer-ctc-es-1424/';r=so.OfflineRecognizer.from_nemo_ctc(model=d+'model.onnx',tokens=d+'tokens.txt',num_threads=2)
@@ -59,7 +60,7 @@ for i,(k,tx,su) in enumerate(g):
         u=x[int(q0*SR):int(q1*SR)].copy();f=min(240,len(u)//4);u[:f]*=np.linspace(0,1,f);u[-f*4:]*=np.linspace(1,0,f*4)
         if te>1:sf.write(o+'/q.wav',u,SR);subprocess.run(['ffmpeg','-v','error','-y','-i',o+'/q.wav','-af',f'rubberband=tempo={te:.4f}:pitchq=quality:transients=smooth:window=short',o+'/q2.wav'],check=True);u,_=sf.read(o+'/q2.wav')
         y.append((u,z))
-    rm=np.sqrt(np.mean(np.concatenate([u for u,_ in y])**2));gan=.08/GL*(GL/rm)**.85
+    rm=np.sqrt(np.mean(np.concatenate([u for u,_ in y])**2));gan=.08/GL*(GL/rm)**.85*REF.get((vid,k),1)
     for u,z in y:j=int(z*SR);V[j:j+len(u)]+=u[:N-j]*gan
     def mapa(t):m=max(q for q in range(len(tr)) if q==0 or t>=tr[q][0]-.06);return pos[m]+max(0,t-tr[m][0])/te
     fi=float(pos[-1]+dur[-1]-.05);FR[k]=[round(float(t0),2),round(fi,2)];ref=[];idx=[q for q in range(len(W)) if FW[q]==i];tt=[t for t,_ in TI[k][2]];vi=PED.get(k,tt);assert len(vi)==su.count('|')+1
