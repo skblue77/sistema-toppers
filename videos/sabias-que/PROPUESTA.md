@@ -43,7 +43,7 @@ ella brilló un poquito, y creíste que era tu cielo.
 ¿Sabías que una paloma insiste más… cuando solo a veces le dan comida? Las pusieron frente a un botón. A unas, les
 daban comida siempre. A otras, solo de vez en cuando. Nunca sabían cuál picotazo sería el bueno. Y un día… dejaron de
 darles a todas. Las primeras se rindieron. Las otras siguieron picando, y picando, y picando. Porque quizás… la
-siguiente sí. Tú también deslizaste hasta aquí, a ver si este video valía la pena. Igual que con ella. Un día te
+siguiente sí. Tú también deslizaste hasta aquí, a ver si este video valía la pena. Igual te tenía ella. Un día te
 amaba, y al otro… te dejaba en visto. No te quedaste porque te quería. Te quedaste porque a veces… te contestaba.
 - Fuentes: Ferster y Skinner, *Schedules of Reinforcement* (1957); Gibbon y otros (1980),
   https://link.springer.com/article/10.3758/BF03209729

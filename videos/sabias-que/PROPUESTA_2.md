@@ -65,7 +65,7 @@ Reglas: un cambio en pantalla cada 2 s como mucho, un efecto en cada acción, y 
 | 17.3 | Al quinto toque… empieza a comérsela. | 5. Suena una campana de comedor y baja el jugo |
 | 19.9 | Su propia lucha… fue la que la condenó. | Repetición: cada golpe suyo encendía un botón de la planta |
 | 22.4 | Cuando se vuelve a abrir… solo queda la cáscara. | La trampa se abre como puerta; cae la cáscara, vacía |
-| 25.2 | Tú también luchaste por ella. | La cáscara eres tú: la planta tiene ahora la cara de ella |
+| 25.2 | Así peleaste tú por ella. | La cáscara eres tú: la planta tiene ahora la cara de ella |
 | 27.2 | Un mensaje más. Otra oportunidad. Y otra más. | Mismo contador: MENSAJE, OPORTUNIDAD, OTRA MÁS; en cada una pierdes color |
 | 31.1 | Y cada vez que luchabas… quedaba menos de ti. | Quedas en contorno. Ella vuelve a abrirse, dulce, con el contador en 0. Se apaga |
 
@@ -101,17 +101,17 @@ Reglas: un cambio en pantalla cada 2 s como mucho, un efecto en cada acción, y 
 
 | Segundo | Voz | Qué se ve |
 |---|---|---|
-| 0.2 | ¿Sabías que el corazón… sí se puede romper? | Un corazón con curitas en una camilla; ¡CRAC! |
-| 2.7 | Te duele el pecho. Te falta el aire. Parece un infarto. | Tú en urgencias: PECHO, AIRE, y un monitor que se vuelve loco |
-| 6.8 | Pero los doctores miran, y las arterias no están tapadas. | Radiografía: las arterias son tuberías y el agua pasa bien. El doctor se rasca la cabeza |
-| 10.6 | Es que una parte del corazón se quedó sin fuerza, y se infló. | La punta del corazón se infla como globo |
-| 14.4 | En Japón le pusieron: trampa de pulpos, porque queda con esa forma. | Bajo el mar, un pulpo se mete en una vasija; la vasija y el corazón se ponen uno sobre otro y son iguales |
-| 18.9 | Puede pasar, cuando pierdes a alguien. | Una silla vacía, una mitad de cama fría |
-| 21.4 | Así que no exagerabas. De verdad te dolía. | El doctor te sella un papel: SÍ DUELE. Los que te decían "exagerado" se callan |
-| 24.5 | Pero hay algo que casi nadie te cuenta. | Se oscurece todo; queda el corazón y una lucecita |
-| 27.0 | En unas semanas, casi siempre… vuelve a latir con fuerza. | Calendario: semana 1, 2, 3… el globo se desinfla y el latido vuelve |
-| 30.5 | Ella te lo rompió. | Ella se va caminando con la vasija bajo el brazo |
-| 32.2 | Pero no se lo quedó. | La vasija va vacía: el pulpo salió y tu corazón late contigo. Late fuerte, y justo ahí entra el corte |
+| 0.2 | ¿Sabías que tu corazón... sí se puede romper? | Un corazón con curitas en una camilla; ¡CRAC! |
+| 2.7 | Te aprieta el pecho. No te entra el aire. Y todos piensan: infarto. | Tú en urgencias: PECHO, AIRE, y un monitor que se vuelve loco |
+| 6.8 | Pero los doctores buscan, y no encuentran nada tapado. | Radiografía: las arterias son tuberías y el agua pasa bien. El doctor se rasca la cabeza |
+| 10.6 | Es la punta del corazón. Se queda sin fuerza, y se infla como un globo. | La punta del corazón se infla como globo |
+| 14.4 | En Japón le dicen: trampa de pulpos. Y mira por qué. | Bajo el mar, un pulpo se mete en una vasija; la vasija y el corazón se ponen uno sobre otro y son iguales |
+| 18.9 | Puede pasar, cuando se va alguien que amabas. | Una silla vacía, una mitad de cama fría |
+| 21.4 | Te dijeron exagerado. Pero sí te dolía. | El doctor te sella un papel: SÍ DUELE. Los que te decían "exagerado" se callan |
+| 24.5 | Y aquí viene lo que nadie te dice. | Se oscurece todo; queda el corazón y una lucecita |
+| 27.0 | En unas semanas, casi siempre... vuelve a latir con fuerza. | Calendario: semana 1, 2, 3… el globo se desinfla y el latido vuelve |
+| 30.5 | Ella creyó que se lo llevaba. | Ella se va caminando con la vasija bajo el brazo |
+| 32.2 | Pero sigue latiendo. | La vasija va vacía: el pulpo salió y tu corazón late contigo. Late fuerte, y justo ahí entra el corte |
 
 - Sonidos por buscar (libres de uso, CC0): latido de verdad, monitor de hospital, burbujas, vasija, globo.
 - Fuente: https://www.ncbi.nlm.nih.gov/books/NBK430798/ (se parece a un infarto)

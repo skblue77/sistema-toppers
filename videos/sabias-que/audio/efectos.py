@@ -6,6 +6,9 @@ from sonidos import *
 from scipy.signal import resample_poly
 FIN=45.667;CORTE=33.3;AMOR=34.93
 M=Mezcla(FIN);A=M.add;B=lambda n,**k:norm(banco(n,**k));rg=np.random.default_rng(5)
+V_=os.path.basename(sys.argv[0]).split('_')[0];_f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor/voz_'+V_+'.js')      # reloj: hora vieja -> hora nueva
+if os.path.exists(_f) and 'MAPA=' in open(_f).read():
+    import json;_m=np.array(json.loads(open(_f).read().split('MAPA=')[1].split(';')[0]));M.reloj=lambda t:np.interp(t,_m[:,1],_m[:,0])
 def curva(t,p):p=np.array(p,float);return np.interp(t,p[:,0],p[:,1])
 def cubre(a,b,p,x,g,nombre='',pan=None):   # ambiente con curva de volumen (y paneo opcional)
     n=min(n_(b-a),len(x));t=a+np.arange(n)/SR;x=x[:n] if x.ndim>1 else np.repeat(x[:n,None],2,1);y=x*curva(t,p)[:,None]
@@ -29,10 +32,10 @@ def mezclar():   # python <video>_efectos.py carpeta_con_musica_y_voz salida
     D,out=sys.argv[1:3];os.makedirs(out,exist_ok=True);N=M.N;t=np.arange(N)/SR;E=lambda k,d:float(os.environ.get(k,d))
     def lee(f):
         x,sr=sf.read(D+'/'+f,always_2d=True);x=resample_poly(x,147,160,axis=0) if sr==48000 else x;x=np.repeat(x,2,1) if x.shape[1]==1 else x;return np.pad(x,((0,max(0,N-len(x))),(0,0)))[:N]
-    voz=lee('voz.wav')*db(E('VOZ',-2.5));mus=lee('musica.wav')*db(E('MUS',-6.3));fx=filt(M.out(),35)*db(E('EFX',.8))
+    voz=lee('voz.wav')*db(E('VOZ',-2.5));mus=lee('musica.wav')*db(E('MUS',-7.0));fx=filt(M.out(),35)*db(E('EFX',.8))
     e=np.sqrt(media((voz**2).mean(1),.05));h=np.clip(e/.03,0,1);from scipy.ndimage import maximum_filter1d,uniform_filter1d
     q=h[::441];q=maximum_filter1d(q,31);q=uniform_filter1d(q,21);h=np.interp(np.arange(N),np.arange(len(q))*441,q)     # la musica baja cuando habla y vuelve sola en las pausas
-    SUBE=E('SUBE',3.5);mus*=db(np.interp(t,[0,.1,33.3,33.9,34.8,34.92,45.0,45.62,45.667],[SUBE,SUBE,SUBE,SUBE+2,SUBE+5,E('CLIP',11),E('CLIP',11),E('CLIP',11)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
+    SUBE=E('SUBE',5);mus*=db(np.interp(t,[0,.1,33.3,33.9,34.8,34.92,45.0,45.62,45.667],[SUBE,SUBE,SUBE,SUBE+2,SUBE+5,E('CLIP',11),E('CLIP',11),E('CLIP',11)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
     fx*=db(-E('BAJA',3)*h)[:,None]
     sf.write(out+'/p_voz.wav',voz,SR,subtype='FLOAT');sf.write(out+'/p_mus.wav',mus,SR,subtype='FLOAT');sf.write(out+'/p_fx.wav',fx,SR,subtype='FLOAT')
     g=db(E('GAN',.1));sf.write(out+'/mezcla.wav',limitar((voz+mus+fx)*g),SR,subtype='PCM_24')

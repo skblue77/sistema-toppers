@@ -133,12 +133,21 @@ horizontal entra en 33.9 con la letra y AMOR cae en 34.93.
   `sonidos.py` (caja de sonidos). LA POLILLA usa `voz.py` y `arma.py`.
 - `clip/`: endereza la pantalla filmada, quita los cuadritos de compresión, corrige el tinte violeta.
 
-## Para cambiar la voz más adelante
-Se cambia la grabación de cada frase, se vuelve a correr `arma_serie.py <video>` y, si los tiempos se movieron, se dibujan otra
-vez los segundos 0 a 33.9. Los dibujos y los efectos no hay que rehacerlos, solo correrlos a los tiempos nuevos.
+## La voz de la serie: Brian (ElevenLabs)
+Todos los videos de esta serie llevan la voz "Brian - Warm, Smooth, Confident" de ElevenLabs (modelo `eleven_v4`, español).
+1. El guion está en `audio/guiones.py`. Se pide una sola toma por video, con las frases separadas por una línea en blanco.
+2. `baja_brian.py respuesta.json` guarda cada toma en `brian/<video>.mp3`, elegida porque su texto es igual al guion.
+3. `arma_brian.py <video>` comprueba la toma contra el guion, la corta en frases, elige una sola velocidad y escribe
+   `voz_<video>.js`: subtítulos, tiempos y `MAPA`, el reloj que lleva cada dibujo y cada efecto a su palabra.
+   LA PALOMA y EL PEZ usan `AIRE=.22 DENTRO=.18`; los demás `AIRE=.27 DENTRO=.26`.
+   Las escenas siguen escritas con los tiempos de antes (los de las tablas de arriba); `tiempos.json` los guarda.
+4. `musica_serie.py` alarga la canción sin volver a la introducción.
+
+Pendiente: EL NIDO y LA PLANTA QUE CUENTA siguen con la voz anterior (Piper, `arma_serie.py`), porque ElevenLabs cerró el plan
+gratis de la cuenta antes de grabarlos. En LA PLANTA la voz todavía dice "Tú también luchaste por ella".
 
 ## Voz y sonidos
-Voz: Piper, `es_ES-davefx-medium` (CC0), medio tono más grave. Todo lo de abajo es CC0, revisado el 23 de diciembre de 2026.
+Voz: Brian, de ElevenLabs; en EL NIDO y LA PLANTA, por ahora, Piper `es_ES-davefx-medium` (CC0). Todo lo de abajo es CC0, revisado el 23 de diciembre de 2026.
 
 | Archivo | Para qué | Autor y número |
 |---|---|---|

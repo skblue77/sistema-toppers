@@ -133,13 +133,28 @@ def ir(dur,seed,lo=180,hi=6500,pre=.012):
     for c in range(2):
         x=r.standard_normal(len(t))*np.exp(-t*6.9/dur);x=filt(x,lo,hi);x2=filt(r.standard_normal(len(t)),lo,hi*.4)*np.exp(-t*4.5/dur)*.5;o.append(np.concatenate([np.zeros(n_(pre)),x+x2]))
     y=np.stack(o,1);return y/np.sqrt((y**2).sum()/2)
+def estira(x,t,G,H=.04,W=.09,B=.012):
+    """cambia el tiempo de un sonido largo que empezaba en t segun G (hora vieja -> hora nueva) sin cambiarle el tono (WSOLA)"""
+    a,b=float(G(t)),float(G(t+len(x)/SR));q=np.linspace(t,t+len(x)/SR,400);gq=G(q)
+    if np.abs(gq-gq[0]-(q-q[0])).max()<.012:return x,a
+    n=n_(b-a);h,w,r=n_(H),n_(W),n_(B);w=2*h if w<2*h else w;w=2*h;v=np.hanning(w+1)[:w][:,None];X=np.pad(x,((w+r,w+r+h),(0,0)));y=np.zeros((n+2*w,x.shape[1]));s=np.zeros(n+2*w);m=X.mean(1);ant=None
+    for k in range(-1,n//h+1):
+        c=int((np.interp(a+max(0,k*h)/SR,gq,q)-t)*SR)+(k*h if k<0 else 0)+w+r;c=min(max(c,r),len(X)-w-r-1)
+        if ant is not None:
+            p=m[ant+h:ant+h+w]
+            if len(p)==w:d=np.correlate(m[c-r:c+r+w],p,'valid');e=np.sqrt(np.convolve(m[c-r:c+r+w]**2,np.ones(w),'valid')+1e-9);c+=int(np.argmax(d/e))-r if (p**2).sum()>1e-9 else 0
+        i=k*h+w;z=X[c:c+w];y[i:i+len(z)]+=z*v[:len(z)];s[i:i+len(z)]+=v[:len(z),0];ant=c
+    return (y/np.maximum(s,.2)[:,None])[w:w+n],a
 class Mezcla:
-    def __init__(s,T):s.N=n_(T);s.dry=np.zeros((s.N,2));s.sm=np.zeros((s.N,2));s.bg=np.zeros((s.N,2));s.log=[]
+    def __init__(s,T):s.N=n_(T);s.dry=np.zeros((s.N,2));s.sm=np.zeros((s.N,2));s.bg=np.zeros((s.N,2));s.log=[];s.reloj=None
     def add(s,x,t,g=0,pan=0,small=None,big=None,name=''):
         """pone x en t (s) con pico a g dB. pan -1..1. small/big = envio de reverberacion en dB"""
         x=np.asarray(x,float)*db(g)
         if x.ndim==1:a=(pan+1)*np.pi/4;x=x[:,None]*np.array([np.cos(a),np.sin(a)])*1.2
         elif pan:x=x*np.array([min(1,1-pan),min(1,1+pan)])
+        if s.reloj is not None:
+            if len(x)>n_(1.2):x,t=estira(x,t,s.reloj)
+            else:k=int(np.argmax(np.abs(x).max(1)))/SR;t=float(s.reloj(t+k))-k
         i=n_(t)
         if i<0:x=x[-i:];i=0
         x=x[:s.N-i];s.dry[i:i+len(x)]+=x
