@@ -33,7 +33,7 @@ function aliento(t,p,d,ini,cada=1.9){vaho.forEach((v,i)=>{const n=Math.floor((t-
 const PF=[-.78,YR+.02,.0];   // donde queda FAITH
 function enRepisa(t,o={}){W.pared(YR+2);rep[1].at(.05,YR,0);const c=Q.F;c.g.visible=true;return c}
 export function repisa(t){limpia();const r=t-E.repisa,vivo=t<X.muere;W.luz(0,.62);const c=enRepisa(t);
- const lev=ss(1.35,2.05,r),arr=ss(2.05,2.72,r),imp=Math.exp(-r*7);
+ const lev=ss(1.15,1.80,r),arr=ss(1.80,2.38,r),imp=Math.exp(-r*7);
  // boca abajo -> se apoya en las manos -> queda de rodillas
  const p=mixP(mixP({...tirado,hy:-.75+.0*r,hrr:[.12,.70+.03*Math.sin(r*3),-.34]},apoya,lev),{...hinca,hl:[.20,.42,.17],hrr:[.20,.42,-.17],hp:.62},arr);
  c.at(PF[0]+lp(.55,0,lev),PF[1]+lp(.17,0,lev)-.03*imp,PF[2],Math.PI,lp(-1.42,0,lev));c.set(p,{eyes:1,cat:0,brow:1.2,pena:1,blink:r<1.15?1:(r%1.3<.1?1:0),t});
@@ -42,21 +42,21 @@ export function repisa(t){limpia();const r=t-E.repisa,vivo=t<X.muere;W.luz(0,.62
  // el pedazo de cuerda rota cuelga de su mano y del borde
  media.set(k=>[lp(PF[0]-.45,-2.05,ss(0,.6,k))-.02*k,YR+.075+.10*Math.sin(k*8)*(1-k)*(k<.55?1:0)-3.2*Math.pow(Math.max(0,k-.55),1.15),.42+.16*Math.sin(k*7)]);
  polvo.m.position.set(PF[0],YR+.05,.1);polvo.set(r+.03);
- const e=io(r/2.75);shot(V(lp(-1.0,-.85,e),YR+lp(.15,.52,e),.05),lp(5.4,3.3,ou(r/2.6)),lp(34,28,e),lp(1.0,.62,e),lp(1.02,.24,e),lp(.10,0,e)+.03*imp*Math.sin(r*50),.3+3*imp,t);
+ const e=io(r/2.40);shot(V(lp(-1.0,-.85,e),YR+lp(.15,.52,e),.05),lp(5.4,3.3,ou(r/2.6)),lp(34,28,e),lp(1.0,.62,e),lp(1.02,.24,e),lp(.10,0,e)+.03*imp*Math.sin(r*50),.3+3*imp,t);
  W.cielo(t,8,0,.55);nievo(t);light(env,0,V(PF[0]-.6,YR+.9,.5),'#ffcf90',1.9,.75*parp);light(env,1,V(-3,YR+4,3),'#6f90e0',7,.28);
  Object.assign(post,{bloom:.6,bt:.66,vig:1.1,shutter:.5,dof:.55,focus:lejos(V(PF[0],YR+.5,.1)),range:2.8,sat:.85,fade:1-ss(0,.10,r)});
- return{scene:S,texts:[eti(c,{z:46,a:ss(1.5,2.1,r),op:vivo?1:lp(1,.62,ss(0,.5,t-X.muere)),jit:1.2,...(lev<1?{}:{})})]}}
+ return{scene:S,texts:[eti(c,{z:46,a:ss(1.15,1.55,r),op:vivo?1:lp(1,.62,ss(0,.5,t-X.muere)),jit:1.2,...(lev<1?{}:{})})]}}
 /* ========== 8. "I can't see the top." ========== */
 const mira=(p,k)=>mixP(p,{...p,hp:-.52,lean:.02,bend:.10},k);
 export function oracion(t){limpia();const r=t-E.oracion,D=E.luz-E.oracion;W.luz(0,.55);const c=enRepisa(t);const br=Math.sin(t*2.1)*.012;
- const jun=ss(0,.55,r),up=ss(.95,1.75,r);let p=mixP({...hinca,hl:[.20,.42,.17],hrr:[.20,.42,-.17],hp:.62},{...hinca,bend:hinca.bend+br,hp:.50+br},jun);p=mira(p,up);p.hy=-.10-.12*up;
- c.at(PF[0],PF[1],PF[2],Math.PI);c.set(p,{eyes:1,cat:1,brow:1.35,pena:1,blink:r<.9?ss(.1,.25,r):Math.max(0,1-ss(.9,1.1,r),r>2.55&&r<2.66?1:0),t});L.vive(c,t,{viento:.25,lz:0});c.sh.visible=true;c.sh.position.set(PF[0]+.05,YR+.052,0);c.sh.scale.set(1.5,.95,1);c.sh.material.opacity=.55;
+ const jun=ss(0,.55,r),up=ss(1.15,2.0,r);let p=mixP({...hinca,hl:[.20,.42,.17],hrr:[.20,.42,-.17],hp:.62},{...hinca,bend:hinca.bend+br,hp:.50+br},jun);p=mira(p,up);p.hy=-.10-.12*up;
+ c.at(PF[0],PF[1],PF[2],Math.PI);c.set(p,{eyes:1,cat:1,brow:1.35,pena:1,blink:r<1.1?ss(.1,.25,r):Math.max(0,1-ss(1.1,1.3,r),r>2.85&&r<2.96?1:0),t});L.vive(c,t,{viento:.25,lz:0});c.sh.visible=true;c.sh.position.set(PF[0]+.05,YR+.052,0);c.sh.scale.set(1.5,.95,1);c.sh.material.opacity=.55;
  media.set(k=>[lp(PF[0]-.45,-2.05,ss(0,.6,k))-.02*k,YR+.075+.10*Math.sin(k*8)*(1-k)*(k<.55?1:0)-3.2*Math.pow(Math.max(0,k-.55),1.15),.42+.16*Math.sin(k*7)]);
  const e=io(r/D);shot(V(lp(-.98,-1.0,e),YR+lp(.74,.90,e),.03),lp(2.55,1.95,ss(0,1,r/D)),30,lp(.55,.92,e),lp(.10,-.10,e),lp(.0,.02,e),.28,t);
  const h=c.world(c.headW.clone());aliento(t,h,-1,E.oracion+.35,1.55);W.cielo(t,8,0,.55);nievo(t);
  light(env,0,V(-2.2,YR+2.4,1.7),'#8fb0ff',3.6,.62);light(env,1,V(-3,YR+4,3),'#6f90e0',7,.25);
  Object.assign(post,{bloom:.55,bt:.72,vig:1.12,shutter:.5,dof:.9,focus:lejos(h.clone().add(V(-.1,0,.1))),range:1.6,sat:.85});
- return{scene:S,texts:[{s:'GOD...',x:540,y:470,z:70,a:dur(t,X.dios,X.nover-.04,.3,.18)},{s:"I CAN'T SEE\nTHE TOP.",x:540,y:500,z:70,a:dur(t,X.nover+.02,E.luz-.02,.3,.12)}]}}
+ return{scene:S,texts:[{s:'GOD...',x:540,y:326,z:76,a:dur(t,X.dios-.10,E.luz-.02,.3,.12)},{s:"I CAN'T SEE\nTHE TOP.",x:540,y:500,z:70,a:dur(t,X.nover-.15,E.luz-.02,.3,.12)}]}}
 /* ========== 9. "I can." ========== */
 export const XD=-2.95,ZD=.05;   // donde cuelga la cuerda de luz
 const depie=pose({hip:[-.02,.94,0],lean:-.02,bend:.03,hp:-.45,hl:[.10,.86,.24],hrr:[.10,.86,-.24]}),medio=pose({hip:[-.05,.62,0],lean:.26,bend:.2,hp:-.45,hl:[.24,.52,.2],hrr:[.05,.70,-.26],fl:[.16,.09,.12],fr:[-.34,.12,-.13],pr:1.1,kl:[1,.6,.1],kr:[1,-.3,-.06]});
@@ -88,4 +88,4 @@ export function salto(t){limpia();const r=t-E.salto,D=E.agarra-E.salto,tb=X.brin
  const e=io((r-.2)/(D-.35));shot(V(lp(-1.35,-2.15,e),YR+lp(1.05,.95,e),.0),lp(3.7,4.1,e)*lp(1,.93,v),lp(40,44,e),lp(-1.18,-.62,e),lp(.30,.12,e),lp(.03,-.05,e),.35+.3*v,t);
  W.cielo(t,8,0,.9);W.copos.set(t*.55-.45*Math.max(0,r-tb),V(-2,YR+1,.6),.8);light(env,0,V(XD+.4,YR+1.8,.4),'#ffc266',4.6,1);light(env,1,V(XD,YR+5,.5),'#ffc266',6,.5);light(env,2,V(0,YR+3,2.5),'#7f9ff0',6,.35);
  Object.assign(post,{bloom:.75,bt:.68,vig:.95,shutter:.55,dof:.45,focus:lejos(V(x,YR+1,0)),range:4});
- return{scene:S,texts:[{luz:1,s:"I'VE GOT YOU.",x:540,y:480,z:92,a:dur(t,X.tengo-.2,X.brinca+.36,.4,.3)}]}}
+ return{scene:S,texts:[{luz:1,s:"I'VE GOT YOU.",x:540,y:480,z:92,a:dur(t,X.tengo-.2,X.brinca+.46,.3,.3)}]}}

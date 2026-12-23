@@ -30,7 +30,9 @@ Aspecto F1: monoplaza con halo, alerones y ruedas descubiertas; volante con pant
 7. Última vuelta, rueda a rueda con TOO LATE. Lo pasa en la última curva. Meta, P1. Le da el trofeo a su papá.
 8. Cierre: el niño del carro de cartón, los papás empujándolo. "THEY NEVER LET YOU QUIT. DON'T START NOW."
 
-## Video 2: WHO REACHES THE TOP? (roles, ~35–40 s)
+## Video 2: WHO REACHES THE TOP? (roles)
+**Hecho, 59.5 s: el guion final está en `who-reaches-the-top/PROPUESTA.md`.** Lo que sigue es la primera idea.
+
 Cinco cuerdas paralelas en una montaña, contador de días: MOTIVATION, TALENT, EGO, DISCIPLINE, FAITH.
 MOTIVATION sale primero y suelta. TALENT se duerme en un saliente. EGO corta la cuerda de otro y cae. DISCIPLINE sube al mismo paso. FAITH es quien más cae, y siempre algo la sostiene.
 Final: DISCIPLINE llega y baja la mano para subir a FAITH. "TALENT STARTS. DISCIPLINE CLIMBS. FAITH HOLDS."

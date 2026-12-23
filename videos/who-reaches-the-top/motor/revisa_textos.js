@@ -11,7 +11,7 @@ const T={},pisa={},fuera={};for(const t of ts){const L=M.get(t);
  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.a<.5||b.a<.5||a.s==b.s)continue;const w=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),h=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);if(w>8&&h>6)(pisa[a.s+' × '+b.s]||=[]).push(t)}}
 const tramos=v=>{const r=[];for(const t of v){const u=r.at(-1);if(u&&t-u[1]<paso*1.6)u[1]=t;else r.push([t,t])}return r.map(([a,b])=>[a-paso/2,b+paso/2])};
 let mal=0;const F=[];for(const[k,v]of Object.entries(T))for(const[a,b]of tramos(v))F.push([a,b,k]);F.sort((x,y)=>x[0]-y[0]);
-const etiq=/^(YOU|TOO LATE|FEAR|DOUBT|PRESSURE|MOM|DAD|SON|P1|P20|NEVER)$/;
+const etiq=/^(MOTIVATION|TALENT|EGO|DISCIPLINE|FAITH|Z)$/;
 for(const[a,b,k]of F){const nec=etiq.test(k)?1:Math.max(1.5,.6+k.length/12),d=b-a,ok=d>=nec-.06;if(!ok)mal++;console.log((ok?'  ':'! ')+a.toFixed(2).padStart(6)+'–'+b.toFixed(2).padEnd(6)+d.toFixed(2).padStart(6)+' s  (hace falta '+nec.toFixed(2)+')  '+k)}
 const lista=(n,o)=>{const e=Object.entries(o).filter(([,v])=>v.length*paso>.12);console.log(n+': '+(e.length?'':'ninguno'));for(const[k,v]of e)console.log('   '+k+'  '+tramos(v).map(([a,b])=>a.toFixed(2)+'–'+b.toFixed(2)).join(', '))};
 lista('Textos que se pisan',pisa);lista('Fuera de la zona segura',fuera);console.log(mal?mal+' textos cortos':'todos los textos dan tiempo a leerse');s.close()})();

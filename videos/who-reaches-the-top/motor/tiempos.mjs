@@ -4,7 +4,7 @@
 export const PULSO=35/60,G0=2.2,MUDO=14;
 export const P=n=>G0+PULSO*n,V0=P(28)+MUDO,V=n=>V0+PULSO*n,FIN=V(44)+1.3;
 const S0=P(28);
-export const E={base:0,salida:P(0),orden:P(4),motiv:P(8),talent:P(16),ego:P(21),caida:S0,repisa:S0+2.70,oracion:S0+5.55,luz:S0+9.05,salto:S0+11.45,
+export const E={base:0,salida:P(0),orden:P(4),motiv:P(8),talent:P(16),ego:P(21),caida:S0,repisa:S0+2.70,oracion:S0+5.15,luz:S0+9.05,salto:S0+11.45,
  agarra:V(0),sube:V(4),egocae:V(8),disc:V(11),manos:V(16),juntos:V(20),cima:V(24),despierta:V(32),pies:V(37.5),negro:V(44),fin:FIN};
 // instantes que comparten imagen y sonido
 export const X={
@@ -16,7 +16,7 @@ export const X={
  navaja:P(24.5),corta:P(27),                // EGO saca la navaja | corta (micro-silencio)
  falla:S0+1.02,                             // la mano de DISCIPLINE no llega
  golpe:S0+2.70,muere:S0+4.35,               // cae en la repisa | se le apaga el faro
- dios:S0+5.75,nover:S0+6.55,yosi:S0+9.45,tengo:S0+11.60,paso:S0+11.55,brinca:S0+13.05,
+ dios:S0+5.30,nover:S0+6.40,yosi:S0+9.45,tengo:S0+11.60,paso:S0+11.55,brinca:S0+13.05,
  grieta:V(9.5),rompe:V(10),                 // la cornisa de EGO
  nopuedo:V(11.4),resbalaD:V(15),atrapa:V(16),yotengo:V(16.6),
  nubes:V(21.5),cumbre:V(24),

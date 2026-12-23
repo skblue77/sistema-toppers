@@ -26,7 +26,7 @@ export function sube(t){limpia();const n=q(t)-4,Y=70,yT=Y+10.3;W.luz(.10);dora(.
  const v=(K(n+.02,[[0,0,'lin'],[1.15,8.6,'lin'],[2.75,12.4,'lin'],[4,27,'in']])-K(n-.02,[[0,0,'lin'],[1.15,8.6,'lin'],[2.75,12.4,'lin'],[4,27,'in']]))/.04;
  const e=n/4;shot(V(-1.42,y+1.15,.1),K(n,[[0,4.3],[1.4,4.7],[2.8,4.7],[4,3.8]]),lp(36,42,e),lp(.42,.72,io(e)),K(n,[[0,-.22],[1.3,.02],[2.6,.10],[4,-.30]]),.03,.5,t);W.cielo(t,30,.10);W.copos.set(t,V(-1.6,y+1,.8),.5);W.caer.set(t,V(-1.6,y+1,1.0),cl((v-3)/6)*.55);W.motas.set(t*2,V(x+.4,y+1.5,.6),.8);
  light(env,0,V(x+.6,y+2.0,1.1),'#ffc266',3.6,.8);Object.assign(post,{bloom:.75,bt:.64,vig:.95,shutter:.6,dof:.35,focus:lejos(V(-1.5,y+1,.2)),range:5});
- return{scene:S,over:hud(t),texts:[eti(c,{z:50,alto:.42}),eti(Q.T,{z:46,at:V(-1.45,yT+1.0,-.2),rot:0,a:ss(.55,.85,n)*(1-ss(2.7,3.0,n))}),...zz(t,V(-1.0,yT+.62,-.2),0,ss(1.3,1.6,n)*(1-ss(2.7,3.0,n)))]}}
+ return{scene:S,over:hud(t),texts:[eti(c,{z:50,alto:.42}),eti(Q.T,{z:46,at:V(-1.45,yT+1.0,-.2),rot:0,a:ss(.55,.85,n)*(1-ss(2.7,3.0,n))}),...zz(t,V(-.62,yT+.62,-.2),0,ss(1.3,1.6,n)*(1-ss(2.7,3.0,n)))]}}
 /* ========== 13. EGO llega solo... a una cornisa ========== */
 const cor2=Q.E.corona.clone();S.add(cor2);cor2.scale.setScalar(1.1);LIMPIA.push(()=>{cor2.visible=false});
 const grietas=[];{const r=rng(12),gm=mat(env,'#0a0f22',{glow:1});for(let i=0;i<5;i++){const g=new T.Group();S.add(g);let a=V(0,0,0);const d=(i-2)*.34;for(let k=0;k<5;k++){const b=a.clone().add(V(-.13-.05*r(),(r()-.5)*.07,d*.28+(r()-.5)*.13));const m=mesh(new T.BoxGeometry(1,.012,.03-.004*k),gm,null,g);m.position.copy(a).lerp(b,.5);m.scale.x=a.distanceTo(b)*1.15;m.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x);a=b;m.userData.k=k}grietas.push(g)}}
@@ -39,7 +39,7 @@ export function egocae(t){limpia();const n=q(t)-8,Y=150,c=Q.E;W.luz(.22);W.pared
  c.corona.visible=f<=.02;cor2.visible=f>.02;if(f>.02){c.g.updateMatrixWorld();const h=V(-.98,Y+1.98,.18);cor2.position.set(h.x-.10*f,h.y+1.3*f-.5*5.5*f*f,h.z+.1*f);cor2.rotation.set(1.8*f,3.4*f,.4+2.2*f)}
  const kg=ss(1.45,1.95,n);grietas.forEach((g,i)=>{g.visible=kg>.02&&f<=.01;g.position.set(-.20,Y+.055,.1+(i-2)*.13);g.children.forEach(m=>m.visible=kg*5>m.userData.k+i*.15)});
  cascotes.forEach(([m,a,b,d,h],i)=>{const g=f-.0;m.visible=f>0||(kg>.5&&i<4);const ff=f>0?f:(n-1.7)*.4;m.position.set(-.05-1.3*a-.3*a*ff,Y-.10-.3*b+(1.4*h)*ff-7*ff*ff,.1+(d-.5)*1.2);m.rotation.set(ff*7*a,ff*6*b,ff*5)});polvo.m.position.set(-.35,Y,.1);polvo.set(f>0?f:-1);
- const e=io(n/2),dw=ss(2.05,3,n);shot(V(-.80,Y+lp(1.32,1.12,e)-.95*dw,.1),lp(lp(4.2,3.35,e),4.4,dw),lp(34,40,e),lp(-.10,.30,e),lp(lp(-.30,-.20,e),.52,dw),lp(.03,-.03,e),.4+1.4*tem+1.5*Math.exp(-f*6)*(f>0?1:0),t);
+ const e=io(n/2),dw=ss(2.05,3,n);shot(V(-.80,Y+lp(1.42,1.26,e)-1.05*dw,.1),lp(lp(4.2,3.35,e),4.4,dw),lp(34,40,e),lp(-.10,.30,e),lp(lp(-.30,-.20,e),.52,dw),lp(.03,-.03,e),.4+1.4*tem+1.5*Math.exp(-f*6)*(f>0?1:0),t);
  W.cielo(t,70,.22);W.copos.set(t,V(-.8,Y+1,.8),.7);light(env,0,V(-1.6,Y+2.3,1.3),'#ffcf90',3.0,.45);Object.assign(post,{bloom:.68,bt:.66,vig:1,shutter:.55,dof:.4,focus:lejos(V(-.9,Y+1,.1)),range:5});
  return{scene:S,over:hud(t),texts:[eti(c,{z:58,alto:.50,a:1-ss(2.3,2.7,n),libre:0})]}}
 /* ========== 14. DISCIPLINE ya no puede ========== */

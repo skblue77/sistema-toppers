@@ -11,20 +11,20 @@ function arranque(t){const n=q(t);TODOS.forEach((k,i)=>{const c=Q[k],s=c.g.scale
   if(n<.62){const cr=ss(-.9,-.25,n+(k=='F'?-.05:0)),j=ss(0,.62,n),x0=XR-.22*s-.52;const u0=RIT[k]*.62+PH[k],r=L.trepa(u0,{wx:L.wxDe(c),H:HH[k]});const y1=YB[k]+(r.y-HH[k]*PH[k])*s;c.g.visible=true;const pr=parado(k,t);const p=mixP(mixP(pr,agacha,cr),r.p,ss(0,.75,j));c.at(lp(x0,XR-.22*s,j),lp(0,y1,j)+.42*Math.sin(Math.PI*j),ZL[k]);c.set(p,{...cara(k),t});L.vive(c,t,{viento:lp(.15,.5,j),lz});L.tensa(k,1.0+j,t,{abajo:lp(1.0,2,j)});c.sh.visible=true;c.sh.position.set(x0,.012,ZL[k]);c.sh.scale.set(.9*(1-j*.6),.7,1);c.sh.material.opacity=.45*(1-j)}
   else sube(k,RIT[k]*n+PH[k],YB[k]-HH[k]*PH[k]*s,t,{H:HH[k],lz:1});L.alumbra(c,Math.min(lz,1.25)*.9)});
  W.piso.visible=true}
-const CAM0={h:6.9,f:36,p:-.24,y:3.0};
+const CAM0={h:7.25,f:36,p:-.24,y:3.0};
 // de frente la pared queda en sombra: se le da mas luna
 const alba0=k=>{env.uAmb.value.multiplyScalar(1.05*k);env.uShade.value.multiplyScalar(1.35*k);env.uL.value.set(-.80,.55,.22)};
 export function base(t){limpia();W.luz(0);W.pared(8);arranque(t);const z=ss(-.6,1,t/E.salida),zi=1+.035*Math.exp(-Math.max(0,t-(X.lamp.filter(a=>t>=a).at(-1)??-9))*7);shot(V(-.55,CAM0.y+lp(-.95,0,z),lp(-1.1,0,z)),lp(4.9,CAM0.h,z)*zi,CAM0.f,Math.PI/2+lp(.50,.0,z),lp(-.06,CAM0.p,z),lp(-.05,0,z),.45,t);W.cielo(t,4);W.copos.set(t,V(-3,3.5,0),.85);
  const u=X.lamp.reduce((a,b)=>a+(t>=b?1:0),0),f=t>=X.cinco?.55*Math.exp(-(t-X.cinco)*6):0;light(env,0,V(-1.2,3.6,0),'#ffdca0',6,.09*u);light(env,1,V(-2,7.5,0),'#ff3a2c',7,.28+f*1.2);alba0(.80+.10*u);
  Object.assign(post,{bloom:.7,bt:.62,vig:1,shutter:.5});
- const tx=TODOS.map((k,i)=>eti(Q[k],{z:35,m:22,alto:(k=='E'?.50:k=='T'||k=='F'?.30:.40)*(k=='T'||k=='F'?1:1.25),incl:0,a:ss(X.lamp[i]-.02,X.lamp[i]+.07,t),pop:1+.35*Math.exp(-Math.max(0,t-X.lamp[i])*11)}));
+ const tx=TODOS.map((k,i)=>eti(Q[k],{z:35,m:34,alto:(k=='E'?.50:k=='T'||k=='F'?.30:.40)*(k=='T'||k=='F'?1:1.25),incl:0,a:ss(X.lamp[i]-.02,X.lamp[i]+.07,t),pop:1+.35*Math.exp(-Math.max(0,t-X.lamp[i])*11)}));
  return{scene:S,over:hud(t),texts:tx}}
 /* ========== 1. Arrancan: de espaldas (plano) a la vista de costado: aparece el vacio ========== */
-export function salida(t){limpia();W.luz(0);W.pared(8);arranque(t);const n=q(t),k=io((n-.10)/3.4);{const w=1-ss(.3,2.2,n);if(w>0)alba0(lp(1,1.3,w));}const yy=lp(CAM0.y,4.9,ss(.2,4,n));
+export function salida(t){limpia();W.luz(0);W.pared(8);arranque(t);const n=q(t),k=io((n-.10)/3.4);{const w=1-ss(1.7,3.0,n);if(w>0)alba0(lp(1,1.45,w));}const yy=lp(CAM0.y,4.9,ss(.2,4,n));
  shot(V(lp(-.55,-.75,k),yy,lp(0,.1,k)),lp(CAM0.h,8.9,k),lp(CAM0.f,30,k),lp(Math.PI/2,.62,k),lp(CAM0.p,.20,k),lp(0,-.03,Math.sin(Math.PI*k)),.5,t);W.cielo(t,4+n*.6);W.copos.set(t,V(-2.5,yy,0),.85);
  light(env,0,V(-1.2,3.6+n*.5,0),'#ffdca0',6,.45*(1-.5*k));light(env,1,V(-2,7.5,0),'#ff3a2c',7,.4*(1-ss(0,1.2,n)));
  Object.assign(post,{bloom:.68,bt:.64,vig:1,shutter:.6,flash:.32*Math.exp(-Math.max(0,n)*6)});post.flashC.set('#cfe0ff');
- return{scene:S,over:hud(t),texts:TODOS.map((k_,i)=>eti(Q[k_],{z:35,m:22,alto:(k_=='E'?.50:k_=='T'||k_=='F'?.30:.40)*(k_=='T'||k_=='F'?1:1.25),incl:0,a:1-ss(3.2,3.9,n)}))}}
+ return{scene:S,over:hud(t),texts:TODOS.map((k_,i)=>eti(Q[k_],{z:35,m:34,alto:(k_=='E'?.50:k_=='T'||k_=='F'?.30:.40)*(k_=='T'||k_=='F'?1:1.25),incl:0,a:1-ss(3.2,3.9,n)}))}}
 /* ========== 2. La tabla de posiciones: la camara baja del primero al ultimo ========== */
 const Y2={M:29.1,E:27.0,T:24.95,D:22.95,F:21.0};
 export function orden(t){limpia();W.luz(0);const n=q(t)-4;const y0={};
@@ -47,7 +47,7 @@ export function motiv(t){limpia();W.luz(0);const n=q(t)-8,Y=52;W.pared(Y);
  const e=ss(1.4,5.5,n);const ty=Y+.10+.55*ss(0,1.6,n)-.30*e-.9*ss(0,1,su);shot(V(lp(-.50,-.62,e),ty+lp(1.0,1.18,e),lp(-1.62,-1.32,e)),K(n,[[0,4.4],[1.6,4.0],[4.5,3.7],[7,3.5],[8,4.0]]),lp(30,36,e),lp(2.76,2.66,e),lp(.0,.34,e),lp(.02,-.05,e),.5+1.3*ss(1.4,1.8,n)*(1-ss(3,5,n)*.6),t);
  W.cielo(t,30);W.copos.set(t,V(-1,ty+.8,-1),.8);W.ventisca.u.vel.value.set(1.2,-3.5,6.5);W.ventisca.set(t,V(-1,ty+.8,-1.5),.85*ss(1.4,1.9,n)*(1-.5*ss(6.8,7.2,n)));
  light(env,0,V(-.6,y+2.3,-1.4),'#ffb070',2.6,.55*ap);Object.assign(post,{bloom:.65,bt:.66,vig:1,shutter:.55,dof:.5,focus:lejos(V(-.45,y+1.4,-1.7)),range:4.6});
- const s0=P(8);return{scene:S,over:hud(t),texts:[eti(Q.M,{z:54,a:1-ss(.35,.7,su),op:lp(.45,1,ap)}),eti(Q.D,{z:36,a:ss(1.2,1.8,n)*(1-ss(.2,.6,su))}),{s:'MAYBE TOMORROW.',x:540,y:1330,z:62,a:dur(t,P(11),P(15.35),.2,.2)}]}}
+ const s0=P(8);return{scene:S,over:hud(t),texts:[eti(Q.M,{z:54,a:1-ss(.35,.7,su),op:lp(.45,1,ap)}),eti(Q.D,{z:36,a:ss(4.1,4.6,n)*(1-ss(.2,.6,su))}),{s:'MAYBE TOMORROW.',x:540,y:1330,z:62,a:dur(t,P(11),P(15.35),.2,.2)}]}}
 /* ========== 4. TALENT: sube con una mano... y se duerme ========== */
 const acostado=pose({hip:[0,.42,0],lean:.20,bend:.22,hp:.38,hl:[.13,1.15,.11],hrr:[.13,1.15,-.11],el:[-.2,.4,1],er:[-.2,.4,-1],fl:[.36,-.05,.10],fr:[.30,.02,-.06],pl:.15,pr:.0,kl:[1,.6,.1],kr:[1,.9,-.05]});
 const monton=[];{const r=rng(9);for(let i=0;i<9;i++){const m=mesh(new T.SphereGeometry(1,18,10),mat(env,'#dfe9ff',{nr:1}),inkMat(env,.011),S);monton.push([m,r(),r(),r()])}}
@@ -65,7 +65,7 @@ export function talent(t){limpia();W.luz(0);const n=q(t)-16,Y=80,c=Q.T,z=ZL.T;W.
  const e=io(n/5);shot(V(lp(-.72,-.98,e),Y+lp(.55,.80,e),z+.1),K(n,[[0,4.5],[1,4.2],[5,3.55]]),lp(30,26,e),lp(.30,.62,e),lp(.02,.20,e),0,.35,t);W.cielo(t,48);W.copos.set(t,V(-.8,Y+1,z+.8),lp(.8,1,nv));W.ventisca.set(t,V(-.8,Y+1,z+.8),.25*nv);
  light(env,0,V(-1.0,Y+1.4,z+.7),'#ffd9a0',2.8,.55*Math.max(0,lz));const osc=ss(4.35,4.6,n);env.uAmb.value.multiplyScalar(1-.35*osc);
  Object.assign(post,{bloom:.62,bt:.68,vig:1,shutter:.55,dof:.5,focus:lejos(V(-.8,Y+.4,z)),range:2.6});
- return{scene:S,over:hud(t),texts:[eti(c,{z:54,...(k1>.3?{at:V(-1.62,Y+1.06,z),rot:0}:{}),op:lp(1,.45,osc)}),eti(Q.D,{z:36,a:ss(1.0,1.6,n)}),{s:'I HAVE TIME.',x:440,y:1500,z:64,a:dur(t,P(17.2),P(20.45),.18,.18)},...(n>2.3?zz(t,V(-1.12,Y+.62,z),P(18.3),ss(2.4,2.9,n)*.8):[])]}}
+ return{scene:S,over:hud(t),texts:[eti(c,{z:54,...(k1>.3?{at:V(-1.62,Y+1.06,z),rot:0}:{}),op:lp(1,.45,osc)}),eti(Q.D,{z:36,a:ss(1.0,1.6,n)}),{s:'I HAVE TIME.',x:440,y:1500,z:64,a:dur(t,P(17.2),P(20.45),.18,.18)},...(n>2.3?zz(t,V(-.86,Y+.62,z),P(18.3),ss(2.4,2.9,n)*.8):[])]}}
 /* ========== 5. EGO corta la cuerda de FAITH ========== */
 const nav=new T.Group();S.add(nav);{const mg=mesh(new T.CapsuleGeometry(.022,.11,4,12),mat(env,'#7a1a22'),inkMat(env,.007),nav);mg.rotation.z=Math.PI/2;mg.position.x=-.05;const sh=new T.Shape();sh.moveTo(0,-.022);sh.lineTo(.17,-.022);sh.quadraticCurveTo(.215,-.012,.225,.012);sh.lineTo(.15,.022);sh.lineTo(0,.022);const g=new T.ExtrudeGeometry(sh,{depth:.008,bevelEnabled:true,bevelThickness:.003,bevelSize:.003,bevelSegments:1});g.translate(.01,0,-.004);const hj=nav.hoja=mesh(g,mat(env,'#dfe8f6'),inkMat(env,.006),nav);const gd=mesh(new T.BoxGeometry(.02,.075,.03),mat(env,'#f0b63a'),inkMat(env,.006),nav);gd.position.x=.008}
 const brilloN=glow(nav,[.14,0,.02],.5,'#ffffff',0);
@@ -92,4 +92,4 @@ export function ego(t){limpia();W.luz(0);const n=q(t)-21,Y=112,c=Q.E,s=c.g.scale
  shot(tg,lp(Math.exp(lp(Math.log(6.2),Math.log(2.15),e)),2.5,dn),lp(34,36,e),lp(lp(.62,.30,e),.42,dn),lp(lp(.10,.40,e),.62,dn),lp(0,-.05,e),.35+1.6*Math.exp(-Math.max(0,n-6)*4)*(cor?1:0),t);W.cielo(t,64);W.copos.set(t,V(-.8,Y+.6,1.6),.8);W.ventisca.set(t,V(-.8,Y+.6,1.6),.25);
  light(env,0,V(-1.1,Y+2.1,.8),'#ff8a6a',2.8,.42*(1-.7*e));light(env,1,V(-.8,f.y+2,1.3),'#ffd9a0',2.2,.35);
  Object.assign(post,{bloom:.62,bt:.68,vig:1,shutter:.5,dof:lp(.45,1,e),focus:lejos(V(XR,cy,.5).lerp(cF,dn)),range:lp(4.5,1.9,e),flash:cor?.2*Math.exp(-(t-X.corta)*12):0,sat:cor?lp(1,.62,ss(0,.3,n-6)):1});post.flashC.set('#ffffff');
- return{scene:S,over:hud(t,{a:1-.0*e}),texts:[eti(c,{z:54,a:1-ss(3.9,4.4,n)}),eti(Q.F,{z:48,a:1-ss(3.9,4.3,n)}),{s:'NO ROOM FOR TWO.',x:540,y:1130,z:62,a:dur(t,P(21.4),P(24.9),.18,.2)}]}}
+ return{scene:S,over:hud(t,{a:1-ss(3.5,4.1,n)*(1-ss(6.1,6.6,n))}),texts:[eti(c,{z:54,a:1-ss(3.9,4.4,n)}),eti(Q.F,{z:48,a:1-ss(3.9,4.3,n)}),{s:'NO ROOM FOR TWO.',x:540,y:1130,z:62,a:dur(t,P(21.15),P(25.05),.15,.18)}]}}
