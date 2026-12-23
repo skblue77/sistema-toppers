@@ -12,7 +12,17 @@ def cubre(a,b,pts,x,r=.05,g=0,name='',**kw):   # ambiente estereo entre a y b; p
 dos=lambda d,f:np.stack([f(1)[:n_(d)],f(2)[:n_(d)]],1)
 # ============ HERRAMIENTAS ============
 G_=lambda n,lo=60:norm(filt(banco(n),lo))
-SOP=G_('soplo');PKS=np.argmax(media(SOP**2,.06))/SR;ROC=G_('roce',150);GOLS=G_('golpe_sordo');TRI1=G_('trinquete',300);TRI2=G_('trinquete2',300);BAN=G_('bandera',150);MET=G_('metal1',120);MON=G_('coin3',300);PLA=G_('plastico',200);CHA=G_('charco',90);CONF=G_('confeti',300);TRIB=G_('tribuna',120)
+SOP=G_('soplo');PKS=np.argmax(media(SOP**2,.06))/SR;ROC=G_('roce',150);GOLS=G_('golpe_sordo');TRI1=G_('trinquete',300);TRI2=G_('trinquete2',300);BAN=G_('bandera',150);MET=G_('metal1',120);MON=G_('coin3',300);PLA=G_('plastico',200);CHA=G_('charco',90);CONF=G_('confeti',300)
+import subprocess
+def real(n,lo=60):   # grabacion en estereo del banco (Freesound, CC0)
+    r=subprocess.run(['ffmpeg','-v','error','-i',os.path.join(os.path.dirname(os.path.abspath(__file__)),'banco',n+'.ogg'),'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout;y=np.frombuffer(r,np.float32).reshape(-1,2).astype(float);return norm(np.stack([filt(y[:,0],lo),filt(y[:,1],lo)],1))
+GOLR,PUBR,OOHR,RUGE,LAM,APL,HIN=(real('r_'+k,90) for k in('gol','publico','oooh','ruge','lamento','aplauso','hinchada'));SILB=G_('r_silbato',900);RPATA=[pico(G_(f'r_pata{i}',50),.004) for i in(1,2,3,4)];RRED=pico(G_('r_red',90),.012);RBOT=pico(G_('r_bote',70),.004);RPAR=pico(G_('r_pared',60),.006);RTOQ=pico(G_('r_toque',70),.004)
+def gente(x,t,dur,g,pts,a=0,name='',**kw):   # un pedazo de tribuna real, con su propia curva de volumen; pts en segundos desde t
+    y=x[n_(a):n_(a+dur)];u=np.arange(len(y))/SR;A(fade(y*np.interp(u,*zip(*pts))[:,None],.01,.12),t,g,name=name,**({'big':-14}|kw))
+def lazo(x,d,xf=1.):   # el rumor del estadio, dado vuelta de lado en cada pasada para que no se note que se repite
+    k=n_(xf);w=np.sqrt(np.linspace(0,1,k))[:,None];s=x.copy();s[:k]*=w;s[-k:]*=w[::-1];o=np.zeros((n_(d)+2*len(x),2));i=0;f=0
+    while i<n_(d)+k:q=s[:,::-1] if f%2 else s;o[i:i+len(s)]+=q;i+=len(s)-k;f+=1
+    return o[k:k+n_(d)]
 NIEVE=[pico(G_(f'snowstep{i}',90),.03) for i in(1,2,3,4)];PASTO=golpes(esc('4-218304-A-25',lo=60),.3,.3,.06,.55);MADERA=golpes(esc('4-198962-B-25',lo=60),.35,.3)
 CRU=norm(esc('2-91912-A-33',0,5,120,5200));TRUENO=norm(esc('1-101296-A-19',0,5,35));GRI=lambda d:dos(d,lambda s:bucle(esc('4-195707-A-13',(0,1.5)[s-1],5,900),d+.1))
 LLU=lambda d:dos(d,lambda s:bucle(esc(('5-193339-A-10','4-181286-A-10')[s-1],0,5,250),d+.1))
@@ -33,7 +43,7 @@ _c=[0]
 def paso(t,g,pan=0,k=1.,agua=0,nieve=0,name=''):   # tenis en el pasto; mojado o con nieve
     _c[0]+=1;i=_c[0];g+=rr.uniform(-1.3,.6)
     if nieve:A(ritmo(NIEVE[i%4],k),t-.03,g,pan,small=-16,name=name);return
-    A(filt(fade(ritmo(PASTO[(i*5+3)%len(PASTO)],k*(1.05+.05*(i%3))),.004,.12),None,5200),t-.06/k,g,pan,small=-17,name=name);A(sub(.09,130*k,70*k,.012,.028,1.4,.3),t,g-7,pan)
+    A(filt(fade(ritmo(PASTO[(i*5+3)%len(PASTO)],k*(1.05+.05*(i%3))),.004,.12),None,3400),t-.06/k,g,pan,small=-17,name=name);A(sub(.09,130*k,70*k,.012,.028,1.4,.3),t,g-7,pan)
     if agua:A(filt(ritmo(CHA,1.5+.12*(i%3))[:n_(.22)],300),t-.02,g-5+agua,pan,small=-16)
 def corre(a,b,u,g,pan=0,k=1.,agua=0,name=''):   # escucha la animacion: dos pasos por cada vuelta de u
     q=np.arange(a,b,.001);v=np.array([2*u(z) for z in q])
@@ -43,19 +53,22 @@ def corre(a,b,u,g,pan=0,k=1.,agua=0,name=''):   # escucha la animacion: dos paso
 # --- el balon ---
 def _pata(f,d,cuero,seed):   # empeine contra cuero inflado: golpe seco, cuerpo hueco que resuena y un soplo de aire
     r=np.random.default_rng(seed);u=tt(.34);y=1.0*sub(.34,f*1.9,f,.012,d,1.9,.30)+.55*np.sin(TAU*np.cumsum(f*2.7*(1+.35*np.exp(-u/.010)))/SR)*np.exp(-u/(d*.55))+.22*np.sin(TAU*f*5.1*u)*np.exp(-u/.018);n=filt(r.standard_normal(len(u)),700,cuero)*np.exp(-u/.0075);m=filt(r.standard_normal(len(u)),250,1600)*np.exp(-u/.030);return norm(fade(y+.50*norm(n)+.30*norm(m),.0005,.08))
-PATA=[_pata(74+5*i,.060+.004*i,5200,40+i) for i in range(5)];TOQ=[_pata(118+9*i,.030,4200,60+i)[:n_(.16)] for i in range(5)]
+def junta(a,b,g):n=max(len(a),len(b));y=np.zeros(n);y[:len(a)]+=a;y[:len(b)]+=g*b;return norm(fade(y,.0005,.05))
+PATA=[junta(ritmo(RPATA[(0,1,0,2,1)[i]],(1,.92,.90,.95,1.02)[i]),_pata(74+5*i,.060+.004*i,2600,40+i),.38) for i in range(5)];TOQ=[junta(ritmo((RTOQ,RPATA[3],RBOT[:n_(.16)])[i%3],1+.05*i)[:n_(.16)],_pata(118+9*i,.030,2400,60+i)[:n_(.16)],.45) for i in range(5)]   # la grabacion pone el cuero; la sintesis, el cuerpo grave
 def patada(t,g,pan=0,k=1.,agua=0,lejos=0,name=''):
     _c[0]+=1;x=ritmo(PATA[_c[0]%5],k);x=filt(x,None,max(900,6000-5000*lejos)) if lejos else x;A(x,t-.002,g,pan,small=-15,big=-17+9*lejos,name=name);A(filt(GOLS,120,2200)[:n_(.12)],t-.012,g-6,pan,small=-15)
     if agua:A(filt(ritmo(CHA,1.7)[:n_(.3)],350),t-.02,g-8+agua,pan,small=-15)
 def toque(t,g,pan=0,k=1.,name=''):_c[0]+=1;A(ritmo(TOQ[_c[0]%5],k),t-.002,g,pan,small=-16,name=name)
-def red(t,g,pan=0,s=0,dur=.55,name=''):   # la red: la cuerda frena el balon (chasquido de hilos) y se queda ondeando
+def red(t,g,pan=0,s=0,dur=.55,name=''):   # la red real (hilos que frenan el balon) y debajo la malla que se queda ondeando
+    _k=(1,.92,1.07,.97)[s%4];A(ritmo(RRED,_k),t-.012,g+1,pan,small=-14,big=-15,name=name);n=barrido(dur,[(0,1500),(.05,4300),(.2,2900),(dur,1700)],.95,[(0,0),(.03,.8),(.10,.62),(.18,.36),(.34,.14),(dur,0)],700+s);A(norm(n),t-.012,g-10,pan,small=-13,big=-14);A(sub(.16,120,62,.02,.04,1.6,.3),t,g-7,pan);A(filt(ritmo(ROC,1.25)[:n_(.3)],700),t+.03,g-10,pan)
     r=np.random.default_rng(700+s);u=tt(dur);n=barrido(dur,[(0,1500),(.05,4300),(.2,2900),(dur,1700)],.95,[(0,0),(.018,1),(.07,.62),(.16,.36),(.30,.14),(dur,0)],700+s);fl=media((r.random(len(u))<.010+.04*np.exp(-u/.05)).astype(float),.0016)*60;A(norm(n*(.45+np.clip(fl,0,1.6))),t-.012,g,pan,small=-13,big=-14,name=name);A(sub(.16,120,62,.02,.04,1.6,.3),t,g-6,pan);A(filt(ritmo(ROC,1.25)[:n_(.3)],700),t+.01,g-7,pan)
-def silbato(t,dur,g,pan=0,seed=0,name='',**kw):   # silbato de arbitro: dos tonos casi iguales, la bolita que los hace temblar, y aire
-    r=np.random.default_rng(seed);u=tt(dur);tr=np.sin(TAU*np.cumsum(33+4*np.interp(u,[0,dur],[0,1])+1.5*filt(r.standard_normal(len(u)),None,8)*40)/SR);f=2870*(1-.10*np.exp(-u/.012))*(1+.010*tr);y=(np.sin(TAU*np.cumsum(f)/SR)+.75*np.sin(TAU*np.cumsum(f*1.074)/SR)+.18*np.sin(TAU*np.cumsum(f*2.02)/SR))*(.62+.38*tr);y=norm(y)+.16*norm(filt(r.standard_normal(len(u)),2200,7500))
-    A(fade(norm(y*np.interp(u,[0,.018,dur-.05,dur],[0,1,.9,0])),.002,.03),t,g,pan,name=name,**({'small':-14,'big':-7}|kw))
+def silbato(t,dur,g,pan=0,seed=0,name='',**kw):   # silbato de arbitro de verdad; el cuerpo se alarga o se acorta sin tocar el ataque ni la cola
+    x=SILB;a0,c0=n_(.10),n_(.40);cue=x[a0:c0];k=n_(.03);w=np.sqrt(np.linspace(0,1,k));L=max(n_(.02),n_(dur)-a0);o=np.zeros(L+2*len(cue)+k);i=0
+    while i<L:q=cue.copy();q[:k]*=w;q[-k:]*=w[::-1];o[i:i+len(q)]+=q;i+=len(q)-k
+    y=np.zeros(a0+L+len(x)-c0);y[:a0]=x[:a0];y[a0-k:a0]*=w[::-1];y[a0-k:a0-k+L+k]+=o[:L+k]*np.r_[np.ones(L),w[::-1]];y[a0+L-k:a0+L-k+len(x)-c0]+=x[c0:]*np.r_[w,np.ones(len(x)-c0-k)];A(ritmo(y,1+.012*seed),t-.03,g,pan,name=name,**({'small':-20,'big':-10}|kw))
 # --- los reflectores ---
 def contacto(t,g,k=1.,pan=0,big=-9,name=''):   # el contactor: metal pesado que cierra
-    A(filt(ritmo(TRI2,.55*k)[:n_(.25)],90,5000),t-.012,g,pan,small=-12,big=big,name=name);A(filt(ritmo(MET,.42*k)[:n_(.5)],80,2600),t-.004,g-5,pan,big=big+1);A(sub(.4,95*k,46*k,.02,.10,2.2,.4),t,g-1,pan)
+    A(filt(ritmo(TRI2,.45*k)[:n_(.3)],70,2800),t-.012,g,pan,small=-12,big=big,name=name);A(filt(ritmo(MET,.42*k)[:n_(.5)],80,2600),t-.004,g-3,pan,big=big+1);A(sub(.4,95*k,46*k,.02,.10,2.2,.4),t,g-1,pan)
 def reflector(t,on,g,pan=0,k=1.,big=-8,name=''):
     contacto(t,g,k,pan,big,name);d=.9 if on else .7;u=tt(d);f=100*k*(np.interp(u,[0,.25,d],[.55,1,1]) if on else np.interp(u,[0,d],[1,.38]));p=TAU*np.cumsum(f)/SR;y=filt(np.sign(np.sin(p))*.5+np.sin(p)+.4*np.sin(2*p),90,2600);A(fade(norm(y*(np.interp(u,[0,.05,.25,d],[0,1,.35,0]) if on else np.exp(-u/.20))),.003,.15),t+.01,g-11,pan,big=big)
     if on:A(barrido(.5,[(0,1200),(.12,6500),(.5,4000)],.8,[(0,0),(.06,1),(.5,0)],int(t*100)%997),t,g-13,pan,big=big)
@@ -64,21 +77,7 @@ def reflector(t,on,g,pan=0,k=1.,big=-8,name=''):
 def zumba(a,b,pts,g,name=''):   # el zumbido de los reflectores prendidos
     u=tt(b-a);y=filt(np.sin(TAU*100*u)+.6*np.sin(TAU*200*u+.4)+.35*np.sin(TAU*300*u)+.25*np.sin(TAU*400*u+1),80,3000)*(1+.06*np.sin(TAU*.7*u));cubre(a,b,pts,y,.02,g,name)
 # --- la gente ---
-FORM=dict(a=((730,1),(1150,.75),(2700,.34)),o=((480,1),(860,.62),(2500,.16)),u=((340,1),(700,.30),(2300,.07)))
-def voces(d,n,vocal,f0,curva,seed=0,junto=.12,largo=(.9,1.),coros=0):   # n gargantas distintas: cada una con su tono, su entrada y su vocal
-    r=np.random.default_rng(seed);y=np.zeros((n_(d),2));N=len(y)
-    for i in range(n):
-        q=min(r.exponential(junto),d*.5);L=n_((d-q)*r.uniform(*largo));u=np.arange(L)/SR;mu=r.random()<.45;f=r.uniform(*f0)*(1.75 if mu else 1)
-        c=f*np.interp(u/(L/SR),*zip(*curva))*(1+.018*np.sin(TAU*r.uniform(4,7)*u+r.uniform(0,6))+.03*np.interp(u,np.arange(0,d+.3,.12),r.standard_normal(len(np.arange(0,d+.3,.12)))));p=np.cumsum(c)/SR+r.random();s=(2*(p%1)-1)+.35*r.standard_normal(L)
-        k=(1.16 if mu else 1.)*r.uniform(.92,1.08);z=sum(w*filt(s,F_*k*.86,F_*k*1.16,1) for F_,w in FORM[vocal if r.random()<.75 else 'a']);z*=np.interp(u/(L/SR),[0,min(.3,.12/(L/SR)),.55,1],[0,1,.75,0])*r.uniform(.4,1);w=r.uniform(.08,.92);a=n_(q);m=min(L,N-a);y[a:a+m]+=z[:m,None]*np.array([np.cos(w*np.pi/2),np.sin(w*np.pi/2)])
-    return norm(filt(y,180,6500))
-def mar(d,seed=0,brillo=1.):   # el rumor de miles: ruido con forma de voz que sube y baja, mas palmas reales
-    o=[]
-    for s in(1,2):
-        r=np.random.default_rng(seed*10+s);x=r.standard_normal(n_(d));g=np.interp(tt(d),np.arange(0,d+.5,.22),r.uniform(.6,1.,len(np.arange(0,d+.5,.22))));o.append((filt(x,380,1050)+.55*brillo*filt(x,1000,2600)+.18*brillo*filt(x,2600,5200)+.5*filt(x,150,380))*g)
-    return np.stack(o,1)
-PAL=lambda d:dos(d,lambda s:bucle(esc(('2-25292-A-22','2-25293-A-22')[s-1],0,5,200),d+.1));TRB=lambda d:dos(d,lambda s:bucle(TRIB[n_(.3*s):],d+.1,.6))
-def grito(t,d,g,n=46,vocal='o',f0=(170,330),curva=((0,.8),(.12,1.12),(.6,1.05),(1,.8)),seed=0,name='',**kw):A(voces(d,n,vocal,f0,curva,seed),t,g,name=name,**({'big':-8}|kw))
+PAL=lambda d:dos(d,lambda s:bucle(esc(('2-25292-A-22','2-25293-A-22')[s-1],0,5,200),d+.1))
 def camara(t,g,pan=0,name=''):   # obturador y carga del flash
     for q,k,d in((0,1.25,0),(.055,.95,-3)):A(ritmo(TRI1,k)[:n_(.07)],t+q-.006,g+d,pan,small=-15,name=name if q==0 else '');A(ritmo(PLA,1.5*k)[:n_(.05)],t+q-.004,g+d-5,pan)
     A(filt(rr.standard_normal(n_(.06)),2500,9000)*np.exp(-tt(.06)/.012),t,g-12,pan);u=tt(.3);A(np.sin(TAU*np.cumsum(np.interp(u,[0,.3],[5200,8200]))/SR)*np.interp(u,[0,.05,.3],[0,1,0]),t+.10,g-30,pan)
@@ -93,7 +92,7 @@ def sube(a,b,g,f0,f1,s=0,name=''):d=b-a;A(barrido(d,[(0,f0),(d,f1)],1.,[(0,0),(d
 # ============ 0. SE ACABO LA PRACTICA ============
 SA,MO,TA,EX,EG,VE,CI,CA,DU=(E[k] for k in('salida','motiv','talent','excusas','ego','velador','cinco','calle','duda'))
 cubre(0,EX+.4,[(0,.9),(SA-.1,.9),(SA+.1,.35),(EX,.35),(EX+.4,0)],GRI(EX+.4),.045,-6,'noche: grillos');zumba(0,S0+3.2,[(0,1),(SA-.05,1),(SA,.55),(S0,.5),(S0+3.2,.5)],-7,'zumban los reflectores');viento(0,EX+.4,[(0,.6),(SA,.4),(EX+.4,.5)],-9,240,1.3,.7,0)
-silbato(X['silbato'],.62,-9,0,1,'silbatazo: se acabo la practica')
+silbato(X['silbato'],.62,-13,0,1,'silbatazo: se acabo la practica')
 for i,(q,m) in enumerate(zip(X['nombres'],(74,77,81,84,89))):whoosh(q-.02,.26,-15,500,2400,900,.6,.9,(-.4,-.2,0,.2,.4)[i],10+i,big=-14);campanita(q,m,-17+.6*i,(-.4,-.2,0,.2,.4)[i],.9,'se lee un nombre (x5)' if i==0 else '');A(sub(.2,150,70,.02,.05,1.7,.4),q,-15)
 whoosh(2.45,1.0,-11,900,1700,320,.35,1.1,0,16,'la camara se abre: son cinco')
 for i in range(5):paso(2.5+.07*i,-16,(-.5,-.25,0,.25,.5)[i])
@@ -157,38 +156,38 @@ q=X['foco'];A(TRI1[:n_(.12)],q-.01,-6,.4,small=-13,name='la mama prende el foco'
 NI=[pico(norm(filt(esc('1-36164-B-26',0,5),200)),.02)]
 paso(E['calle']+1.80,-13,-.05,1.3);paso(E['calle']+1.97,-12,-.05,1.3,name='brinca de gusto')
 q=X['brincaN']+.40;toque(q-.72,-12,-.1,1.25,'levanta el balon');paso(q-.40,-10,-.1,1.25,name='salta');whoosh(q,.42,-9,400,2300,800,.5,.9,-.1,91);patada(q+.02,-6,-.1,1.35,name='le pega')
-A(ritmo(GOLS,1.15),q+.29,-7,-.25,small=-11,big=-13,name='pega en la pared');toque(q+.29,-8,-.25,.9);cuerpo(X['caeN'],-6,1.35,-.2,'cae');A(PASTO[1%len(PASTO)],X['caeN']-.04,-11,-.2)
+A(RPAR,q+.285,-4,-.25,small=-11,big=-13,name='pega en la pared');A(ritmo(GOLS,1.15),q+.29,-11,-.25);toque(q+.29,-8,-.25,.9);cuerpo(X['caeN'],-6,1.35,-.2,'cae');A(PASTO[1%len(PASTO)],X['caeN']-.04,-11,-.2)
 for i,(d,g) in enumerate(((.79,-12),(1.27,-16),(1.75,-20))):toque(q+d,g,-.3,1.1)
 # ============ 10. LA DUDA ============
 aire(DU+.35,'out',.9,-10,.1,'el velador suspira',sem=0,small=-13);cruje(DU+1.2,.35,-15,.25,.8,2);tela(DU+1.55,.35,-14,.2,700,101,'su mano en la palanca');latido(DU+.62,-13);latido(DU+1.24,-11.5);cruje(V0-.32,.3,-10,.25,.65,1,'sube la palanca');sube(V0-.55,V0-.02,-13,400,4200,102)
 # ============ 11. SE PRENDEN TODAS ============
 q=V0;golpe(q,-2.5,130,40,.42,1200,'vuelve la luz',-4)
-for i in range(5):reflector(q+.012*i,1,-6-.5*i,(-.5,-.25,0,.25,.5)[i],.9+.06*i,name='se prenden los cinco reflectores' if i==0 else '')
+for i in range(5):reflector(q+.012*i,1,-8.5-.5*i,(-.5,-.25,0,.25,.5)[i],.9+.06*i,name='se prenden los cinco reflectores' if i==0 else '')
 xm=lambda t:6.0-3.4*np.clip((t-q-.25)/.95,0,1);corre(q+.2,V(2),lambda t:(t-q+1)*2.3,-7,0,1.05,name='corre por el balon');tela(q+.03,.35,-11,0,800,111);toque(q+.62,-11,0)
 cubre(V(2),V(4),[(V(2),0),(V(2)+.03,1.3),(V(4)-.03,1.3),(V(4),0)],LLU(V(4)-V(2)),.06,2,'noche 47: aguacero');viento(V(4),V(6),[(V(4),0),(V(4)+.03,1.4),(V(6)-.03,1.4),(V(6),0)],3,330,3,1.,11,.05,'noche 121: nieve')
 for n in(2,4,6,8):whoosh(V(n),.34,-10,500,2700,900,.6,.9,(-.2,.2)[n//2%2],110+n,big=-13)
 for q,nv in((X['caida1'],0),(X['caida2'],1)):
     s=q-.46;paso(s-.40,-7,.05,.9,0 if nv else 4,nv,'salta' if not nv else '');whoosh(s+.02,.45,-6.5,350,2300,600,.5,.95,0,int(q*10));patada(s+.05,-11,0,1.3);cuerpo(q,-3.5,.95,0,'cae otra vez' if not nv else 'y otra vez')
     A(NIEVE[1] if nv else CHA,q-.03,-4,0,small=-14);A(ritmo(NIEVE[3],.7) if nv else ritmo(CHA,1.4),q+.03,-8,.1);aire(q+.05,'out',.3,-12,0,sem=int(nv))
-q=X['pega'];paso(q-.40,-7,.05,.9);whoosh(q-.02,.4,-7,350,2300,700,.55,.95,0,117);patada(q,-1.5,.1,.95,name='¡noche 214: le pega!');golpe(q,-8,140,48,.26,1200,'',-10);campanita(q+.02,86,-14,.1,1.2);red(q+.27,-5,-.3,118,name='adentro');grito(q+.14,.75,-12,2,'a',(150,190),((0,.8),(.2,1.25),(1,.9)),118,'el velador festeja',big=-14,small=-12);cuerpo(q+.46,-9,1.,.05);AR(brillo(.9,[(0,90),(.9,10)],15),q,-19,big=-10)
+q=X['pega'];paso(q-.40,-7,.05,.9);whoosh(q-.02,.4,-7,350,2300,700,.55,.95,0,117);patada(q,-1.5,.1,.95,name='¡noche 214: le pega!');golpe(q,-8,140,48,.26,1200,'',-10);campanita(q+.02,86,-14,.1,1.2);red(q+.27,-5,-.3,118,name='adentro');A(esc('2-25292-A-22',0,.62,250),q+.10,-13,-.4,small=-10,name='el velador aplaude');cuerpo(q+.46,-9,1.,.05);AR(brillo(.9,[(0,90),(.9,10)],15),q,-19,big=-10)
 # ============ 12. LA FINAL ============
 ES=E['estadio'];BA,TB,JU,AI,GO,RD,PS,FE,TU,VA,TO,NE=(E[k] for k in('banca','tablero','jugada','aire','gol','red','pasto','festejo','tunel','vacio','todos','negro'))
 golpe(ES,-6,122,42,.34,900,'el estadio',-7)
-amb=[(ES,0),(ES+.05,1.5),(V(9.5),1.1),(V(10),.75),(X['vuela']-.02,.85),(X['vuela'],.5),(V(16),.6),(V(16.1),.42),(V(20),.42),(X['mas5']-.05,.42),(X['mas5']+.25,1.0),(V(24.4),.7),(V(26),.9),(V(29),1.25),(AI-.04,1.7),(AI,.5),(AI+.9,.14),(AI+3.0,.10),(R0-.03,.25),(R0,.6),(X['entra']-.05,.8),(X['entra']+.12,2.3),(G(3.8),1.9),(G(4),.8),(G(6.4),.8),(G(6.5),2.0),(G(8.9),1.7),(G(9),.75),(G(11.9),.40),(G(12.6),0)]
-cubre(ES,G(12.6),amb,mar(G(12.6)-ES,3),.055,0,'publico');cubre(ES,G(12.6),amb,TRB(G(12.6)-ES),.030,0);grito(ES-.02,1.9,-9.5,50,'a',(180,340),((0,.9),(.2,1.1),(1,.85)),121,'ruge la tribuna')
+amb=[(ES,0),(ES+.05,1.5),(V(9.5),1.1),(V(10),.75),(X['vuela']-.02,.85),(X['vuela'],.5),(V(16),.6),(V(16.1),.42),(V(20),.42),(X['mas5']-.05,.42),(X['mas5']+.25,1.0),(V(24.4),.7),(V(26),.9),(V(29),1.25),(AI-.04,1.7),(AI,.5),(AI+.9,.14),(AI+3.0,.10),(R0-.03,.25),(R0,.6),(X['entra']-.05,.8),(X['entra']+.12,1.3),(G(3.8),1.2),(G(4),.7),(G(6.4),.7),(G(6.5),1.3),(G(8.9),1.2),(G(9),.75),(G(11.9),.40),(G(12.6),0)]
+cubre(ES,G(12.6),amb,lazo(PUBR,G(12.6)-ES),.060,0,'publico');gente(RUGE,ES-.02,2.6,-7,((0,0),(.05,1),(1.2,.8),(2.6,0)),.62,'ruge la tribuna')
 corre(ES+.6,V(10),lambda t:t*2.4,-13,.1,1.);corre(ES+.65,V(10),lambda t:t*2.4+.3,-15,-.2,1.05);whoosh(ES+.35,1.1,-12,300,1500,500,.4,1.,0,122)
 aire(V(10.1),'out',.32,-9,-.1,'MOTIVATION no puede respirar',sem=0);aire(V(10.65),'in',.28,-12,-.1,sem=1);aire(V(11.1),'out',.32,-10,-.1,sem=1);corre(V(10),V(11.5),lambda t:np.interp(t,[V(10),V(11.5)],[23,30.5])/2.5,lambda t:-11-5*abs(t-V(10.7)),lambda t:float(np.interp(t,[V(10),V(11.5)],[-.5,.6])),1.05,name='lo pasan')
 for k in(1,2):toque(V(11.4+k/2.2),-7,0,1.05*k**.1,'TALENT se luce' if k==1 else '')
-q=V(12.25);corre(V(11.5),V(13),lambda t:t*2.6,lambda t:-11-6*abs(t-q),lambda t:float(np.interp(t,[V(11.5),V(13)],[-.6,.6])),1.05);patada(q,-5,.05,1.2,name='le roban el balon');whoosh(q+.05,.35,-10,400,2000,700,.4,.9,.2,123);grito(q+.05,.9,-14,40,'o',(170,300),((0,1.1),(.3,1.),(1,.7)),123)
-corre(V(13),V(14.5),lambda t:t*2.6,-15,.3,1.);tela(V(13.1),.4,-13,-.1,1000,124,'EXCUSES reclama');tela(V(13.8),.4,-14,-.1,1100,125);grito(V(13.1),.9,-15,26,'u',(130,240),((0,1.),(1,.85)),124,'abucheos');silbato(V(13.55),.16,-17,.2,3,'el arbitro dice que no')
-q=X['vuela'];corre(V(14.5),q-.05,lambda t:t*2.4,-10,.05,1.);patada(q,-1,.05,.92,name='EGO no la pasa: la manda a la tribuna');whoosh(q+.32,.75,-8,400,1900,900,.45,.9,.05,126,'el balon se va');grito(q+.16,1.35,-7,60,'o',(190,320),((0,1.15),(.25,1.08),(1,.62)),126,'¡oooh!: la tribuna se lamenta')
+q=V(12.25);corre(V(11.5),V(13),lambda t:t*2.6,lambda t:-11-6*abs(t-q),lambda t:float(np.interp(t,[V(11.5),V(13)],[-.6,.6])),1.05);patada(q,-5,.05,1.2,name='le roban el balon');whoosh(q+.05,.35,-10,400,2000,700,.4,.9,.2,123);gente(LAM,q+.06,1.2,-15,((0,1),(.7,.7),(1.2,0)))
+corre(V(13),V(14.5),lambda t:t*2.6,-15,.3,1.);tela(V(13.1),.4,-13,-.1,1000,124,'EXCUSES reclama');tela(V(13.8),.4,-14,-.1,1100,125);gente(RUGE,V(13.1),1.1,-13,((0,0),(.1,1),(.8,.8),(1.1,0)),1.2,'la tribuna reclama');silbato(V(13.55),.16,-17,.2,3,'el arbitro dice que no')
+q=X['vuela'];corre(V(14.5),q-.05,lambda t:t*2.4,-10,.05,1.);patada(q,-1,.05,.92,name='EGO no la pasa: la manda a la tribuna');whoosh(q+.32,.75,-8,400,1900,900,.45,.9,.05,126,'el balon se va');gente(OOHR,q-.38,3.0,-3.5,((0,.1),(.45,.8),(.9,1),(1.9,.7),(3.0,0)),.35,'¡oooh!: la tribuna se lamenta');gente(LAM,q+.34,1.4,-9,((0,1),(.8,.8),(1.4,0)))
 # ============ 13. LA BANCA ============
 golpe(BA,-10,112,42,.26,700,'',-10);u=BA+.15
 while u<V(17.1):A(MADERA[int(u*10)%len(MADERA)],u-.03,-21,.3,small=-15,name='la rodilla que no se queda quieta' if u<BA+.2 else '');u+=TAU/22
 paso(BA+.25,-13,-.3,.9);paso(BA+.55,-14,-.3,.9);tela(X['listo']-.2,.4,-14,-.3,800,131,'el entrenador se voltea')
 q=X['parate'];cruje(q-.02,.35,-12,.3,.9,0,'la banca cruje');tela(q-.02,.42,-9,.3,900,132,'DISCIPLINE se para');paso(q+.22,-8,.3,.9);paso(q+.30,-9,.35,.9);latido(q+.02,-9);latido(V(19),-9.5)
 # ============ 14. +5 ============
-whoosh(X['alza'],.42,-10,350,1700,700,.55,.9,.05,141,'el arbitro levanta el tablero');tela(X['alza']-.2,.35,-13,.1,900,141);q=X['mas5'];bip(q,86,-7,.10,.05,'+5');bip(q+.13,93,-7,.14,.05);u=tt(.6);A(filt(np.sign(np.sin(TAU*100*u))*np.exp(-u/.22),200,2500),q,-24,.05);golpe(q,-9,118,42,.26,800,'',-9);grito(q+.10,1.5,-11,46,'o',(180,320),((0,.85),(.35,1.15),(1,.9)),141,'la tribuna reacciona')
+whoosh(X['alza'],.42,-10,350,1700,700,.55,.9,.05,141,'el arbitro levanta el tablero');tela(X['alza']-.2,.35,-13,.1,900,141);q=X['mas5'];bip(q,86,-7,.10,.05,'+5');bip(q+.13,93,-7,.14,.05);u=tt(.6);A(filt(np.sign(np.sin(TAU*100*u))*np.exp(-u/.22),200,2500),q,-24,.05);golpe(q,-9,118,42,.26,800,'',-9);gente(HIN,q+.06,2.2,-9,((0,0),(.12,1),(1.1,.7),(2.2,0)),.0,'la tribuna reacciona')
 q=X['guarda'];tela(q-.18,.42,-8.5,-.1,1000,142,'se ajusta el gorro');aire(q+.18,'in',.4,-11,-.1,sem=1);corre(q+.42,JU,lambda t:t*2.6,-8,-.1,1.05,name='entra corriendo')
 # ============ 15. LA JUGADA ============
 pa=X['pases'];golpe(JU,-8,124,42,.28,900,'',-9);q=pa[0];whoosh(q-.05,.5,-7,300,1700,500,.5,.95,0,151,'se barre');A(fade(ritmo(ROC,.8)[:n_(.45)],.02,.2),q-.12,-7,.1,small=-14);patada(q,-3.5,.05,1.05,name='DISCIPLINE roba el balon');A(filt(ritmo(PASTO[0],.6),None,3500),q,-8,.1)
@@ -196,7 +195,7 @@ BX=lambda n:float(np.interp(n,[24.5,24.7,26,26.45,27.15,27.45,28,28.5,28.9,29.3,
 corre(JU+.30,AI,lambda t:(60-BX(nv(t)))/2.5,-7.5,0,1.05,name='corren todos');corre(JU+.5,AI,lambda t:(60-BX(nv(t)))/2.5+.27,-11,.3,1.1);corre(JU+.9,AI,lambda t:(60-BX(nv(t)))/2.5+.61,-12,-.3,.96)
 for n in(25.1,25.5,26.75,27.7,28.15):toque(V(n),-9,.05,1.05)
 for i,(q,nom) in enumerate(zip(pa[1:],('MOTIVATION recibe y la pasa','TALENT se quita a uno','EXCUSES la pasa aunque le peguen','EGO por fin la pasa'))):patada(q,(-4,-6,-4,-1.5)[i],(.1,0,-.1,0)[i],(1.05,1.2,1.08,.96)[i],name=nom);whoosh(q+.12,.34,-11,500,2400,1000,.5,.9,(-.2,.1,-.2,0)[i],152+i)
-q=V(28.45);A(ritmo(GOLS,1.1),q,-7,-.1,small=-14);tela(q,.3,-11,-.1,900,156);grito(V(28.6),1.6,-10,54,'o',(180,320),((0,.75),(.9,1.25),(1,1.25)),155,'la tribuna se levanta')
+q=V(28.45);A(ritmo(GOLS,1.1),q,-7,-.1,small=-14);tela(q,.3,-11,-.1,900,156);gente(HIN,V(27.8),AI-V(27.8)+.05,-6,((0,.05),(.8,.35),(AI-V(27.8)-.15,1),(AI-V(27.8)+.05,0)),1.,'la tribuna se levanta')
 whoosh(V(30)+.35,1.0,-8,400,1700,900,.6,.9,0,157,'el centro vuela')
 # ============ 16. EN EL AIRE ============
 A(sonic('drum_cymbal_soft',.7,300)[:n_(2.2)][::-1],AI-2.2+.05,-20);A(fade(sonic('ambi_dark_woosh',1.1)[:n_(2.4)],.03,1.2),AI,-10,name='todo se queda en silencio');aire(AI+.55,'in',.7,-8,0,'toma aire',sem=1,small=-12)
@@ -207,13 +206,13 @@ for i,q in enumerate(X['recu']):whoosh(q,.24,-10,700,3200,1500,.7,.9,(-.2,.2)[i%
 sube(R0-.75,R0-.015,-9,200,6000,167,'crece')
 # ============ 17. EL GOL ============
 q=R0;golpe(q,0,140,36,.55,1500,'LE PEGA',-2);patada(q,.5,0,.82,name='la chilena');A(sonic('drum_splash_hard',.9,300)[:n_(1.6)],q-.003,-13,big=-13);whoosh(q+.28,.62,-5,500,3000,1400,.45,.9,-.2,171,'el balon viaja');tela(q+.22,.3,-13,-.4,900,172,'el portero vuela')
-q=X['entra'];red(q,0,-.25,173,.8,'¡LA RED!');golpe(q,-7,125,42,.3,900,'',-9);grito(q+.06,3.6,-1.5,90,'o',(200,380),((0,.8),(.06,1.2),(.5,1.12),(1,.85)),173,'¡GOOOL!: explota el estadio');grito(q+.16,3.2,-6,60,'a',(220,420),((0,.9),(.1,1.2),(1,.9)),174);cubre(q,TU,[(q,0),(q+.25,1.2),(PS-.02,1.1),(PS,.35),(FE-.02,.35),(FE,1.2),(TU-.05,1.),(TU,0)],PAL(TU-q),.05,0,'aplausos')
+q=X['entra'];red(q,0,-.25,173,.8,'¡LA RED!');golpe(q,-7,125,42,.3,900,'',-9);gente(GOLR,q+.10-1.95,10.,-2.2,((0,0),(1.2,0),(1.75,.5),(2.,1),(PS-q+1.8,.85),(PS-q+1.9,.34),(FE-q+1.8,.34),(FE-q+1.9,.7),(TU-q+1.8,.55),(TU-q+1.9,.26),(9.6,0),(10,0)),0,'¡GOOOL!: explota el estadio',big=-16);gente(HIN,q+.14,3.4,-11,((0,0),(.1,1),(PS-q-.2,.8),(PS-q-.1,.2),(3.4,0)));cubre(q,TU,[(q,0),(q+.25,1.2),(PS-.02,1.1),(PS,.35),(FE-.02,.35),(FE,1.2),(TU-.05,1.),(TU,0)],PAL(TU-q),.022,0);gente(APL,FE,4.5,-8,((0,0),(.1,1),(TU-FE-.02,.9),(TU-FE+.05,.3),(3.4,0)),0,'aplausos')
 red(RD+.10,-6,-.2,175,.9)
 # ============ 18. EN EL PASTO ============
 q=X['suelo'];cuerpo(q,-2.5,.85,0,'cae de espaldas en el pasto');golpe(q,-7,105,38,.34,600,'',-8);aire(q+.10,'out',.7,-7.5,0,'respira',sem=0,small=-13);aire(q+.75,'in',.45,-10,0,sem=1);A(fade(norm(filt(esc('1-73123-A-26',0,.7,150),150)),.05,.25),q+1.0,-12,0,small=-13,name='se rie')
 A(CONF,q+.1,-15,.2,big=-14,name='confeti')
 # ============ 19. FESTEJO ============
-q=FE;golpe(q,-6,122,42,.32,900,'lo cargan',-7);grito(q,1.6,-4,80,'a',(200,400),((0,.95),(.15,1.2),(1,.95)),191,'festejan todos');A(CONF,q,-11,-.2,big=-14)
+q=FE;golpe(q,-6,122,42,.32,900,'lo cargan',-7);gente(RUGE,q,1.7,-8,((0,0),(.05,1),(1.45,.8),(1.7,0)),.62,'festejan todos');A(CONF,q,-11,-.2,big=-14)
 for n in range(3):A(sub(.25,120,52,.025,.07,1.9,.4),G(6.5+n)+.0,-9,name='brincan' if n==0 else '');paso(G(6.5+n),-8,.3,.9);paso(G(6.5+n)+.03,-9,-.3,.95);paso(G(7+n)-.03,-12,.1,1.)
 silbato(G(7.2),.30,-13,.3,5,'se acaba el partido');silbato(G(7.85),.70,-13,.3,6)
 # ============ 20. EL TUNEL ============
@@ -221,7 +220,7 @@ for i in range(4):A(MADERA[i%len(MADERA)],TU+.10+.30*i,-10-1.5*i,-.35+.1*i,small
 q=X['dedos'];tela(q-.12,.32,-9,0,1100,201,'levanta la mano: cinco dedos');campanita(q+.12,81,-11,.1,2.2);campanita(q+.17,86,-14,-.05,2.0)
 # ============ 21. SE VACIA ============
 viento(VA-.2,FIN,[(VA-.2,0),(VA+.6,.9),(TO,.9),(NE,.8),(FIN,.8)],-3,210,.9,.45,21,.05,'el estadio vacio')
-for i,q in enumerate(X['luces']):reflector(q,0,-3+.4*i,(-.6,.6,-.3,.3)[i],.9-.05*i,-3,'se apagan las luces del estadio (x4)' if i==0 else '')
+for i,q in enumerate(X['luces']):reflector(q,0,-5.5+.4*i,(-.6,.6,-.3,.3)[i],.9-.05*i,-3,'se apagan las luces del estadio (x4)' if i==0 else '')
 n=np.ceil((VA-P(0))/B)
 while P(n)<TO-.05:toque(P(n),-9,.0+.06*(-1)**int(n),1+.05*(int(n)%2),'el sigue: cinco minutos mas' if P(n)<VA+B else '');A(TOQ[int(n)%5],P(n),-19,0,big=0);n+=1
 llaves(X['vete2']+.10,-13,-.4,5,4,'el velador otra vez');paso(X['vete2']-.25,-11,-.4,.85);paso(X['vete2']-.02,-12,-.4,.85)
@@ -239,7 +238,7 @@ if __name__=='__main__':
     MD,out=sys.argv[1:3];os.makedirs(out,exist_ok=True);N=M.N;tm=np.arange(N)/SR
     def lee(f):x,sr=sf.read(f,always_2d=True);assert sr==SR;return x[:N] if len(x)>=N else np.pad(x,((0,N-len(x)),(0,0)))
     CUR=lambda P_:db(np.interp(tm,*zip(*P_)))[:,None]
-    MUS,GAN,EFX=(float(os.environ.get(k,d)) for k,d in(('MUS','10'),('GAN','-6'),('EFX','0')))
+    MUS,GAN,EFX=(float(os.environ.get(k,d)) for k,d in(('MUS','10'),('GAN','-6.8'),('EFX','0')))
     mus=lee(MD+'/musica.wav')*db(MUS);rec=lee(MD+'/lento.wav')*db(MUS)*CUR([(0,0),(FIN,0)]);fx=filt(M.out(),38)*db(EFX)
     # con ritmo manda la cancion y los efectos van detras; sin ritmo, los efectos pasan al frente
     AUT=[(0,4),(SA-.03,4),(SA,0),(P(15)-.03,0),(P(15),4),(P(16)-.03,4),(P(16),0),(P(27)-.03,0),(P(27),4),(S0-.03,4),(S0,2),(S0+1.5,4),(CI,4),(CA,3),(DU,4),(V0-.03,4),(V0,0),(V(15)-.03,0),(V(15),5),(V(16)-.03,5),(V(16),0),(AI-.03,0),(AI,4),(R0-.03,4),(R0,1),(G(4),0),(G(15)-.03,0),(G(15),4),(G(16)-.03,4),(G(16),0),(G(21)-.03,0),(G(21),4),(G(22)-.03,4),(G(22),1),(FIN,3)]

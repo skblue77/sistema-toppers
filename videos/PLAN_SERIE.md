@@ -37,9 +37,10 @@ Cinco cuerdas paralelas en una montaña, contador de días: MOTIVATION, TALENT, 
 MOTIVATION sale primero y suelta. TALENT se duerme en un saliente. EGO corta la cuerda de otro y cae. DISCIPLINE sube al mismo paso. FAITH es quien más cae, y siempre algo la sostiene.
 Final: DISCIPLINE llega y baja la mano para subir a FAITH. "TALENT STARTS. DISCIPLINE CLIMBS. FAITH HOLDS."
 
-## Video 3: THE EMPTY SEAT (fútbol, ~60 s)
-Un niño mira siempre una silla vacía en la grada: su papá trabaja a esa hora. Años de partidos y la silla sigue vacía. En la final va perdiendo y ve al papá con el uniforme del trabajo, de pie junto a la reja: siempre estuvo ahí, llegaba tarde y se quedaba atrás.
-"HE WAS ALWAYS THERE."
+## Video 3: FIVE MORE MINUTES (fútbol, roles, 70 s)
+Reemplaza la idea de "THE EMPTY SEAT": el pedido fue más parecido a los roles (disciplina, etc.), de motivación, sin rol de fe y con un personaje general.
+Pregunta fija: **WHO STAYS?** MOTIVATION, TALENT, EXCUSES y EGO se van uno por uno de la práctica; DISCIPLINE pide "five more minutes" todas las noches. En la final, el árbitro da +5 y esos cinco minutos deciden el partido.
+Guion final y cómo se rehace: `five-more-minutes/PROPUESTA.md`.
 
 ## Edit de Claude: MADE BY CLAUDE (54 s, vertical, inglés)
 Hecho el 23 de diciembre de 2026, antes que el de fútbol. Guion final, fuentes y cómo se rehace: `made-by-claude/PROPUESTA.md`.
