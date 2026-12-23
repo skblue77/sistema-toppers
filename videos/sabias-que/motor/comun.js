@@ -1,6 +1,8 @@
 // Lo que comparten todos los videos de la serie: tiempos, personas, efectos de dibujo, el clip final y el reparto de escenas.
 // Cada video define SUB (subtitulos), ESC (escenas), RAP (tramos rapidos), BARR (cortes con barrido) y negro(t) (el apagado).
 const FIN=45.667,CORTE=33.3,CLIP=33.85,AMOR=34.86;
+// mezcla de dos colores #rrggbb
+const _hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mz=(a,b,k)=>{const p=_hx(a),q=_hx(b);k=clamp(k);return'#'+p.map((v,i)=>Math.round(lp(v,q[i],k)).toString(16).padStart(2,'0')).join('')};
 const entero=t=>Math.round(t*30)/30;   // el cuadro exacto: los numeros y las letras no se desenfocan
 function loma2(y){c.beginPath();c.moveTo(-W,H*1.6);for(let x=-W;x<=2*W;x+=40)c.lineTo(x,y+12*Math.sin(x*.006));c.lineTo(2*W,H*1.6);c.closePath();c.fill()}
 // polvo de luz alrededor del foco
@@ -36,10 +38,10 @@ function escena(t){const f=TF==null?t:TF;if(f>=CORTE-1e-6){negro(Math.max(t,CORT
   if(dx){todo('#120c30')}c.save();if(dx)c.translate(dx,0);e[2](t);if(dx){c.restore();c.save()}c.restore()}
 function textos(t){const s=SUB.find(q=>t>=q.a&&t<q.b);if(s&&t<CORTE)subtitulo(s,t)}
 // ---------- persona de cuerpo entero (los pies en y=0) ----------
-function chibi(x,y,s,{ella=0,dir=1,paso=0,anda=0,manoI,manoD,ro,pant,sent=0,...o}={}){const R=ro||(ella?'#c9425e':'#3f78c4'),pi=ella?'#f6bf98':'#efb48c',pa=pant||(ella?'#3b2a5e':'#27305f'),cx=()=>({ella,ro:R,...o});
+function chibi(x,y,s,{ella=0,dir=1,paso=0,anda=0,manoI,manoD,ro,ro2,pant,sent=0,...o}={}){const R=ro||(ella?'#c9425e':'#3f78c4'),pi=ella?'#f6bf98':'#efb48c',pa=pant||(ella?'#3b2a5e':'#27305f'),cx=()=>({ella,ro:R,...o});
   G(x,y,0,[s*dir,s],()=>{const sw=Math.sin(paso)*36*anda,bob=-Math.abs(Math.cos(paso))*9*anda;
     for(const i of[-1,1]){const fx=i*25+i*sw+(sent?70:0),lf=Math.max(0,i*Math.cos(paso))*24*anda;T(sent?`M${i*22},-60 Q${60+i*10},-96 ${fx},-18`:`M${i*23},-122 L${fx},${-20-lf}`,pa,40);RR(fx-22,-28-lf,60,28,14,'#f4f4fb')}
-    G(0,bob+(sent?62:0),0,1,()=>{if(ella)busto(0,-376,.72,{...cx(),parte:'pelo'});const br=(sg,m,far)=>{const[hx,hy]=m||[sg*88,-122],mx=(sg*56+hx)/2+sg*(m?6:22),my=(-226+hy)/2+(m?34:0);T(`M${sg*52},-226 Q${mx},${my} ${hx},${hy}`,far?(ella?'#a42f4b':'#2d5c9f'):R,34);O(hx,hy,21,21,pi)};
+    G(0,bob+(sent?62:0),0,1,()=>{if(ella)busto(0,-376,.72,{...cx(),parte:'pelo'});const br=(sg,m,far)=>{const[hx,hy]=m||[sg*88,-122],mx=(sg*56+hx)/2+sg*(m?6:22),my=(-226+hy)/2+(m?34:0);T(`M${sg*52},-226 Q${mx},${my} ${hx},${hy}`,far?(ro2||(ella?'#a42f4b':'#2d5c9f')):R,34);O(hx,hy,21,21,pi)};
       br(-1,manoI,1);RR(-64,-262,128,160,50,R);RR(-64,-262,42,160,[50,0,0,50],'rgba(10,14,50,.16)');if(ella)F('M-62,-150 L62,-150 L96,-72 L-96,-72Z',R);busto(0,-376,.72,{...cx(),parte:'cabeza'});br(1,manoD,0)})})}
 // ficha redonda con visto o equis
 function ficha(x,y,ok,k,r=46){if(k<=0)return;G(x,y,0,k*r/46,()=>{c.shadowColor='rgba(10,6,30,.3)';c.shadowBlur=12;c.shadowOffsetY=5;O(0,0,46,46,'#fff');c.shadowColor='transparent';O(0,0,39,39,ok?'#1fa35b':'#d8324a');T(ok?'M-17,1 L-5,14 L18,-13':'M-14,-14 L14,14 M14,-14 L-14,14','#fff',10)})}

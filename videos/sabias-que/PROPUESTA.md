@@ -28,7 +28,7 @@ Un dato real y raro, contado con dibujos. A mitad del video el dato se le aplica
 - Mejoras: un movimiento o cambio cada 2 s como mucho, efectos en cada acción, y en cada video el dibujo
   del dato y el de la pareja son la misma imagen (como la trampa de langostas).
 
-## Los cinco guiones (borrador)
+## Los cinco guiones (como quedaron grabados)
 
 ### 1. LA POLILLA (hecho: ver `LEEME.md`)
 ¿Sabías que las polillas… no aman la luz? Unos científicos las grabaron en cámara súper lenta, y descubrieron
@@ -40,39 +40,48 @@ ella brilló un poquito, y creíste que era tu cielo.
 - Cuidado: no todas las especies lo hacen (dos volaron normal en el laboratorio).
 
 ### 2. LA PALOMA
-¿Sabías que una paloma insiste más… cuando casi nunca le dan comida? La pusieron frente a un botón. A unas les daban
-comida siempre. A otras, solo a veces. Y un día dejaron de darles a todas. Las primeras se rindieron. Las otras
-siguieron picando… y picando. Tú también deslizaste hasta aquí, a ver si este video sí valía la pena. Igual que con ella.
-No te quedaste porque te quería. Te quedaste porque a veces… te contestaba.
+¿Sabías que una paloma insiste más… cuando solo a veces le dan comida? Las pusieron frente a un botón. A unas, les
+daban comida siempre. A otras, solo de vez en cuando. Nunca sabían cuál picotazo sería el bueno. Y un día… dejaron de
+darles a todas. Las primeras se rindieron. Las otras siguieron picando, y picando, y picando. Porque quizás… la
+siguiente sí. Tú también deslizaste hasta aquí, a ver si este video valía la pena. Igual que con ella. Un día te
+amaba, y al otro… te dejaba en visto. No te quedaste porque te quería. Te quedaste porque a veces… te contestaba.
 - Fuentes: Ferster y Skinner, *Schedules of Reinforcement* (1957); Gibbon y otros (1980),
   https://link.springer.com/article/10.3758/BF03209729
-- Cuidado: el efecto depende de cómo se mida. La cifra de "10 000 picotazos" que circula NO tiene fuente: no se usa.
+- Cuidado: el efecto (cuesta más rendirse si el premio llegaba a ratos) depende de cómo se mida. La cifra de
+  "10 000 picotazos" que circula NO tiene fuente: no se usa.
 
 ### 3. LAS HORMIGAS
-¿Sabías que hay hormigas que caminan en círculo hasta morir? Son ciegas: cada una sigue el olor de la de adelante.
-Si se pierden, empiezan a seguirse entre ellas. En 1921 un científico contó un círculo de 365 metros. Dos horas y media
-por vuelta. Y ninguna se sale, porque todas creen que van avanzando. Tú también. Vuelves a su chat, a sus fotos, a la misma
-pelea. No estás avanzando con ella. Estás dando otra vuelta.
-- Fuentes: W. Beebe, *Edge of the Jungle* (1921); T. Schneirla (1944), American Museum Novitates;
-  resumen en https://en.wikipedia.org/wiki/Ant_mill
-- Por revisar antes de grabar: "ciegas" (muchas hormigas legionarias son casi ciegas) y la frase exacta de Beebe.
+¿Sabías que hay hormigas… que caminan en círculo, hasta morir? Casi no ven: cada una sigue el olor de la de adelante.
+Si pierden el camino, empiezan a seguirse entre ellas. Hace más de cien años, un científico midió un círculo de
+trescientos sesenta y cinco metros. Dos horas y media, por cada vuelta. Y siguieron toda la noche. Y ninguna se sale,
+porque todas creen que van avanzando. Tú también. Vuelves, a su chat. A sus fotos. A la misma pelea. Y sientes que
+esta vez, sí va a ser diferente. No estás avanzando con ella. Estás dando otra vuelta.
+- Fuentes: W. Beebe, *Edge of the Jungle* (1921): círculo de 1 200 pies (365 m), dos horas y media por vuelta, de día y
+  de noche; T. Schneirla (1944), American Museum Novitates; resumen en https://en.wikipedia.org/wiki/Ant_mill
+- Revisado: las legionarias casi no ven (por eso "casi no ven" y no "son ciegas"). El libro de Beebe se consultó citado
+  por otras fuentes, no en el original.
 
 ### 4. EL PEZ DEL ABISMO
-¿Sabías que hay un pez que se pierde a sí mismo por no soltarla? En lo más oscuro del mar, el macho busca a la hembra.
-Cuando la encuentra, la muerde… y ya no la suelta. Su piel se une con la de ella. Su sangre también. Después pierde
-las aletas. Pierde los ojos. Hasta que de él casi no queda nada. Tú dejaste a tus amigos. Dejaste tus sueños. Dejaste de
-ser tú. Y a eso le llamaste amor.
+¿Sabías que hay un pez que se pierde a sí mismo… por no soltarla? En lo más oscuro del mar, el macho busca a la
+hembra. Ahí abajo no hay sol. Pero ella brilla. Y puede ser sesenta veces más grande que él. Y aun así… va por ella.
+Cuando la encuentra, la muerde, y ya no la suelta. Su piel se une con la de ella. Su sangre también. Después pierde
+las aletas. Pierde los ojos. Hasta que de él… casi no queda nada. Solo queda… lo que a ella le sirve. Igual que tú,
+con ella. Dejaste a tus amigos. Dejaste tus sueños. Dejaste de ser tú. Y a eso… le llamaste amor.
 - Fuentes: https://www.nhm.ac.uk/discover/bizarre-love-life-of-the-anglerfish.html y Yale, *Current Biology* (2024),
   https://news.yale.edu/2024/05/23/sea-love-behind-unusual-sexual-parasitism-deep-water-anglerfish
-- Cuidado: solo pasa en algunas especies ("hay un pez", no "todos").
+- "Sesenta veces": *Ceratias holboelli*, la hembra mide más de 60 veces lo que el macho (Pietsch y Orr, 2007).
+- Cuidado: solo pasa en algunas especies ("hay un pez", no "todos"). Lo que queda de él son los testículos: el video dice
+  "lo que a ella le sirve".
 
 ### 5. EL NIDO
-¿Sabías que este pájaro se agota cuidando a alguien que no es suyo? El cuco deja su huevo en un nido ajeno. Cuando
-nace, su cría tira los demás huevos. Y grita tan rápido, que suena como un nido entero. Así que el pajarito vuela
-todo el día para alimentarlo. Aunque ya sea más grande que él. Hasta que un día… se va volando. Sin mirar atrás. Tú también
-le diste todo. Y nunca fue tuya.
-- Fuente: Davies, Kilner y Noble (1998), https://pmc.ncbi.nlm.nih.gov/articles/PMC1689031
-- Por revisar: que la hembra del ave también alimenta; se cuenta en neutro.
+¿Sabías que este pájaro se agota, cuidando a alguien que no es suyo? El cuco deja su huevo en un nido ajeno. Es casi
+igual a los demás. Cuando nace, su cría tira los demás huevos. Y grita tan rápido, que suena como un nido entero. Así
+que el pajarito vuela todo el día, para alimentarlo. Aunque ya sea más grande que él. Se para en su espalda, solo para
+alcanzarle la boca. Hasta que un día… se va volando. Sin mirar atrás. Tú también le diste todo. Tu tiempo. Tu paz. Tu
+corazón. Y cuando ya no te necesitó, se fue. Y nunca… fue tuya.
+- Fuentes: Davies, Kilner y Noble (1998), https://pmc.ncbi.nlm.nih.gov/articles/PMC1689031 (la cría pide comida tan
+  rápido como un nido entero); que se le paran encima para darle de comer: National Geographic y Robert Fuller.
+- El ave es un carricero común. Alimentan los dos, macho y hembra; el video habla de "el pajarito".
 
 Descartadas: la ballena de 52 hercios (no está probado que las demás no la oigan) y las ratas de Richter
 (las cifras no coinciden entre fuentes, y es cruel).

@@ -1,8 +1,12 @@
-# LA POLILLA — cómo se hizo
+# ¿SABÍAS QUE…? — cómo se hizo
 
-Primer video de la serie "¿Sabías que…?". 45.67 s, 1080×1920, 30 cuadros por segundo. Todo con herramientas gratis.
+Cinco videos: LA POLILLA, LA PALOMA, LAS HORMIGAS, EL PEZ DEL ABISMO y EL NIDO. Cada uno dura 45.67 s, 1080×1920,
+30 cuadros por segundo. Todo con herramientas gratis. Los guiones y las fuentes de cada dato están en `PROPUESTA.md`.
 
-## Línea de tiempo
+En los cinco: la voz cuenta el dato y luego lo lleva a "ella" con el mismo dibujo, algo se apaga en 33.3, el clip
+horizontal entra en 33.9 con la letra y AMOR cae en 34.93.
+
+## LA POLILLA
 | Segundo | Qué se ve | Qué se oye además de la voz y la canción |
 |---|---|---|
 | 0–2.3 | La polilla choca dos veces con el foco; el corazón se le rompe | aleteo, dos toques en el vidrio, crujido |
@@ -18,12 +22,64 @@ Primer video de la serie "¿Sabías que…?". 45.67 s, 1080×1920, 30 cuadros po
 | 33.3 | Alguien apaga el foco | interruptor, silencio |
 | 33.9–45.7 | Clip horizontal centrado, con la letra. AMOR en 34.93 | la canción a todo volumen |
 
+## LA PALOMA
+| Segundo | Qué se ve | Qué se oye además |
+|---|---|---|
+| 0–3.6 | La paloma pica el botón sin parar y por fin cae un grano | picotazos, arrullo de verdad |
+| 3.6–10 | El botón; una caja paga siempre, la otra solo a veces | campanitas, zumbido de "no" |
+| 10–12.7 | La caja es una máquina de la suerte | rodillos |
+| 12.7–16.7 | Se cierra la comida; la primera se rinde con bandera blanca | compuertas, tela |
+| 16.7–21.7 | La otra sigue picando día y noche | picotazos cada vez más rápidos |
+| 21.7–26.3 | Tu dedo desliza la pantalla igual que ella pica | deslizar, picotazos a la vez |
+| 26.3–33.3 | "Te amo" / en visto; ella maneja la caja y suelta un solo corazón | mensajes, lluvia, latidos |
+
+## LAS HORMIGAS
+| Segundo | Qué se ve | Qué se oye además |
+|---|---|---|
+| 0–3.6 | El remolino de hormigas; una cae agotada | hormigas de verdad, caída |
+| 3.6–7 | Casi no ven: todo borroso; siguen el rastro rosa de olor | antenas, brillos |
+| 7–10 | Una hoja tapa el rastro y la fila se cierra en círculo | hoja, "?" |
+| 10–17.4 | 1921: el explorador mide 365 metros; el reloj, 2 h 30 por vuelta | cinta métrica, reloj |
+| 17.4–22.4 | Siguen de noche con farolitos; una cree que ya casi llega, el mapa dice que no | grillos, campanitas |
+| 22.4–27.1 | Tú, en un planeta chiquito: su chat, sus fotos, la pelea | pasos, avisos, corazón roto |
+| 27.1–31.7 | "ESTA VEZ SÍ" pasa tres veces, cada vez más roto; la distancia con ella sigue igual | campanitas que se desafinan |
+| 31.7–33.3 | Tú entre las hormigas, alrededor de su foto. +99 vueltas | se cierra a negro |
+
+## EL PEZ DEL ABISMO
+| Segundo | Qué se ve | Qué se oye además |
+|---|---|---|
+| 0–2.9 | Él la muerde enamorado y se va borrando | mordida, burbujas |
+| 2.9–8.7 | Baja a más de 1000 metros; a oscuras solo se ven sus ojos; se prende la luz de ella | chapuzón, eco, interruptor |
+| 8.7–12.8 | 60 machos en fila miden lo que ella; él va igual | golpe, aleteos |
+| 12.8–18.4 | ¡ÑAM!, candado, la piel y la sangre se unen | mordida, candado, dos corazones que se vuelven uno |
+| 18.4–25.4 | Pierde las aletas y los ojos; de él queda el 3 %; la lista de lo que queda | tachones |
+| 25.4–31.5 | Tú, agarrado a ella: se borran los amigos, revientan los sueños, pierdes la cara | burbujas que revientan |
+| 31.5–33.3 | Quedaste como un bultito de su color. Su luz parpadea y se apaga | latidos, interruptor |
+
+## EL NIDO
+| Segundo | Qué se ve | Qué se oye además |
+|---|---|---|
+| 0–3.6 | El pajarito agotado le da de comer a una cría enorme | carricero de verdad, pío pío |
+| 3.6–8.2 | El cuco, con antifaz, deja su huevo. ¿Cuál es el suyo? | cu-cu, huevo |
+| 8.2–11 | La cría nace y empuja los otros huevos al agua | cascarón, chapuzones |
+| 11–17.1 | Grita como un nido entero; el pajarito hace +99 viajes en un día | coro de pío pío, aleteos |
+| 17.1–22.2 | Día 1, 7, 17: ya es más grande que él; se le para en la espalda | paja, aleteos |
+| 22.2–25.5 | Se va volando sin mirar atrás | alas de verdad, el pajarito la llama |
+| 25.5–29.5 | Tú le das tu tiempo, tu paz y tu corazón a ella | reloj, paloma, latido |
+| 29.5–33.3 | Le salen alas y se va. Te quedas en el nido vacío mientras se mete el sol | viento, pluma |
+
 ## Piezas
-- `motor/`: dibujos y animación (Canvas 2D en Chromium). `base.js` sirve para toda la serie; `polilla.js` es este video.
-  `CLIP=carpeta node render.js polilla inicio fin paso carpeta_de_salida muestras`
-- `audio/`: `voz.py` (narración por frases), `arma.py` (canción alargada + voz + tiempo de cada palabra),
-  `polilla_efectos.py` (efectos y mezcla), `sonidos.py` (caja de sonidos).
+- `motor/`: dibujos y animación (Canvas 2D en Chromium). `base.js` y `comun.js` sirven para toda la serie; `<video>.js` son
+  las escenas de cada uno y `voz_<video>.js` los tiempos de su voz.
+  `CLIP=carpeta node render.js <video> inicio fin paso carpeta_de_salida muestras`
+- `audio/`: `guiones.py` (lo que dice la voz y los subtítulos), `voz_serie.py` (graba las frases), `arma_serie.py` (las acomoda y
+  saca el tiempo de cada palabra), `efectos.py` (caja de efectos y mezcla), `<video>_efectos.py` (los sonidos de cada uno),
+  `sonidos.py` (caja de sonidos). LA POLILLA usa `voz.py` y `arma.py`.
 - `clip/`: endereza la pantalla filmada, quita los cuadritos de compresión, corrige el tinte violeta.
+
+## Para cambiar la voz más adelante
+Se cambia la grabación de cada frase, se vuelve a correr `arma_serie.py <video>` y, si los tiempos se movieron, se dibujan otra
+vez los segundos 0 a 33.9. Los dibujos y los efectos no hay que rehacerlos, solo correrlos a los tiempos nuevos.
 
 ## Voz y sonidos
 Voz: Piper, `es_ES-davefx-medium` (CC0), medio tono más grave. Todo lo de abajo es CC0, revisado el 23 de diciembre de 2026.
@@ -33,6 +89,19 @@ Voz: Piper, `es_ES-davefx-medium` (CC0), medio tono más grave. Todo lo de abajo
 | q_polilla | aleteo de una polilla de verdad | HYPERBLOODHELL 693457 (Freesound) |
 | q_prende, q_apaga | interruptor | xkeril 613150 (Freesound) |
 | q_camara | cámara | louis0118 467880 (Freesound) |
+| q_paloma | arrullo | haulaway 735366 (Freesound) |
+| q_tela | bandera, manos | Maraboop 844390 (Freesound) |
+| q_hormigas | hormigas de cerca | Sacha.Julien 734531 (Freesound) |
+| q_selva | selva | Evil_Ear_Recordings 524918 (Freesound) |
+| q_cinta | cinta métrica | NinjaSharkStudios 565501 (Freesound) |
+| q_agua | bajo el agua | TommyListens 839819 (Freesound) |
+| q_burbujas | burbujas | Yuval 192351 (Freesound) |
+| q_mordida | mordida | JoMungus 718593 (Freesound) |
+| q_chapuzon | chapuzón | InMotionAudio 718503 (Freesound) |
+| q_carricero | canto del carricero | Garuda1982 572502 (Freesound) |
+| q_polluelo | pío pío | TheKingOfGeeks360 826677 (Freesound) |
+| q_alas | alas al despegar | Kinoton 689998 (Freesound) |
+| q_huevo | cascarón | greenlinker 757511 (Freesound) |
 | 4-195707-A-13 | grillos | adneonlux 195707 (ESC-50) |
 | 5-193339-A-10, 4-181286-A-10 | lluvia | soundman9826 193339, asbestos bill 181286 (ESC-50) |
 
