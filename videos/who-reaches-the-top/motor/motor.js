@@ -157,12 +157,14 @@ export class Out{constructor(sc=1){this.w=Math.round(W*sc);this.h=Math.round(H*s
  frame(upd,N,t){this.t=t;const R=this.R,p=post;R.setClearColor(0,0);R.setRenderTarget(this.a);R.clear();let sc,tx;
   let ov;for(let i=0;i<N;i++){const r=upd(N>1?(i/(N-1)-.5):0);sc=r.scene;if(i==(N>>1)){tx=r.texts;ov=r.over}r.pre&&r.pre(R,this);const j=[[0,0],[.25,-.25],[-.25,.25],[-.35,-.35],[.35,.35],[.1,.45],[-.45,.1],[.45,-.1]][i%8];cam.setViewOffset(this.w,this.h,N>1?j[0]*1.2:0,N>1?j[1]*1.2:0,this.w,this.h);
    if(r.refl&&i%(r.refl.cada||1)==0){const{g,piso,env,f}=r.refl;f&&f(true);espejo(g,piso,env,-1);R.setRenderTarget(this.rf);R.render(sc,cam);espejo(g,piso,env,1);f&&f(false);r.refl.u.value=this.rf.texture}
-   R.setRenderTarget(this.s);R.render(sc,cam);R.autoClear=false;this.mAcc.uniforms.t.value=this.s.texture;this.mAcc.uniforms.k.value=1/N;this.q(this.mAcc,this.a);R.autoClear=true}
+   R.setRenderTarget(this.s);R.render(sc,cam);if(i==(N>>1)){this.vi=cam.matrixWorldInverse.clone();this.vf=cam.fov}R.autoClear=false;this.mAcc.uniforms.t.value=this.s.texture;this.mAcc.uniforms.k.value=1/N;this.q(this.mAcc,this.a);R.autoClear=true}
   cam.clearViewOffset();const F=this.mF.uniforms;
   if(p.dof>0){const D=this.mDo.uniforms;for(const U of[D,F]){U.z.value=this.s.depthTexture;U.fo.value=p.focus;U.ra.value=p.range;U.n.value=cam.near;U.f.value=cam.far}D.t.value=this.a.texture;D.am.value=17*p.dof*this.w/W;this.q(this.mDo,this.d0);F.dd.value=this.d0.texture}
   this.mBr.uniforms.t.value=this.a.texture;this.mBr.uniforms.th.value=p.bt;this.q(this.mBr,this.b[0][0]);
   this.b.forEach(([a,b],i)=>{const u=this.mBl.uniforms;const go=(s,d,x,y)=>{u.t.value=s.texture;u.d.value.set(x/a.width,y/a.height);this.q(this.mBl,d)};if(i)go(this.b[i-1][0],a,.01,.01);go(a,b,1.3,0);go(b,a,0,1.3);go(a,b,2.6,0);go(b,a,0,2.6);F['b'+i].value=a.texture});
   F.t.value=this.a.texture;Object.entries({bl:p.bloom,vg:p.vig,gr:p.grain,ca:p.ca,fl:p.flash,fa:p.fade,sa:p.sat,co:p.con,dof:cl(p.dof),sd:(t*30%97)*1.37,zm:p.zoom}).forEach(([k,v])=>F[k].value=v);
-  this.q(this.mF,null);this.x.drawImage(R.domElement,0,0);if(ov){this.x.save();this.x.scale(this.w/W,this.w/W);ov(this.x,this.c);this.x.restore()}this.text(tx||[]);return this.c}
+  this.q(this.mF,null);this.x.drawImage(R.domElement,0,0);if(ov){this.x.save();this.x.scale(this.w/W,this.w/W);ov(this.x,this.c);this.x.restore()}
+  // los nombres se colocan con la camara del medio del cuadro, no con la del final: si no, se atrasan cuando la camara va rapido
+  const f=cam.fov;if(this.vi){cam.matrixWorldInverse.copy(this.vi);cam.fov=this.vf;cam.updateProjectionMatrix()}this.text(tx||[]);cam.fov=f;cam.updateProjectionMatrix();return this.c}
  // los textos se pintan al final, siempre nitidos (ver textos.js)
  text(L){this.pinta&&this.pinta(this.x,this.w/W,L,this.t)}}

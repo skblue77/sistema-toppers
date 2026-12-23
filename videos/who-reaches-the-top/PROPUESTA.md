@@ -20,7 +20,7 @@ Short vertical 1080×1920, 30 fps, 59.5 s. Texto en inglés, sin voz: música y 
 | 30–32.5 | Corre y salta al vacío | I'VE GOT YOU. | Pasos, latido, aire |
 | **32.5**–37.2 | **Agarra la cuerda.** Sube y pasa a TALENT, que sigue dormido | FAITH | **Vuelve la canción** en ese cuadro |
 | 37.2–39 | EGO celebra solo y se le rompe la cornisa | | Risa, hielo que se raja, la corona |
-| 39–44.2 | A DISCIPLINE se le acaban las fuerzas y se suelta. FAITH le agarra la mano | I'VE GOT YOU. | Se suelta en el micro-silencio; la mano cae en el golpe |
+| 39–44.2 | A DISCIPLINE se le acaban las fuerzas y se suelta. FAITH le agarra la mano | I CAN'T HOLD ON. · I'VE GOT YOU. | Se suelta en el micro-silencio; la mano cae en el golpe |
 | 44.2–51.2 | Suben al mismo paso, cruzan las nubes y llegan. La cámara se aleja: era una cobija | TOGETHER. | Platillo, aire, pájaros; el despertador en el micro-silencio |
 | 51.2–54.4 | Abre los ojos. Los cinco están en su cama | ALL FIVE WAKE UP WITH YOU. | Sábanas, cinco campanitas |
 | 54.4–58.2 | Pone los pies en el piso y se levanta | WHICH ONE GETS YOU UP? | Dos pies en la madera, se estira |
