@@ -8,7 +8,12 @@ SR=48000;FIN=45.667;N=int(FIN*SR);FINVOZ=33.06
 PESO={'paloma':dict(a=1.3,b=.8,c=1,d=1,l=1.2,e=1.2,f=1.1,g=1.1,m=1.5,h=1.1,i=1,n=1.2,j=1),
 'hormigas':dict(a=1.3,b=1,c=1,d=.9,e=1,o=1.1,f=1.5,g=1.2,h=1,p=1.3,i=1.1),
 'pez':dict(a=1.2,b=.9,q=1.1,r=.8,x=1.1,c=1.1,d=1,e=1.1,f=1,z=1.5,g=1.1,h=1.1,s=1.1,i=1.7),
-'nido':dict(a=1.2,b=.8,t=1.3,c=1.1,d=1,e=1.1,f=.8,u=1.1,g=1.7,h=1,v=1.2,w=1.5)}
+'nido':dict(a=1.2,b=.8,t=1.3,c=1.1,d=1,e=1.1,f=.8,u=1.1,g=1.7,h=1,v=1.2,w=1.5),
+'recuerdo':dict(a=1.2,b=.9,c=1,d=.9,e=1.2,f=1.5,g=1,h=1,i=1.5,j=1.3),
+'luna':dict(a=1.2,b=.8,c=1,d=1.2,e=.9,f=1,g=1.1,l=1.7,h=1.2,i=1.2,j=1.2),
+'planta':dict(a=1.2,b=1,c=1.1,d=1.2,e=1,f=1.1,g=1.1,h=1.1,l=1.6,i=1,j=1.1),
+'rana':dict(a=1.2,b=1.1,c=.9,d=1.1,e=.9,f=1.7,g=1,h=1.1,i=1,l=1.5,j=1),
+'corazon':dict(a=1.2,b=1,c=.9,d=1.1,e=1.1,f=1.2,g=1.3,h=1.1,i=1.7,j=1.2)}
 n1=lambda s:re.sub(r'[^a-z0-9]','',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn'))
 vid=sys.argv[1];d='sherpa-onnx-nemo-fast-conformer-ctc-es-1424/';r=so.OfflineRecognizer.from_nemo_ctc(model=d+'model.onnx',tokens=d+'tokens.txt',num_threads=2)
 os.makedirs('mus/'+vid,exist_ok=True);dur={k:sf.info(f'voces/{vid}/{k}.wav').duration for k,*_ in G[vid]};P=PESO[vid];lib=FINVOZ-.2-sum(dur.values());u=lib/sum(P.values());t=.2;V=np.zeros(N);SUB=[];FR={};print(vid,'silencio medio',round(lib/len(P),2))

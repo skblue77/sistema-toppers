@@ -61,7 +61,7 @@ G={
 # ---- segunda tanda ----
 'recuerdo':[
 ("a","¿Sabías que cada vez que recuerdas algo... lo puedes estar cambiando?","*¿Sabías que*|cada vez que *recuerdas* algo…|lo puedes estar *cambiando?*"),
-("b","Tu memoria no es un video. Es un teléfono descompuesto.","Tu memoria|*no es un video.*|Es un *teléfono|descompuesto.*"),
+("b","Tu memoria no es un video. Es un teléfono descompuesto.","Tu memoria|*no es un video.*|Es un *teléfono*|*descompuesto.*"),
 ("c","Unos científicos pidieron recordar, dónde iba cada dibujo.","Unos científicos|pidieron *recordar*|dónde iba cada *dibujo.*"),
 ("d","Y la siguiente vez, el dibujo no volvía a su lugar.","Y la *siguiente vez,*|el dibujo no volvía|*a su lugar.*"),
 ("e","Se iba... hacia su último error.","Se iba…|hacia su *último error.*"),
@@ -69,7 +69,7 @@ G={
 ("g","Y tú, la recuerdas todas las noches.","Y *tú,*|la recuerdas|*todas las noches.*"),
 ("h","Cada vez más bonita. Cada vez más buena.","Cada vez *más bonita.*|Cada vez *más buena.*"),
 ("i","Le borraste los gritos. Le borraste las mentiras.","Le borraste *los gritos.*|Le borraste *las mentiras.*"),
-("j","No la extrañas a ella.","*No* la extrañas|a *ella.*"),
+("j","No la extrañas, a ella.","*No* la extrañas|a *ella.*"),
 ("k","Extrañas a una... que tú inventaste.","Extrañas a una…|que *tú inventaste.*")],
 'luna':[
 ("a","¿Sabías que la luna... se está alejando de ti?","*¿Sabías que*|la *luna…*|se está *alejando* de ti?"),
@@ -103,7 +103,7 @@ G={
 ("c","En mil ochocientos sesenta y nueve, un científico hizo la prueba.","En *1869,*|un científico|hizo *la prueba.*"),
 ("d","A los veinticinco grados, la rana ya buscaba la salida.","A los *25 grados,*|la rana ya buscaba|*la salida.*"),
 ("e","Solo una se quedó quieta.","Solo *una*|se quedó *quieta.*"),
-("f","La que no tenía cerebro.","La que *no tenía|cerebro.*"),
+("f","La que no tenía cerebro.","La que *no tenía*|*cerebro.*"),
 ("g","Tú también sentiste cuando empezó a quemar.","*Tú* también sentiste|cuando empezó|a *quemar.*"),
 ("h","La primera mentira. El primer desprecio.","La primera *mentira.*|El primer *desprecio.*"),
 ("i","Y dijiste: ya se le va a pasar.","Y dijiste:|*ya se le va a pasar.*"),
