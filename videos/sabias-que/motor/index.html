@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Montserrat;font-weight:800;src:url(fuentes/montserrat-latin-800-normal.woff2)}@font-face{font-family:Montserrat;font-weight:900;src:url(fuentes/montserrat-latin-900-normal.woff2)}@font-face{font-family:LB;src:url(fuentes/libre-baskerville-latin-400-normal.woff2)}@font-face{font-family:NR;src:url(fuentes/new-rocker-latin-400-normal.woff2)}@font-face{font-family:MM;src:url(fuentes/metamorphous-latin-400-normal.woff2)}body{margin:0;background:#000}</style><canvas id="q" width="1080" height="1920"></canvas>
+<script src="base.js"></script><script>const v=new URLSearchParams(location.search).get('v')||'polilla';document.write('<script src="'+v+'.js"><\/script>')</script>
+<script>
+const Q=document.getElementById('q'),K=Q.getContext('2d',{willReadFrequently:true}),AUX=new OffscreenCanvas(1080,1920),KA=AUX.getContext('2d');let RUI;
+async function listo(){await Promise.all(['800 40px Montserrat','900 40px Montserrat','40px LB','40px NR','40px MM'].map(f=>document.fonts.load(f,'AÑ¿')));
+  RUI=new OffscreenCanvas(256,256);const g=RUI.getContext('2d'),d=g.createImageData(256,256);let s=7;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const x=s%256;d.data[i]=d.data[i+1]=d.data[i+2]=x;d.data[i+3]=9}g.putImageData(d,0,0);return true}
+const foto=n=>new Promise((s,r)=>{const i=new Image();i.onload=()=>s(i);i.onerror=()=>r(new Error('falta el cuadro '+n+' del clip'));i.src='clip/'+String(n).padStart(4,'0')+'.jpg'});
+async function cuadro(f,sub=1,tipo='jpeg'){const t=f/30;if(t>=CLIP){c=K;K.resetTransform();clip(t,await foto(nClip(t)));return Q.toDataURL('image/'+tipo,.97)}
+  if(sub>1&&RAP.some(([a,b])=>t>=a&&t<b))sub*=2;K.globalAlpha=1;for(let i=0;i<sub;i++){c=KA;KA.resetTransform();KA.globalAlpha=1;KA.globalCompositeOperation='source-over';escena(t+(sub>1?(i/(sub-1)-.5)*.5/30:0));K.globalAlpha=1/(i+1);K.drawImage(AUX,0,0)}
+  K.globalAlpha=1;c=K;if(typeof RUI!='undefined'&&t<CORTE){K.save();K.fillStyle=K.createPattern(RUI,'repeat');K.translate((f*97)%256-256,(f*57)%256-256);K.globalCompositeOperation='overlay';K.fillRect(0,0,1400,2300);K.restore()}textos(t);return Q.toDataURL('image/'+tipo,.96)}
+</script>

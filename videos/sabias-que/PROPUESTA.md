@@ -22,7 +22,7 @@ Un dato real y raro, contado con dibujos. A mitad del video el dato se le aplica
 - Dura **45.67 s**, igual que el audio del video 1. 1080×1920, 30 cuadros por segundo.
 - La canción se oye desde el segundo 0, debajo de la voz. Al terminar la voz sube a todo volumen.
 - En el audio original "AMOR" cae en 16.9 s, y la historia necesita unos 35 s. Se alarga la parte suave
-  del principio y "AMOR" cae en 35.6 s. Por eso no entra la parte final del audio (desde 27 s).
+  del principio y "AMOR" cae en 34.9 s. Por eso no entra la parte final del audio (desde 28 s).
 - Clip: video 4 desde 16 s (se quita los lentes → fuego), que está alineado con el audio del video 1 y tiene menos compresión.
   Enderezado y recortado para que no se vea la sala. En horizontal, centrado, con la letra encima.
 - Mejoras: un movimiento o cambio cada 2 s como mucho, efectos en cada acción, y en cada video el dibujo
@@ -30,12 +30,12 @@ Un dato real y raro, contado con dibujos. A mitad del video el dato se le aplica
 
 ## Los cinco guiones (borrador)
 
-### 1. LA POLILLA
-¿Sabías que las polillas no aman la luz? Unos científicos las grabaron con cámaras súper lentas y descubrieron
+### 1. LA POLILLA (hecho: ver `LEEME.md`)
+¿Sabías que las polillas… no aman la luz? Unos científicos las grabaron en cámara súper lenta, y descubrieron
 algo triste. Durante millones de años, lo más brillante de la noche fue el cielo. Por eso vuelan dándole la espalda
-a la luz: así saben dónde es arriba. Hasta que aparece un foco. Lo confunden con el cielo… y se quedan dando vueltas,
-sin poder salir. No es amor. Es que perdieron el rumbo. Y tú tampoco la amabas tanto. Estabas a oscuras, ella brilló
-un poquito, y creíste que era tu cielo.
+a la luz: así saben dónde es arriba. Hasta que aparece un foco. Lo confunden con el cielo, y se quedan dando vueltas,
+sin poder salir. No es amor. Es que perdieron el rumbo. Igual que tú, con ella. No la amabas tanto. Estabas a oscuras,
+ella brilló un poquito, y creíste que era tu cielo.
 - Fuente: Fabian y otros, *Nature Communications* 15, 689 (2024). https://pmc.ncbi.nlm.nih.gov/articles/PMC10827719
 - Cuidado: no todas las especies lo hacen (dos volaron normal en el laboratorio).
 
