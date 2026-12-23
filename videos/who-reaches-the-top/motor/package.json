@@ -1,0 +1,8 @@
+{
+ "name": "who-reaches-the-top",
+ "private": true,
+ "type": "commonjs",
+ "dependencies": {
+  "three": "^0.188.0"
+ }
+}
