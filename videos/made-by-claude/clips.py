@@ -39,6 +39,9 @@ for nm,src,fa,fb,sa,sb,cx,z,cy,(co,br,sa2) in T[K::NP]:
         x=(arriba if src==R else corta)(ac/len(ks),cx[0]+(cx[1]-cx[0])*i/n,z,cy);x=x+(x-cv2.GaussianBlur(x,(0,0),2.4))*.85;x=x/255;y=x.mean(2,keepdims=True);x=(y+(x-y)*sa2-.5)*co+.5+br+(co-1)*.12;cv2.imwrite(f'{D}/{fa+i:04d}.jpg',np.clip(x*255,0,255).astype(np.uint8),[1,95])
     print(nm,n,f'x{v*30:.1f}',flush=True)
 
+# el original de Blender pasa a gris un instante al cambiar de vista: se ve como un parpadeo, asi que ese cuadro se tapa con sus vecinos
+if any(c[0]=='blender' for c in T[K::NP]):
+    v=[cv2.imread(f'{D}/{k:04d}.jpg').astype(np.float32) for k in(1186,1188)];cv2.imwrite(f'{D}/1187.jpg',(v[0]*.5+v[1]*.5).astype(np.uint8),[1,95])
 # fotos fijas del rover en Marte (NASA/JPL-Caltech), recortadas en vertical
 if K==0 and(not SOLO or'fotos'in SOLO):
     I=os.path.join(O,'..','img')

@@ -7,7 +7,7 @@
 
 La caja de sonidos (`sonidos.py`) y el banco de grabaciones son los de `../../who-reaches-the-top/audio`; ahí están sus fuentes.
 
-- La canción no se toca: su propia subida de volumen es la que hace fuerte el golpe del segundo 18. La música va de 6 a 15 dB por encima de los efectos (medido en lo que reproduce un celular). En los silencios de la canción los efectos pasan al frente.
+- La canción no se toca: su propia subida de volumen es la que hace fuerte el golpe del segundo 18. La música siempre va por encima de los efectos: casi todo el tiempo de 5 a 15 dB, y de 2 a 4 dB al enviar el mensaje y al exportar (medido en lo que reproduce un celular).
 - Lo que tiene nota usa Do re mi sol la, 17 centésimos arriba: sirve en las dos partes de la canción (Do mayor y Fa mayor).
 - Las burbujas de "pensar" y "exportar" son marimba: con tonos puros sonaban a teléfono ocupado.
 - Volumen final: −14 LUFS, pico −1.5 dB.

@@ -58,7 +58,7 @@ t=E['tres'];golpe(t,-7,125,42,.34,1200,'las franjas de color',-6);whoosh(t+.02,.
 for i in range(18):A(modal([nota(84+(0,2,4,7)[i%4])],[.03],[1],.1,.2,i),t+i/9,-25,(-.4,.4)[i%2],name='gira la estrella' if i==0 else '')
 t=E['tresmedio'];whoosh(t,.36,-10,500,2600,700,.75,1,.2,15);golpe(t,-9,112,40,.28,700,'Claude 3.5');A(pagina(9),t+.02,-15,.1,small=-13);whoosh(t+.75,.7,-20,1500,5200,2500,.5,.7,0,16,'luz que cruza')
 t=E['tressiete'];whoosh(t-.02,.34,-10,400,2400,900,.75,1,-.4,18,'se corre a un lado');golpe(t,-10,120,46,.22,800,'Claude 3.7',-10);pop(t+.02,64,-10,0,.16)
-for i in range(12):madera(t+.12+i*.099,(76,79,81)[i%3],-15,(-.25,0,.25)[i%3],.2,'pensando' if i==0 else '')
+for i in range(12):madera(t+.12+i*.099,(76,79,81)[i%3],-17,(-.25,0,.25)[i%3],.2,'pensando' if i==0 else '')
 # ============ 2025 - 2026 ============
 t=E['cuatro'];golpe(t,-7,120,36,.42,900,'la galaxia',-5);A(brillo(1.9,[(0,60),(.5,25),(1.9,14)],7,PB),t,-21,big=-9);whoosh(t+.04,1.0,-13,1800,700,200,.12,1.2,0,20)
 t=E['opus45'];golpe(t,-8,120,40,.34,900,'la luz azul',-7);campana(t,88,-15,-.2,1.5);campana(t+.02,79,-17,.2,1.5);whoosh(t+.45,1.1,-15,700,3400,1500,.4,.8,.3,22,'cruza el destello')
@@ -69,7 +69,7 @@ t=E['opus56'];golpe(t,-2.5,135,34,.60,1500,'EL GOLPE: Opus 5.6',-3);A(sonic('dru
 t=E['chat'];whoosh(t-.02,.34,-12,700,2600,900,.7,1,.2,29);A(sub(.25,140,60,.02,.07,1.8,.4),t,-12);a,b=X['escribe'];N=26
 for i in range(N):tecla(a+(b-a)*i/N,-11,-.15+.3*((i*7)%5)/5,1.,'escribe: Make an edit about yourself' if i==0 else '')
 clic(X['clic'],-5,.35,'clic en enviar');pop(X['clic']+.03,79,-13,.2,.09);whoosh(X['clic']+.12,.3,-16,600,2200,1200,.5,.8,.1,30)
-for i in range(7):madera(X['piensa']+i*.083,(72,76,79,81,84,79,88)[i],-10,(-.3,.3)[i%2],.3,'piensa' if i==0 else '')
+for i in range(7):madera(X['piensa']+i*.083,(72,76,79,81,84,79,88)[i],-17,(-.3,.3)[i%2],.3,'piensa' if i==0 else '')
 sube(B(31.35),E['marte'],-11,250,4200,'la estrella crece',(48,72))
 # ============ MARTE ============
 t=E['marte'];golpe(t,-5,115,32,.6,900,'Marte',-4);amb(dos(5.4,lambda s:brisa(5.4,s,300,1.1,.6)),t,E['robots'],-7,.05,[(0,.3),(.6,.8),(4.5,.8),(4.7,1.6),(5.3,1.4),(5.333,0)],'viento de Marte');A(CH(1.5,[48,55,60],[(0,0),(.3,1),(1.2,.6),(1.5,0)],4),t,-19)
@@ -126,7 +126,7 @@ for i in range(20):A(modal([nota(72+(0,4,7,12,16)[i%5])*2],[.02],[1],.06,.35,i),
 for q in(P*.5,P,P*1.5-.02):clic(t+q,-12,.2)
 t=E['tramo'];whoosh(t,.34,-11,400,2600,1000,.8,1,-.2,73);A(sub(.25,140,58,.02,.07,1.8,.4),t,-10);clic(t+.56,-7,.1,'agarra el borde del clip');A(ritmo(ROC,1.5)[:n_(.12)],t+.60,-17,.1);pop(t+.88,84,-12,.1,.08,'recorta y encaja');clic(t+.88,-9,.1)
 t=E['exporta'];pop(t,72,-12,0,.1);a,b=X['exp']
-for i in range(15):madera(a+(b-a)*(i/15)**1.1,60+[0,2,4,7,9,12,14,16,19,21,24,26,28,31,33][i],-14,-.4+.055*i,.2,'exportando' if i==0 else '')
+for i in range(15):madera(a+(b-a)*(i/15)**1.1,60+[0,2,4,7,9,12,14,16,19,21,24,26,28,31,33][i],-19,-.4+.055*i,.2,'exportando' if i==0 else '')
 campana(b,91,-11,.1,1.2,'100%');campana(b+.05,96,-14,.2,1.2)
 # ============ EL CIERRE ============
 t=E['logo'];golpe(t,-6.5,122,36,.45,900,'la estrella',-6);whoosh(t+.15,1.1,-12,500,1900,300,.3,1.1,0,76,'da la vuelta');A(CH(2.1,[60,64,67,72],[(0,0),(.4,.8),(1.7,.8),(2.0,0),(2.1,0)],76),t,-20);campana(X['nombre'],84,-13,-.1,1.4,'Claude');campana(X['nombre']+.02,79,-16,.15,1.4)
