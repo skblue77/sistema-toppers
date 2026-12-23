@@ -1,9 +1,10 @@
 # ¿SABÍAS QUE…? — cómo se hizo
 
-Cinco videos: LA POLILLA, LA PALOMA, LAS HORMIGAS, EL PEZ DEL ABISMO y EL NIDO. Cada uno dura 45.67 s, 1080×1920,
-30 cuadros por segundo. Todo con herramientas gratis. Los guiones y las fuentes de cada dato están en `PROPUESTA.md`.
+Diez videos. Primera tanda: LA POLILLA, LA PALOMA, LAS HORMIGAS, EL PEZ DEL ABISMO y EL NIDO. Segunda tanda: EL RECUERDO,
+LA LUNA, LA PLANTA QUE CUENTA, LA RANA y EL CORAZÓN ROTO. Cada uno dura 45.67 s, 1080×1920, 30 cuadros por segundo. Todo con
+herramientas gratis. Los guiones y las fuentes de cada dato están en `PROPUESTA.md` y `PROPUESTA_2.md`.
 
-En los cinco: la voz cuenta el dato y luego lo lleva a "ella" con el mismo dibujo, algo se apaga en 33.3, el clip
+En todos: la voz cuenta el dato y luego lo lleva a "ella" con el mismo dibujo, algo se apaga en 33.3, el clip
 horizontal entra en 33.9 con la letra y AMOR cae en 34.93.
 
 ## LA POLILLA
@@ -68,6 +69,61 @@ horizontal entra en 33.9 con la letra y AMOR cae en 34.93.
 | 25.5–29.5 | Tú le das tu tiempo, tu paz y tu corazón a ella | reloj, paloma, latido |
 | 29.5–33.3 | Le salen alas y se va. Te quedas en el nido vacío mientras se mete el sol | viento, pluma |
 
+## EL RECUERDO
+| Segundo | Qué se ve | Qué se oye además |
+|---|---|---|
+| 0–3.5 | Tocas su foto y cambia | papel, brillo |
+| 3.5–6.9 | No es un video: es un teléfono descompuesto. HOLA, OLA, COLA, BOLA | proyector de verdad, cinta que se rompe, voces en la lata |
+| 6.9–15.9 | El experimento: cada día el dibujo queda más lejos de su lugar. SU ERROR | imán, campanitas, zumbido de "no" |
+| 15.9–20.1 | Copia de la copia: la taza termina siendo un trofeo | fotocopiadora de verdad que se acelera |
+| 20.1–25.4 | Noche 1, 9, 47, 120: cada vez más bonita, más buena | brillos |
+| 25.4–28.9 | Le borras los gritos y las mentiras | gritos, goma sobre papel |
+| 28.9–33.3 | LA DE VERDAD y LA QUE RECUERDAS; la estás dibujando tú | lluvia, lápiz de verdad, interruptor |
+
+## LA LUNA
+| Segundo | Qué se ve | Qué se oye además |
+|---|---|---|
+| 0–5.2 | La luna se va de puntitas; la regla marca 3.8 cm al año | pasitos, grillos, ciudad de noche de verdad |
+| 5.2–9.6 | Lo que te crece la uña en un año; nadie lo nota, solo el gato | la uña que crece, miau |
+| 9.6–18.6 | Los espejos y el láser que va y vuelve en 2.56 segundos | radio del astronauta, láser que sube y baja |
+| 18.6–21.8 | Un día ya no podrá tapar el sol. EN 600 MILLONES DE AÑOS | eclipse, destello |
+| 21.8–28.5 | La luna gira: es ella. Contesta en 1 minuto, 1 hora, 1 día | mensajes que viajan cada vez más lejos |
+| 28.5–33.3 | No se fue de golpe; tú la seguías viendo igual de cerca | pasos, viento, interruptor |
+
+## LA PLANTA QUE CUENTA
+| Segundo | Qué se ve | Qué se oye además |
+|---|---|---|
+| 0–6.2 | La planta con su tablero de TOQUES; huele dulce y la mosca se acerca | pantano y moscas de verdad |
+| 6.2–10.2 | Toque 1: nada. Toque 2: ¡ZAS! | contador, golpe |
+| 10.2–14 | Por dentro quedan huecos: la hormiga se escapa | pasitos, ¡libre! |
+| 14–17 | La mosca se pone guantes y la planta sigue contando | campana y golpes de box de verdad |
+| 17–22 | Toque 5: a comer. REPETICIÓN: cada golpe prendía un botón | campana, cubiertos, casete que rebobina |
+| 22–25.1 | Día 1 a 10; se abre y solo queda la cáscara | ranas de noche de verdad, rechinido |
+| 25.1–33.3 | Tú luchas por ella: mensaje, oportunidad, otra más; te vas borrando y ya viene el siguiente | golpes, contador en 0, interruptor |
+
+## LA RANA
+| Segundo | Qué se ve | Qué se oye además |
+|---|---|---|
+| 0–2.9 | La rana en la olla como en un jacuzzi; se baja los lentes y mira la SALIDA | croar de verdad, burbujas, tarareo |
+| 2.9–6.4 | El cuento: se duerme en la olla. Sello: ¿SEGURO? | páginas, ronquidos, sello |
+| 6.4–14.1 | 1869, la prueba. A los 25 °C salta afuera: ¡SE FUE! | hornilla de gas y resorte de verdad, salpicada |
+| 14.1–18.2 | La otra se queda quieta. Se le abre la tapita: vacío, SE RENTA, un grillo | tapa, eco, cri cri |
+| 18.2–26.7 | Tú en la misma olla; ella gira la perilla. MENTIRA, DESPRECIO; te echas aire con un corazón | agua que hierve, llamaradas |
+| 26.7–30.9 | Amueblas la olla: MI CASITA. La rana, VALIENTE, con su maletita | muebles, medalla |
+| 30.9–33.3 | Ella se va saltando y tú te hundes; se apaga la hornilla | saltos que se alejan, interruptor |
+
+## EL CORAZÓN ROTO
+| Segundo | Qué se ve | Qué se oye además |
+|---|---|---|
+| 0–2.4 | El corazón con curitas en la camilla: ¡CRAC! | latido de verdad, monitor, crujido |
+| 2.4–6.4 | PECHO, AIRE, ¿INFARTO? | latidos cada vez más rápidos, alarma |
+| 6.4–10.1 | La radiografía: agua que corre. NADA TAPADO | agua, campanitas |
+| 10.1–13.8 | La punta se queda sin fuerza y se infla como globo | globo de verdad al revés |
+| 13.8–18.2 | El pulpo entra en su vasija. TAKOTSUBO: la misma forma | cuerdas de Japón, barro, burbujas |
+| 18.2–23.9 | La silla vacía; los que decían "¡qué exagerado!" se callan. Sello: SÍ DUELE | lluvia, sello |
+| 23.9–30.1 | A oscuras con una luciérnaga; semana 1, 2, 3, 4 y vuelve a latir | latido lento, globo que se desinfla |
+| 30.1–33.3 | Ella se va con la vasija, pero está vacía. Queda un corazón latiendo en lo negro | crujido, latido final |
+
 ## Piezas
 - `motor/`: dibujos y animación (Canvas 2D en Chromium). `base.js` y `comun.js` sirven para toda la serie; `<video>.js` son
   las escenas de cada uno y `voz_<video>.js` los tiempos de su voz.
@@ -102,6 +158,20 @@ Voz: Piper, `es_ES-davefx-medium` (CC0), medio tono más grave. Todo lo de abajo
 | q_polluelo | pío pío | TheKingOfGeeks360 826677 (Freesound) |
 | q_alas | alas al despegar | Kinoton 689998 (Freesound) |
 | q_huevo | cascarón | greenlinker 757511 (Freesound) |
+| q_copiadora | fotocopiadora | Mihacappy 832468 (Freesound) |
+| q_proyector | proyector de cine | Oldome 864881 (Freesound) |
+| q_lapiz | lápiz | PanosA 546367 (Freesound) |
+| q_ciudad | ciudad de noche | angsmangotree 393817 (Freesound) |
+| q_moscas | moscas | csaszi 528060 (Freesound) |
+| q_charco | ranas de noche | RealSquink 826445 (Freesound) |
+| q_golpebox, q_golpebox2 | golpes de guante | newagesoup 348245 y 348243 (Freesound) |
+| q_campana | campana de box | Group39 708510 (Freesound) |
+| q_casete | casete que rebobina | Solar01 662965 (Freesound) |
+| q_hornilla | hornilla de gas | C-V 751151 (Freesound) |
+| q_rana | rana | egomassive 536759 (Freesound) |
+| q_boing | resorte | stevielematt 538066 (Freesound) |
+| q_latido | latido | Garuda1982 428874 (Freesound) |
+| q_globo | globo que se desinfla | Ow.ethan.james 765811 (Freesound) |
 | 4-195707-A-13 | grillos | adneonlux 195707 (ESC-50) |
 | 5-193339-A-10, 4-181286-A-10 | lluvia | soundman9826 193339, asbestos bill 181286 (ESC-50) |
 

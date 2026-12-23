@@ -1,9 +1,9 @@
 # ¿SABÍAS QUE…? — segunda tanda (cinco videos más)
 
-**Estado: preparada, sin producir.** Mismo formato que los primeros cinco (ver `PROPUESTA.md` y `LEEME.md`): 45.67 s, 9:16, voz en español,
+**Estado: producida el 23 de diciembre de 2026** (los tiempos finales y los sonidos están en `LEEME.md`). Mismo formato que los primeros cinco (ver `PROPUESTA.md` y `LEEME.md`): 45.67 s, 9:16, voz en español,
 canción de fondo, clip horizontal con la letra al final. Los guiones ya están en `audio/guiones.py`.
 
-Los tiempos salen de medir la voz actual y son aproximados: se fijan al grabar. Todos terminan de hablar antes de 33.1 s.
+Los tiempos salen de medir la voz actual y son aproximados: los finales están en `motor/voz_<video>.js`. Todos terminan de hablar antes de 33.1 s.
 
 Reglas: un cambio en pantalla cada 2 s como mucho, un efecto en cada acción, y el dibujo del dato vuelve en la parte de "ella".
 

@@ -1,7 +1,6 @@
 """Efectos y mezcla de LA RANA.  python rana_efectos.py carpeta_con_musica_y_voz salida"""
 from efectos import *
 def croa(t,g=-10,k=1.,pan=0,nombre=''):A(tomar('q_rana',.10,.50,k,150,9000,.005,.06),t,g,pan,small=-13,name=nombre)
-def ranita(t,d,g,k=1.,pan=0,nombre=''):A(tomar('q_ranita',0,d*k,k,300,9000,.02,.08),t,g,pan,small=-14,name=nombre)
 def hierve(a,b,p,g,k=.7,s=0,nombre=''):   # agua hirviendo: burbujas de verdad, mas graves y encimadas
     n=n_(b-a);y=np.zeros(n);B0=B('q_burbujas')
     for i,(q,v) in enumerate(((k,1.),(k*1.35,.7),(k*.8,.8))):
