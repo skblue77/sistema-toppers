@@ -34,7 +34,7 @@ Un dato real y raro, contado con dibujos. A mitad del video el dato se le aplica
 ¿Sabías que las polillas… no aman la luz? Unos científicos las grabaron en cámara súper lenta, y descubrieron
 algo triste. Durante millones de años, lo más brillante de la noche fue el cielo. Por eso vuelan dándole la espalda
 a la luz: así saben dónde es arriba. Hasta que aparece un foco. Lo confunden con el cielo, y se quedan dando vueltas,
-sin poder salir. No es amor. Es que perdieron el rumbo. Igual que tú, con ella. No la amabas tanto. Estabas a oscuras,
+sin poder salir. No es amor. Es que están perdidas. Igual que tú, con ella. No la amabas tanto. Estabas a oscuras,
 ella brilló un poquito, y creíste que era tu cielo.
 - Fuente: Fabian y otros, *Nature Communications* 15, 689 (2024). https://pmc.ncbi.nlm.nih.gov/articles/PMC10827719
 - Cuidado: no todas las especies lo hacen (dos volaron normal en el laboratorio).

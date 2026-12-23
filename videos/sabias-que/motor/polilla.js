@@ -1,7 +1,8 @@
 // LA POLILLA. Todos los tiempos estan en segundos del video y salen de la voz (audio/palabras).
 const FIN=45.667,CORTE=33.3,CLIP=33.85,AMOR=34.86;
-const SUB=[[.2,.84,'*¿Sabías que*'],[.84,1.48,'las *polillas*'],[1.48,2.42,'*no aman* la luz?'],[2.5,3.46,'Unos *científicos*'],[3.46,4.26,'las grabaron en'],[4.26,5.22,'*cámara súper lenta,*'],[5.3,6.34,'y descubrieron'],[6.34,7.12,'algo *triste.*'],[7.2,8.8,'Durante *millones* de años,'],[8.8,9.68,'lo más *brillante*'],[9.68,10.24,'de la noche'],[10.24,11.02,'fue el *cielo.*'],[11.1,11.98,'Por eso vuelan'],[11.98,13.18,'dándole la *espalda*'],[13.18,13.84,'a la luz:'],[13.9,14.62,'así saben'],[14.62,15.68,'dónde es *arriba.*'],[15.75,16.71,'Hasta que aparece'],[16.71,17.28,'un *foco.*'],[17.35,18.23,'Lo *confunden*'],[18.23,18.74,'con el *cielo…*'],[18.8,19.44,'y se quedan'],[19.44,20.32,'dando *vueltas,*'],[20.32,21.36,'*sin poder* salir.'],[21.45,22.25,'No es *amor.*'],[22.25,23.13,'Es que perdieron'],[23.13,23.88,'el *rumbo.*'],[23.95,24.91,'Igual que *tú,*'],[24.91,25.48,'con *ella.*'],[25.55,27.05,'No la amabas *tanto.*'],[27.15,28.88,'Estabas a *oscuras,*'],[28.95,29.83,'ella *brilló*'],[29.83,31.18,'un *poquito…*'],[31.25,32.21,'y creíste que'],[32.21,33.3,'era *tu cielo.*']].map(([a,b,txt])=>({a,b,txt}));
+const SUB=[[.2,.84,'*¿Sabías que*'],[.84,1.48,'las *polillas*'],[1.48,2.42,'*no aman* la luz?'],[2.5,3.46,'Unos *científicos*'],[3.46,4.26,'las grabaron en'],[4.26,5.22,'*cámara súper lenta,*'],[5.3,6.34,'y descubrieron'],[6.34,7.12,'algo *triste.*'],[7.2,8.8,'Durante *millones* de años,'],[8.8,9.68,'lo más *brillante*'],[9.68,10.24,'de la noche'],[10.24,11.02,'fue el *cielo.*'],[11.1,11.98,'Por eso vuelan'],[11.98,13.18,'dándole la *espalda*'],[13.18,13.84,'a la luz:'],[13.9,14.62,'así saben'],[14.62,15.68,'dónde es *arriba.*'],[15.75,16.71,'Hasta que aparece'],[16.71,17.28,'un *foco.*'],[17.35,18.23,'Lo *confunden*'],[18.23,18.74,'con el *cielo…*'],[18.8,19.44,'y se quedan'],[19.44,20.32,'dando *vueltas,*'],[20.32,21.36,'*sin poder* salir.'],[21.45,22.25,'No es *amor.*'],[22.25,22.95,'Es que están'],[22.95,23.88,'*perdidas.*'],[23.95,24.91,'Igual que *tú,*'],[24.91,25.48,'con *ella.*'],[25.55,27.05,'No la amabas *tanto.*'],[27.15,28.88,'Estabas a *oscuras,*'],[28.95,29.83,'ella *brilló*'],[29.83,31.18,'un *poquito…*'],[31.25,32.21,'y creíste que'],[32.21,33.3,'era *tu cielo.*']].map(([a,b,txt])=>({a,b,txt}));
 const BX=540,BY=790,RO=286;      // el foco y el radio de las vueltas: la misma imagen en el dato y en el giro
+const entero=t=>Math.round(t*30)/30;   // el cuadro exacto: los numeros y las letras no se desenfocan
 // ---------- el jardin ----------
 function jardin(t,{luzF=0,est=1,cx=540,calor=0,tierra=1}={}){
   c.fillStyle=grad(0,-300,0,1340,[[0,'#0d0a33'],[.42,'#231a63'],[.78,'#4a3390'],[1,'#7a4a9c']]);c.fillRect(-W,-H,W*3,H*2.6);
@@ -56,13 +57,13 @@ function e3(t){const u=t-4.05,z=kf(t,[[4.05,1],[5.3,1.1,'l'],[6.3,1.2],[6.62,1.9
   });
   // visor
   const v=1-ss(6.3,6.55,t);c.save();c.globalAlpha=v;[[110,400,1,1],[970,400,-1,1],[110,1290,1,-1],[970,1290,-1,-1]].forEach(([x,y,a,b])=>T(`M${x+110*a},${y} L${x},${y} L${x},${y+110*b}`,'#fff',11,'butt'));O(178,478,15,15,osc(t,1.4)>-.2?'#ff3b46':'rgba(255,59,70,.2)');c.font=MON(44);c.fillStyle='#fff';c.fillText('REC',208,494);
-  c.textAlign='right';c.fillText('0:0'+(1+(u/4|0))+'.'+String(Math.floor(u*24)%100).padStart(2,'0'),902,494);c.restore();
+  c.textAlign='right';c.fillText('0:0'+(1+(u/4|0))+'.'+String(Math.floor(entero(u)*24)%100).padStart(2,'0'),902,494);c.restore();
   pastilla('CÁMARA LENTA',290,pop(4.3,t,.3)*v);c.fillStyle=`rgba(255,255,255,${.95*(1-li(4.05,4.2,t))})`;if(t<4.2)c.fillRect(0,0,W,H)}
 // ---------- 4. millones de años ----------
 const SAURO='M0,0 C-10,-60 20,-110 90,-120 C150,-130 180,-120 214,-160 C246,-204 250,-280 300,-300 C330,-310 360,-296 372,-282 C366,-268 340,-268 322,-262 C300,-240 300,-160 262,-104 C244,-78 236,-60 236,0 L200,0 L196,-46 L150,-44 L148,0 L112,0 L104,-40 L64,-36 L60,0 L26,0 L18,-50 C-30,-40 -90,-6 -160,4 C-110,-40 -60,-80 0,-84Z',
  REX='M0,0 L26,-70 C-20,-80 -80,-60 -150,-70 C-90,-100 -20,-130 40,-140 C70,-200 90,-240 150,-250 C200,-254 214,-226 208,-206 L150,-196 L196,-184 C180,-170 150,-170 132,-160 C126,-120 116,-90 92,-70 L104,-30 L98,0 L124,8 L74,8 L70,-40 L52,-50 L30,0 L52,8Z',
  MAMUT='M0,0 L4,-90 C-10,-160 40,-200 100,-200 C130,-240 190,-246 214,-206 C240,-170 230,-110 250,-60 C258,-36 280,-34 284,-50 C290,-16 246,-6 232,-40 C224,-70 214,-90 200,-96 C196,-60 190,-50 186,0 L146,0 L142,-60 L84,-56 L80,0 L40,0 L34,-50 L38,0Z';
-function e4(t){const u=t-6.98,k=ss(7.35,10.0,t),an=Math.round(kf(t,[[7.35,150],[8.3,72,'l'],[8.85,5,'l'],[9.6,1,'l'],[9.8,0,'l']])),sc=kf(t,[[6.9,-60,'l'],[8.15,330,'l'],[8.85,1330],[9.5,1640,'l'],[10.2,2560],[10.9,2800,'l']]),br=ss(8.8,9.4,t);
+function e4(t){const u=t-6.98,k=ss(7.35,10.0,t),an=Math.round(kf(entero(t),[[7.35,150],[8.3,72,'l'],[8.85,5,'l'],[9.6,1,'l'],[9.8,0,'l']])),sc=kf(t,[[6.9,-60,'l'],[8.15,330,'l'],[8.85,1330],[9.5,1640,'l'],[10.2,2560],[10.9,2800,'l']]),br=ss(8.8,9.4,t);
   CAM(540,960+lp(26,-18,ss(7,10.85,t)),lp(1.04,1.1,ss(6.98,10.85,t)),.012*osc(t,.16),()=>{
     c.fillStyle=grad(0,-100,0,1300,[[0,'#07092c'],[.4,'#1a1a5e'],[.75,'#34418f'],[1,'#5a6fb5']]);c.fillRect(-W,-H,W*3,H*2.6);
     c.save();c.globalCompositeOperation='screen';c.globalAlpha=.30+.40*br;c.translate(470,620);c.rotate(-.62);c.scale(1,.2);c.fillStyle=rad(0,0,1200,[[0,'rgba(190,190,255,.95)'],[.4,'rgba(130,130,240,.45)'],[1,'rgba(80,80,190,0)']]);c.fillRect(-1200,-1200,2400,2400);c.restore();
@@ -108,8 +109,8 @@ function e5(t){
     if(t>17.28&&t<18.95){}
     matas(t)});
   if(on)pastilla('¿EL CIELO?',290,pop(17.9,t,.3)*(1-ss(19.02,19.2,t)),'#0a0e24','#ffd34f');
-  const n=t<19.42?1:Math.round(lp(1,99,Math.pow(li(19.42,20.7,t),1.7)));numero(n>=99?'+99':String(n),n==1?'VUELTA':'VUELTAS','#ffd34f',286,pop(19.22,t,.3)*(1-ss(21.0,21.18,t)),1+.05*Math.max(0,osc(t,6)))}
-// ---------- 8. no es amor: perdieron el rumbo ----------
+  const n=t<19.42?1:Math.round(lp(1,99,Math.pow(li(19.42,20.7,entero(t)),1.7)));numero(n>=99?'+99':String(n),n==1?'VUELTA':'VUELTAS','#ffd34f',286,pop(19.22,t,.3)*(1-ss(21.0,21.18,t)),1+.05*Math.max(0,osc(t,6)))}
+// ---------- 8. no es amor: estan perdidas ----------
 function e8(t){const u=t-21.2,z=lp(1.02,1.14,ss(21.2,23.75,t));CAM(540,940,z,-.02+.05*ss(21.2,23.75,t),()=>{
     jardin(t,{luzF:.55,est:.25});haces(540,-250,14,2100,.12,t,6);luz(540,-150,1100,'255,212,120',.55);
     const x=520+22*osc(t,.45),y=kf(t,[[21.2,900],[22.2,1000],[23.75,1035]]);
@@ -157,7 +158,7 @@ function e11(t){const l=t<LUZT?0:kf(t,[[LUZT,0],[LUZT+.12,1.15,'o'],[LUZT+.35,.9
     if(alza>0){capa(()=>{telefono(540,yT,1.16,t,l);G(540,yT,0,1.16,()=>{dedos(-1);dedos(1)})},()=>{c.fillStyle=`rgba(8,5,30,${.62-.42*Math.min(1,l)})`;c.fillRect(-W,-H,W*3,H*3)});if(l>0)luz(540,yT-20,330,'255,190,190',.75*l)}
   });
   // el mensaje
-  const k=pop(LUZT+.02,t,.32)*(1-ss(30.72,30.95,t));if(k>0)G(540,430,.012*osc(t,.5),k,()=>{c.shadowColor='rgba(255,150,170,.55)';c.shadowBlur=60;RR(-350,-105,700,210,44,'#fffaf0');c.shadowColor='transparent';O(-255,0,64,64,'#e2466a');G(-255,0,0,1,()=>{c.save();c.beginPath();c.arc(0,0,64,0,TAU);c.clip();mini(0,.40);c.restore()});c.textAlign='left';c.font=MON(50,900);c.fillStyle='#17122b';c.fillText('Ella',-160,-22);c.font=MON(56);c.fillStyle='#d01c37';const m='hola, ¿estás?';c.fillText(m.slice(0,Math.ceil(m.length*li(LUZT+.1,LUZT+.75,t))),-160,52);O(300,-62,17,17,'#ff3b56')});
+  const k=pop(LUZT+.02,t,.32)*(1-ss(30.72,30.95,t));if(k>0)G(540,430,.012*osc(t,.5),k,()=>{c.shadowColor='rgba(255,150,170,.55)';c.shadowBlur=60;RR(-350,-105,700,210,44,'#fffaf0');c.shadowColor='transparent';O(-255,0,64,64,'#e2466a');G(-255,0,0,1,()=>{c.save();c.beginPath();c.arc(0,0,64,0,TAU);c.clip();mini(0,.40);c.restore()});c.textAlign='left';c.font=MON(50,900);c.fillStyle='#17122b';c.fillText('Ella',-160,-22);c.font=MON(56);c.fillStyle='#d01c37';const m='hola, ¿estás?';c.fillText(m.slice(0,Math.ceil(m.length*li(LUZT+.1,LUZT+.75,entero(t)))),-160,52);O(300,-62,17,17,'#ff3b56')});
   if(t<27.2){c.fillStyle=`rgba(4,2,16,${1-ss(26.95,27.2,t)})`;c.fillRect(0,0,W,H)}
 }
 // ---------- 13. creiste que era tu cielo ----------
@@ -194,6 +195,7 @@ const ESC=[[0,2.32,e1],[2.32,4.05,e2],[4.05,6.98,e3],[6.98,T5,e4],[T5,21.2,e5],[
 function negro(t){c.fillStyle='#000';c.fillRect(0,0,W,H);const k=Math.exp(-(t-CORTE)*11);if(k>.02){c.globalAlpha=k;luz(540,588,190,'255,120,50',.9);T('M505,560 L525,600 L540,574 L555,600 L575,560','#ffb070',7);c.globalAlpha=1}}
 const RAP=[[2.17,2.55],[3.6,4.05],[6.3,6.66],[6.83,7.2],[13.3,13.7],[16.1,16.6],[23.6,23.95],[25.2,25.6],[31,31.95]];   // tramos rapidos: doble de muestras en el desenfoque
 const BARR=[[2.32,1],[6.98,1],[25.35,0]]; // cortes con barrido de camara
-function escena(t){if(t>=CORTE){negro(t);return}const e=ESC.find(q=>t>=q[0]&&t<q[1]);let dx=0;for(const [z,s] of BARR)if(s){if(t<z&&t>z-.13)dx=-W*.55*Math.pow((t-z+.13)/.13,3);if(t>=z&&t<z+.2)dx=W*.5*Math.pow(1-(t-z)/.2,3)}
+let TF=null;   // tiempo del cuadro: decide la escena, para que el desenfoque nunca mezcle dos escenas en un corte
+function escena(t){const f=TF==null?t:TF;if(f>=CORTE-1e-6){negro(Math.max(t,CORTE));return}const e=ESC.find(q=>f>=q[0]-1e-6&&f<q[1]-1e-6);t=clamp(t,e[0],e[1]-1e-4);let dx=0;for(const [z,s] of BARR)if(s){if(t<z&&t>z-.13)dx=-W*.55*Math.pow((t-z+.13)/.13,3);if(t>=z&&t<z+.2)dx=W*.5*Math.pow(1-(t-z)/.2,3)}
   if(dx){todo('#120c30')}c.save();if(dx)c.translate(dx,0);e[2](t);if(dx){c.restore();c.save()}c.restore()}
 function textos(t){const s=SUB.find(q=>t>=q.a&&t<q.b);if(s&&t<CORTE)subtitulo(s,t)}
