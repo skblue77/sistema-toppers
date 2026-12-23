@@ -274,7 +274,7 @@ for i,k in enumerate(np.flatnonzero(np.diff(np.floor((xd/1.02+.15)*2))>0)):q=CI+
 for i,q in enumerate(np.arange(CI+.75,T-.9,.585)):paso(q,P_monte,-23-1.2*max(0,q-CI-3.2),-.25,1.1,-12,small=-16)
 for i,k in enumerate(range(1,11)):q=CI+k*np.pi/6.2;A(ritmo(BAN,1.1+.1*(k%2))[:n_(.3)],q,-19-1.2*max(0,q-CI-3.2),-.2)
 risa(CI+1.35,.98,2.0,-11,0,1.02,'se rie otra vez')
-FI=F(17);golpe(FI,-12,100,48,.45,500,'SO YOU WOULD NEVER GIVE UP',-12);AR(coro(2.2,[57,64,69,76],[(0,.2),(.5,1),(1.4,.7),(2.2,0)],37),FI,-21,big=-8);campanita(FI+.12,81,-16,.1,2.0);campanita(FI+.12,88,-19,-.1,2.2)
+golpe(float(gui(PB(53))),-7,110,33,.6,700,'ultimo golpe de la cancion',-7);FI=F(17);golpe(FI,-12,100,48,.45,500,'SO YOU WOULD NEVER GIVE UP',-12);AR(coro(2.2,[57,64,69,76],[(0,.2),(.5,1),(1.4,.7),(2.2,0)],37),FI,-21,big=-8);campanita(FI+.12,81,-16,.1,2.0);campanita(FI+.12,88,-19,-.1,2.2)
 # ============ MEZCLA ============
 if __name__=='__main__':
     MD,CD,out=sys.argv[1:4];os.makedirs(out,exist_ok=True);N=M.N;tm=np.arange(N)/SR

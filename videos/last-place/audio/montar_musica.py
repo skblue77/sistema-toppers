@@ -39,7 +39,7 @@ s=corta(x,35,38);y=filtro(s,[(0,1300),(1.2,1500),(1.75,8000)]);pon(.42*s+.60*y,V
 pon(corta(x,38,44),V(34))
 s=corta(x,44,47.2,C,.5);m=corta(PI['other']+PI['vocals'],44,47.2,C,.5);d=len(s)/SR;w=np.interp(np.arange(len(s))/SR,[0,.45,1.1],[1,.35,0])[:,None];pon(s*w+filtro(m,[(0,4000),(d,900)])*(1-w)*cur(len(s),[(0,3),(d,-4)]),V(40))   # la foto se vuelve dibujo: el ritmo se disuelve y queda la melodia
 s=corta(x,-1,0,.02,.002);pon(s,V(48),-1,.02)
-s=x[n_(G(60)-.004-C):].copy();s[:n_(C)]*=np.sin(np.linspace(0,np.pi/2,n_(C)))[:,None];s[-n_(.5):]*=np.cos(np.linspace(0,np.pi/2,n_(.5)))[:,None];pon(s,V(49))   # SO YOU WOULD NEVER GIVE UP: ultimo compas, micro-silencio y golpe final de la cancion
+s=x[n_(G(60)-.004-C):].copy();s[:n_(C)]*=np.sin(np.linspace(0,np.pi/2,n_(C)))[:,None];s[-n_(.5):]*=np.cos(np.linspace(0,np.pi/2,n_(.5)))[:,None];j=4*B+C;s=filtro(s,[(0,16000),(j+.05,16000),(j+.16,240),(9,240)])*cur(len(s),[(0,0),(j-.03,0),(j-.004,5),(9,5)]);pon(s,V(49))   # del golpe final queda solo el grave: el acorde lo pone la orquesta, en mayor. SO YOU WOULD NEVER GIVE UP: ultimo compas, micro-silencio y golpe final de la cancion
 # que se oiga en el celular: el bajo de esta cancion vive por debajo de 60 Hz y ahi un telefono no llega. se le suman sus propios armonicos, y un poco de brillo
 out[n_(V(0)-.012):n_(V(40))]*=db(.8)      # la vuelta pega mas que la salida
 b=filt(out,32,150,2);e=np.sqrt(media((b**2).mean(1),.03))[:,None]+1e-4;arm=filt(np.tanh(2.6*b/(e*1.41+.012))*e,170,1100,2)
