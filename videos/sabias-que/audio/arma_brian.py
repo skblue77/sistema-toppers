@@ -43,24 +43,25 @@ for i in range(1,len(W)):
     if FW[i]!=FW[i-1]:h=max(huecos(T[i-1]+.05,T[i]+.25,.02),key=lambda z:z[1]-z[0]);cor.append(h)
 fin=(len(hab)-np.argmax(hab[::-1]))*dt;V=np.zeros(N);SUB=[];FR={};KS=[f[0] for f in g]
 def trozos(i):
-    a=cor[i] if i==0 else cor[i][1]-.03;b=cor[i+1][0]+.05 if i+1<len(g) else fin+.05;tr=[];q=a
-    for h0,h1 in huecos(a+.1,b-.1,.11):tr.append((q,h0+.04));q=h1-.03
+    a=cor[i] if i==0 else cor[i][1]-.03;b=min(cor[i+1][0]+.10,(cor[i+1][0]+cor[i+1][1])/2) if i+1<len(g) else fin+.10;tr=[];q=a
+    for h0,h1 in huecos(a+.1,b-.1,.20):tr.append((q,h0+.04));q=h1-.03
     return tr+[(q,b)]
 # una sola velocidad para todo el guion: la minima que deja respirar entre frases
 TR=[trozos(i) for i in range(len(g))];lon=[sum(z[1]-z[0] for z in t) for t in TR];HI=[[min(float(os.environ.get("DENTRO",.30)),max(.12,t[m][0]-t[m-1][1]+.04)) for m in range(1,len(t))] for t in TR];TOT=FINVOZ-.2
 AIRE=float(os.environ.get('AIRE',.30));te=1.
 while TOT-sum(lon)/te-sum(map(sum,HI))/te<AIRE*(len(g)-1) and te<1.6:te+=.005
 te=te if te>1.01 else 1.;libre=TOT-sum(lon)/te-sum(map(sum,HI))/te
-gv=[TI[KS[i+1]][0]-TI[k][1] for i,k in enumerate(KS[:-1])];pe=np.array([.35+z for z in gv]);gv=libre*pe/pe.sum();t0=.2;ANC=[(0,0)];GL=np.sqrt(np.mean(np.concatenate([x[int(a*SR):int(b*SR)] for t in TR for a,b in t])**2))
+if os.environ.get('SOLO'):print('frases',{k:round(l+sum(h),2) for k,l,h in zip(KS,lon,HI)},'total',round(sum(lon)+sum(map(sum,HI)),1));print(vid,'velocidad necesaria',round(te,3));sys.exit()
+gv=[TI[KS[i+1]][0]-TI[k][1] for i,k in enumerate(KS[:-1])];pe=np.array([.35+z for z in gv]);gv=libre*pe/pe.sum();XS=x
+if te>1:   # se estira la toma entera de una vez con el motor fino de Rubber Band 3
+    subprocess.run(['rubberband','-q','-3',f'-T{te:.4f}',o+'/toma.wav',o+'/toma_t.wav'],check=True);XS,_=sf.read(o+'/toma_t.wav')
+t0=.2;ANC=[(0,0)];GL=np.sqrt(np.mean(np.concatenate([x[int(a*SR):int(b*SR)] for t in TR for a,b in t])**2))
 for i,(k,tx,su) in enumerate(g):
     tr=TR[i];pos=[t0]
     for m in range(1,len(tr)):pos.append(pos[-1]+(tr[m-1][1]-tr[m-1][0]+HI[i][m-1])/te)
     dur=[(z[1]-z[0])/te for z in tr];y=[]
-    for (q0,q1),z in zip(tr,pos):
-        u=x[int(q0*SR):int(q1*SR)].copy();f=min(240,len(u)//4);u[:f]*=np.linspace(0,1,f);u[-f*4:]*=np.linspace(1,0,f*4)
-        if te>1:sf.write(o+'/q.wav',u,SR);subprocess.run(['ffmpeg','-v','error','-y','-i',o+'/q.wav','-af',f'rubberband=tempo={te:.4f}:pitchq=quality:transients=smooth:window=short',o+'/q2.wav'],check=True);u,_=sf.read(o+'/q2.wav')
-        y.append((u,z))
-    rm=np.sqrt(np.mean(np.concatenate([u for u,_ in y])**2));gan=.08/GL*(GL/rm)**.85*REF.get((vid,k),1)
+    for (q0,q1),z in zip(tr,pos):u=XS[int(q0/te*SR):int(q1/te*SR)].copy();f=min(240,len(u)//4);u[:f]*=np.linspace(0,1,f);u[-f*8:]*=np.cos(np.linspace(0,np.pi/2,len(u[-f*8:])));y.append((u,z))
+    rm=np.sqrt(np.mean(np.concatenate([u for u,_ in y])**2));gan=.08/GL*(GL/rm)**.7*REF.get((vid,k),1)
     for u,z in y:j=int(z*SR);V[j:j+len(u)]+=u[:N-j]*gan
     def mapa(t):m=max(q for q in range(len(tr)) if q==0 or t>=tr[q][0]-.06);return pos[m]+max(0,t-tr[m][0])/te
     fi=float(pos[-1]+dur[-1]-.05);FR[k]=[round(float(t0),2),round(fi,2)];ref=[];idx=[q for q in range(len(W)) if FW[q]==i];tt=[t for t,_ in TI[k][2]];vi=PED.get(k,tt);assert len(vi)==su.count('|')+1
@@ -87,5 +88,5 @@ fr=sorted(FR.values())
 for i,s_ in enumerate(SUB):
     nx=SUB[i+1][0] if i+1<len(SUB) else 33.3;f=next(b for a,b in fr[::-1] if a-.01<=s_[0]);s_.insert(1,round(min(nx,max(f+.32,s_[0]+.5)),2))
 sf.write(o+'/voz_seca.wav',V,SR,subtype='FLOAT')
-subprocess.run(['ffmpeg','-v','error','-y','-i',o+'/voz_seca.wav','-af','highpass=f=65,equalizer=f=300:t=q:w=1:g=-3,equalizer=f=2800:t=q:w=.8:g=4.5,highshelf=f=7500:g=2.5,deesser=i=0.3,acompressor=threshold=-24dB:ratio=3.2:attack=6:release=140:makeup=4','-c:a','pcm_f32le',o+'/voz.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',o+'/voz_seca.wav','-af','highpass=f=55,acompressor=threshold=-20dB:ratio=1.7:attack=15:release=220:knee=6:makeup=1.5','-c:a','pcm_f32le',o+'/voz.wav'],check=True)
 open(AQ+f'/../motor/voz_{vid}.js','w').write('// lo escribe audio/arma_brian.py\nconst SUB='+json.dumps(SUB,ensure_ascii=False)+'.map(([a,b,txt])=>({a,b,txt}));\nconst FR='+json.dumps(FR)+';\n// reloj: [hora del video, hora con que se dibujo la escena]\nconst MAPA='+json.dumps(MAPA)+';\n')

@@ -143,6 +143,11 @@ Todos los videos de esta serie llevan la voz "Brian - Warm, Smooth, Confident" d
    Las escenas siguen escritas con los tiempos de antes (los de las tablas de arriba); `tiempos.json` los guarda.
 4. `musica_serie.py` alarga la canción sin volver a la introducción.
 
+Para que Brian suene como su muestra: la voz casi no se procesa (un corte de graves y un compresor suave; nada de
+ecualizador, de-esser ni compresión fuerte), se estira la toma entera de una vez con Rubber Band 3 (`apt-get install
+rubberband-cli`) y, para que se entienda, se baja la música mientras habla (`efectos.py`). Los guiones de más de unos 32 s
+hablados obligan a acelerarla: conviene escribirlos más cortos.
+
 ## Voz y sonidos
 Voz: Brian, de ElevenLabs. Todo lo de abajo es CC0, revisado el 23 de diciembre de 2026.
 

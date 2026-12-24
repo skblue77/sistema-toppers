@@ -32,11 +32,12 @@ def mezclar():   # python <video>_efectos.py carpeta_con_musica_y_voz salida
     D,out=sys.argv[1:3];os.makedirs(out,exist_ok=True);N=M.N;t=np.arange(N)/SR;E=lambda k,d:float(os.environ.get(k,d))
     def lee(f):
         x,sr=sf.read(D+'/'+f,always_2d=True);x=resample_poly(x,147,160,axis=0) if sr==48000 else x;x=np.repeat(x,2,1) if x.shape[1]==1 else x;return np.pad(x,((0,max(0,N-len(x))),(0,0)))[:N]
-    voz=lee('voz.wav')*db(E('VOZ',-2.5));mus=lee('musica.wav')*db(E('MUS',-7.0));fx=filt(M.out(),35)*db(E('EFX',.8))
+    voz=lee('voz.wav')*db(E('VOZ',1.0));mus=lee('musica.wav')*db(E('MUS',-8.5));fx=filt(M.out(),35)*db(E('EFX',.8))
     e=np.sqrt(media((voz**2).mean(1),.05));h=np.clip(e/.03,0,1);from scipy.ndimage import maximum_filter1d,uniform_filter1d
     q=h[::441];q=maximum_filter1d(q,31);q=uniform_filter1d(q,21);h=np.interp(np.arange(N),np.arange(len(q))*441,q)     # la musica baja cuando habla y vuelve sola en las pausas
-    SUBE=E('SUBE',5);mus*=db(np.interp(t,[0,.1,33.3,33.9,34.8,34.92,45.0,45.62,45.667],[SUBE,SUBE,SUBE,SUBE+2,SUBE+5,E('CLIP',11),E('CLIP',11),E('CLIP',11)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
-    fx*=db(-E('BAJA',3)*h)[:,None]
+    SUBE=E('SUBE',6);mus*=db(np.interp(t,[0,.1,33.3,33.9,34.8,34.92,45.0,45.62,45.667],[SUBE,SUBE,SUBE,SUBE+2,SUBE+5,E('CLIP',12.5),E('CLIP',12.5),E('CLIP',12.5)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
+    fx*=db(-E('BAJA',4.5)*h)[:,None]
+    hu=(h*E('HUECO',.55))[:,None];mus-=filt(mus,900,5500)*hu;fx-=filt(fx,900,5500)*hu*.6      # en vez de forzar la voz, se le abre sitio donde se entienden las palabras
     sf.write(out+'/p_voz.wav',voz,SR,subtype='FLOAT');sf.write(out+'/p_mus.wav',mus,SR,subtype='FLOAT');sf.write(out+'/p_fx.wav',fx,SR,subtype='FLOAT')
     g=db(E('GAN',.1));sf.write(out+'/mezcla.wav',limitar((voz+mus+fx)*g),SR,subtype='PCM_24')
     y=(voz+fx)*g*db(2);y[n_(FIN-.05):]*=np.linspace(1,0,N-n_(FIN-.05))[:,None];sf.write(out+'/sin_cancion.wav',limitar(y),SR,subtype='PCM_24')
