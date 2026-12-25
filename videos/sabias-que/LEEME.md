@@ -186,6 +186,14 @@ Voz: Brian, de ElevenLabs. Todo lo de abajo es CC0, revisado el 23 de diciembre 
 | q_cohete, q_cohete2 | cohete que despega | gracenew 857959, craigsmith 675773 (Freesound) |
 | q_control | sala de control | Qvantor 883847 (Freesound) |
 | q_quindar | señal de radio | Qvantor 883521 (Freesound) |
+| q_grillos | grillos de noche | deleted_user_7146007 383275 (Freesound) |
+| q_pagina | hoja que pasa | sunflora 665083 (Freesound) |
+| q_domino | dominó que cae | CreationsByJacobFilms 439454 (Freesound) |
+| q_concha | conchas que chocan (cáscara de coco) | loganzsound 879308 (Freesound) |
+| q_olas | olas | davidgtr1 581487 (Freesound) |
+| q_monedas | monedas en una máquina | ToniTobe 233288 (Freesound) |
+| q_zumbido | chispa eléctrica | NachtmahrTV 556717 (Freesound) |
+| q_escaner | lector de tienda | kalisemorrison 202530 (Freesound) |
 | 4-195707-A-13 | grillos | adneonlux 195707 (ESC-50) |
 | 5-193339-A-10, 4-181286-A-10 | lluvia | soundman9826 193339, asbestos bill 181286 (ESC-50) |
 
