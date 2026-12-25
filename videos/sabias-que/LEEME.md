@@ -183,6 +183,9 @@ Voz: Brian, de ElevenLabs. Todo lo de abajo es CC0, revisado el 23 de diciembre 
 | q_boing | resorte | stevielematt 538066 (Freesound) |
 | q_latido | latido | Garuda1982 428874 (Freesound) |
 | q_globo | globo que se desinfla | Ow.ethan.james 765811 (Freesound) |
+| q_cohete, q_cohete2 | cohete que despega | gracenew 857959, craigsmith 675773 (Freesound) |
+| q_control | sala de control | Qvantor 883847 (Freesound) |
+| q_quindar | señal de radio | Qvantor 883521 (Freesound) |
 | 4-195707-A-13 | grillos | adneonlux 195707 (ESC-50) |
 | 5-193339-A-10, 4-181286-A-10 | lluvia | soundman9826 193339, asbestos bill 181286 (ESC-50) |
 

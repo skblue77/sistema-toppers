@@ -3,7 +3,8 @@ con pausas naturales, hace el reloj MAPA que lleva los dibujos y efectos (clavad
 import soundfile as sf,numpy as np,subprocess,json,sys,re,unicodedata,difflib,os,sherpa_onnx as so
 from scipy.signal import resample_poly
 from guiones import G
-AQ=os.path.dirname(os.path.abspath(__file__));SR=48000;N=int(45.667*SR);FINVOZ=33.1;vid=sys.argv[1];g=G[vid];TI=json.load(open(AQ+'/tiempos.json'))[vid];PED=json.load(open(AQ+'/pedidos.json')).get(vid,{}) if os.path.exists(AQ+'/pedidos.json') else {}
+AQ=os.path.dirname(os.path.abspath(__file__));SR=48000;N=int(45.667*SR);FINVOZ=33.1;vid=sys.argv[1];g=G[vid];TI=json.load(open(AQ+'/tiempos.json')).get(vid);NUEVO=TI is None   # los de la tercera tanda no tienen tiempos viejos: sus escenas se escriben con los de la voz
+PED=json.load(open(AQ+'/pedidos.json')).get(vid,{}) if os.path.exists(AQ+'/pedidos.json') else {}
 NUM={'365':'trescientos sesenta y cinco','1869':'mil ochocientos sesenta y nueve','1977':'mil novecientos setenta y siete','62':'sesenta y dos','*4 c':'*cuatro c','*25 ':'*veinticinco '}   # como se escribe -> como se dice
 REF={('nido','i'):2.0,('nido','v'):1.15,('planta','h'):1.2,('planta','g'):1.15}   # frases que Brian dijo muy bajito
 n1=lambda s:re.sub(r'[^a-z0-9]','',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn'))
@@ -52,7 +53,7 @@ AIRE=float(os.environ.get('AIRE',.30));te=1.
 while TOT-sum(lon)/te-sum(map(sum,HI))/te<AIRE*(len(g)-1) and te<1.6:te+=.005
 te=te if te>1.01 else 1.;libre=TOT-sum(lon)/te-sum(map(sum,HI))/te
 if os.environ.get('SOLO'):print('frases',{k:round(l+sum(h),2) for k,l,h in zip(KS,lon,HI)},'total',round(sum(lon)+sum(map(sum,HI)),1));print(vid,'velocidad necesaria',round(te,3));sys.exit()
-gv=[TI[KS[i+1]][0]-TI[k][1] for i,k in enumerate(KS[:-1])];pe=np.array([.35+z for z in gv]);gv=libre*pe/pe.sum();XS=x
+gv=[0.]*(len(KS)-1) if NUEVO else [TI[KS[i+1]][0]-TI[k][1] for i,k in enumerate(KS[:-1])];pe=np.array([.35+z for z in gv]);gv=libre*pe/pe.sum();XS=x
 if te>1:   # se estira la toma entera de una vez con el motor fino de Rubber Band 3
     subprocess.run(['rubberband','-q','-3',f'-T{te:.4f}',o+'/toma.wav',o+'/toma_t.wav'],check=True);XS,_=sf.read(o+'/toma_t.wav')
 t0=.2;ANC=[(0,0)];GL=np.sqrt(np.mean(np.concatenate([x[int(a*SR):int(b*SR)] for t in TR for a,b in t])**2))
@@ -64,11 +65,12 @@ for i,(k,tx,su) in enumerate(g):
     rm=np.sqrt(np.mean(np.concatenate([u for u,_ in y])**2));gan=.08/GL*(GL/rm)**.7*REF.get((vid,k),1)
     for u,z in y:j=int(z*SR);V[j:j+len(u)]+=u[:N-j]*gan
     def mapa(t):m=max(q for q in range(len(tr)) if q==0 or t>=tr[q][0]-.06);return pos[m]+max(0,t-tr[m][0])/te
-    fi=float(pos[-1]+dur[-1]-.05);FR[k]=[round(float(t0),2),round(fi,2)];ref=[];idx=[q for q in range(len(W)) if FW[q]==i];tt=[t for t,_ in TI[k][2]];vi=PED.get(k,tt);assert len(vi)==su.count('|')+1
+    fi=float(pos[-1]+dur[-1]-.05);FR[k]=[round(float(t0),2),round(fi,2)];ref=[];idx=[q for q in range(len(W)) if FW[q]==i];vi=[None]*(su.count('|')+1) if NUEVO else PED.get(k,[t for t,_ in TI[k][2]]);assert len(vi)==su.count('|')+1
     for c,txt in enumerate(su.split('|')):
         z=mapa(T[next(q for q in idx if CW[q]==c)]) if c else t0;SUB.append([round(max(t0,z-(.04 if c else 0)),2),txt]);ref.append((txt.replace('*',''),round(z,2)))
         if vi[c] is not None:ANC.append((z,vi[c]))
-    ANC.append((fi,TI[k][1]));print(f'{k} {FR[k]} antes {TI[k][:2]}  '+' | '.join(f'{a} @{b}' for a,b in ref));t0+=sum(dur)+sum(HI[i])/te+(gv[i] if i<len(gv) else 0)
+    if not NUEVO:ANC.append((fi,TI[k][1]))
+    print(f'{k} {FR[k]}  '+' | '.join(f'{a} @{b}' for a,b in ref));t0+=sum(dur)+sum(HI[i])/te+(gv[i] if i<len(gv) else 0)
 # reloj de los dibujos y efectos: hora nueva -> hora vieja, sin saltos ni frenazos
 from scipy.interpolate import PchipInterpolator
 L=[(0,0)]
@@ -83,10 +85,10 @@ while q<len(L)-1:   # saca los puntos que harian correr o frenar mucho la imagen
     else:q+=1
 P_=PchipInterpolator(*zip(*L));ts=np.arange(0,33.2,.05);MAPA=[[round(float(a),3),round(float(P_(a)),4)] for a in ts];MAPA.append([60.,60.]);pend=np.diff([b for _,b in MAPA[:-1]])/.05
 er=[abs(float(P_(a))-b) for a,b in ANC[1:] if a<32.6]
-print(f'velocidad x{te:.3f}, pausa media {libre/(len(g)-1):.2f}; reloj x{pend.min():.2f} a x{pend.max():.2f}; dibujo-voz: peor {max(er):.2f}, medio {np.mean(er):.2f}')
+print(f'velocidad x{te:.3f}, pausa media {libre/(len(g)-1):.2f}'+('' if NUEVO else f'; reloj x{pend.min():.2f} a x{pend.max():.2f}; dibujo-voz: peor {max(er):.2f}, medio {np.mean(er):.2f}'))
 fr=sorted(FR.values())
 for i,s_ in enumerate(SUB):
     nx=SUB[i+1][0] if i+1<len(SUB) else 33.3;f=next(b for a,b in fr[::-1] if a-.01<=s_[0]);s_.insert(1,round(min(nx,max(f+.32,s_[0]+.5)),2))
 sf.write(o+'/voz_seca.wav',V,SR,subtype='FLOAT')
 subprocess.run(['ffmpeg','-v','error','-y','-i',o+'/voz_seca.wav','-af','highpass=f=55,acompressor=threshold=-20dB:ratio=1.7:attack=15:release=220:knee=6:makeup=1.5','-c:a','pcm_f32le',o+'/voz.wav'],check=True)
-open(AQ+f'/../motor/voz_{vid}.js','w').write('// lo escribe audio/arma_brian.py\nconst SUB='+json.dumps(SUB,ensure_ascii=False)+'.map(([a,b,txt])=>({a,b,txt}));\nconst FR='+json.dumps(FR)+';\n// reloj: [hora del video, hora con que se dibujo la escena]\nconst MAPA='+json.dumps(MAPA)+';\n')
+open(AQ+f'/../motor/voz_{vid}.js','w').write('// lo escribe audio/arma_brian.py\nconst SUB='+json.dumps(SUB,ensure_ascii=False)+'.map(([a,b,txt])=>({a,b,txt}));\nconst FR='+json.dumps(FR)+';\n'+('' if NUEVO else '// reloj: [hora del video, hora con que se dibujo la escena]\nconst MAPA='+json.dumps(MAPA)+';\n'))
