@@ -4,7 +4,7 @@ import soundfile as sf,numpy as np,subprocess,json,sys,re,unicodedata,difflib,os
 from scipy.signal import resample_poly
 from guiones import G
 AQ=os.path.dirname(os.path.abspath(__file__));SR=48000;N=int(45.667*SR);FINVOZ=33.1;vid=sys.argv[1];g=G[vid];TI=json.load(open(AQ+'/tiempos.json'))[vid];PED=json.load(open(AQ+'/pedidos.json')).get(vid,{}) if os.path.exists(AQ+'/pedidos.json') else {}
-NUM={'365':'trescientos sesenta y cinco','1869':'mil ochocientos sesenta y nueve','*4 c':'*cuatro c','*25 ':'*veinticinco '}   # como se escribe -> como se dice
+NUM={'365':'trescientos sesenta y cinco','1869':'mil ochocientos sesenta y nueve','1977':'mil novecientos setenta y siete','62':'sesenta y dos','*4 c':'*cuatro c','*25 ':'*veinticinco '}   # como se escribe -> como se dice
 REF={('nido','i'):2.0,('nido','v'):1.15,('planta','h'):1.2,('planta','g'):1.15}   # frases que Brian dijo muy bajito
 n1=lambda s:re.sub(r'[^a-z0-9]','',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn'))
 o=f'mus/{vid}';os.makedirs(o,exist_ok=True);subprocess.run(['ffmpeg','-v','error','-y','-i',f'brian/{vid}.mp3','-ac','1','-ar',str(SR),o+'/toma.wav'],check=True);x,_=sf.read(o+'/toma.wav')

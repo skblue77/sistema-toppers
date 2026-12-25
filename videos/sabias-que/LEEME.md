@@ -2,7 +2,7 @@
 
 Diez videos. Primera tanda: LA POLILLA, LA PALOMA, LAS HORMIGAS, EL PEZ DEL ABISMO y EL NIDO. Segunda tanda: EL RECUERDO,
 LA LUNA, LA PLANTA QUE CUENTA, LA RANA y EL CORAZÓN ROTO. Cada uno dura 45.67 s, 1080×1920, 30 cuadros por segundo. Todo con
-herramientas gratis. Los guiones y las fuentes de cada dato están en `PROPUESTA.md` y `PROPUESTA_2.md`.
+herramientas gratis. Los guiones y las fuentes de cada dato están en `PROPUESTA.md` y `PROPUESTA_2.md`; una tercera tanda de diez, sin producir, está en `PROPUESTA_3.md`.
 
 En todos: la voz cuenta el dato y luego lo lleva a "ella" con el mismo dibujo, algo se apaga en 33.3, el clip
 horizontal entra en 33.9 con la letra y AMOR cae en 34.93.
