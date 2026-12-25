@@ -1,8 +1,12 @@
 # ¿SABÍAS QUE…? — cómo se hizo
 
-Diez videos. Primera tanda: LA POLILLA, LA PALOMA, LAS HORMIGAS, EL PEZ DEL ABISMO y EL NIDO. Segunda tanda: EL RECUERDO,
+Veinte videos. Primera tanda: LA POLILLA, LA PALOMA, LAS HORMIGAS, EL PEZ DEL ABISMO y EL NIDO. Segunda tanda: EL RECUERDO,
 LA LUNA, LA PLANTA QUE CUENTA, LA RANA y EL CORAZÓN ROTO. Cada uno dura 45.67 s, 1080×1920, 30 cuadros por segundo. Todo con
-herramientas gratis. Los guiones y las fuentes de cada dato están en `PROPUESTA.md` y `PROPUESTA_2.md`; una tercera tanda de diez, sin producir, está en `PROPUESTA_3.md`.
+herramientas gratis. Los guiones y las fuentes de cada dato están en `PROPUESTA.md` y `PROPUESTA_2.md`; los de la tercera, en `PROPUESTA_3.md`.
+Tercera tanda: LA VOYAGER, LA LUCIÉRNAGA, EL CANGREJO ERMITAÑO, EL VICIO, EL PÁJARO DE PIEDRA, LAS DOS CARAS, EL PINGÜINO,
+LA LAGARTIJA, EL ALBATROS y EL CORAZÓN DE HIELO (`voyager`, `luciernaga`, `ermitano`, `vicio`, `estatua`, `sepia`, `pinguino`,
+`lagartija`, `albatros`, `hielo`). Sus escenas ya están escritas con los tiempos de la voz (sin `MAPA`) y usan además
+`motor/piezas3.js` y `audio/tanda3.py`.
 
 En todos: la voz cuenta el dato y luego lo lleva a "ella" con el mismo dibujo, algo se apaga en 33.3, el clip
 horizontal entra en 33.9 con la letra y AMOR cae en 34.93.
@@ -194,6 +198,21 @@ Voz: Brian, de ElevenLabs. Todo lo de abajo es CC0, revisado el 23 de diciembre 
 | q_monedas | monedas en una máquina | ToniTobe 233288 (Freesound) |
 | q_zumbido | chispa eléctrica | NachtmahrTV 556717 (Freesound) |
 | q_escaner | lector de tienda | kalisemorrison 202530 (Freesound) |
+| q_gaviota | gaviota | steaq 263786 (Freesound) |
+| q_gaviotas2 | colonia de aves marinas | Snapper4298 166703 (Freesound) |
+| q_cincel | cincel en piedra | craigsmith 487084 (Freesound) |
+| q_piedritas | piedras que caen | Vrymaa 734669 (Freesound) |
+| q_cierre | cierre de maleta | AntumDeluge 188044 (Freesound) |
+| q_pinguinos | colonia de pingüinos | al.barbosa 150873 (Freesound) |
+| q_ventisca | viento con nieve | cobratronik 117136 (Freesound) |
+| q_corcho | corcho | KenRT 392624 (Freesound) |
+| q_gecko | geco | vollkornbrot 149924 (Freesound) |
+| q_firma | firma con pluma | Jaime1989 439265 (Freesound) |
+| q_tormenta | tormenta en el mar | kgeorge7745 570618 (Freesound) |
+| q_remos | remos en el agua | brunoboselli 249707 (Freesound) |
+| q_hielo, q_hielo2 | hielo que cruje | timbreknight 342546, humanoide9000 329744 (Freesound) |
+| q_goteo | goteo | Patrick_Corra 696438 (Freesound) |
+| q_premio | melodía de premio | Freesound, CC0 (autor sin anotar) |
 | 4-195707-A-13 | grillos | adneonlux 195707 (ESC-50) |
 | 5-193339-A-10, 4-181286-A-10 | lluvia | soundman9826 193339, asbestos bill 181286 (ESC-50) |
 

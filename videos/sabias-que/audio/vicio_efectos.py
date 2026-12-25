@@ -31,7 +31,7 @@ crac(10.27,-22,5)
 # 4 la ciudad del cerebro
 aire(11.1,.32,-14,400,3000,-.2,20,'barrido');zumba(11.2,13.75,-32,60)
 for i in range(16):tic(11.36+.07*i,-20,1.1+.05*(i%5),-.6+.08*i)
-M.log.append((11.36,'se prenden las ventanas',-20));tono(12.02,.3,180,520,-22,.3,'se enciende la recompensa');A(B('q_zumbido',a=.25,b=.8),12.3,-17,.1,name='chispas');A(coro(1.2,(64,71,76,80),[(0,0),(.15,1),(.8,.7),(1.2,0)],21,2800),12.35,-18,big=-8);camp(12.36,88,-14,0,1.)
+M.log.append((11.36,'se prenden las ventanas',-20));tono(12.02,.3,180,520,-22,.3,'se enciende la recompensa');A(B('q_zumbido',a=.25,b=.8),12.02,-24,.1,name='chispas');A(coro(1.2,(64,71,76,80),[(0,0),(.15,1),(.8,.7),(1.2,0)],21,2800),12.35,-23,big=-9);camp(12.32,88,-20,0,.8)
 A(B('q_apaga'),13.78,-7,0,name='se apaga');pop(13.72,-17,1.);pop(13.86,-17,1.2)
 A(B('q_prende'),14.17,-5,-.5,name='interruptor: su foto');A(coro(.45,(64,71,76,80),[(0,0),(.05,1),(.4,.7),(.45,0)],22,2800),14.3,-17,big=-9);camp(14.3,88,-15,-.3,.5);A(B('q_apaga'),14.68,-9,-.5)
 A(B('q_prende'),14.95,-5,.5,name='interruptor: la droga');A(coro(.6,(64,71,76,80),[(0,0),(.05,1),(.5,.7),(.6,0)],23,2800),15.06,-17,big=-9);camp(15.08,88,-15,.3,.5,'la misma luz');let(15.14,-14)
