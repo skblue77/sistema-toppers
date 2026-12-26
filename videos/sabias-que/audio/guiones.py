@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -1038,4 +1038,69 @@ G={
 ("e","Tú también has sentido que no sirves. Que eres poquito. Que no encajas en ningún lado.","Tú también has sentido|que *no sirves.*|Que *eres poquito.*|Que *no encajas*|en ningún lado."),
 ("f","No es que no sirvas... es que no te han puesto donde te necesitan.","No es que *no sirvas…*|es que no te han puesto|*donde te necesitan.*"),
 ("g","Envíaselo a tu amigo... el que cree que no sirve para nada.","*Envíaselo*|a *tu amigo…*|el que cree que|*no sirve para nada.*")],
+'bosque':[
+("a","¿Sabías que un señor lleva más de cuarenta años... sembrando un bosque?","*¿Sabías que*|*un señor* lleva|*más de cuarenta años…*|*sembrando* un bosque?"),
+("b","Era pura arena. Ahora ahí viven elefantes.","Era *pura arena.*|Ahora ahí|viven *elefantes.*"),
+("c","Lo que hoy haces poquito...","Lo que hoy|haces *poquito…*"),
+("d","un día da sombra.","un día|*da sombra.*")],
+'king':[
+("a","¿Sabías que Stephen King tiró a la basura... el libro que lo hizo famoso?","*¿Sabías que*|*Stephen King*|*tiró a la basura…*|el libro que|*lo hizo famoso?*"),
+("b","Eran tres páginas. Su esposa las sacó.","Eran *tres páginas.*|*Su esposa*|las sacó."),
+("c","A veces alguien guarda...","A veces|*alguien guarda…*"),
+("d","lo que tú ibas a tirar.","lo que tú|*ibas a tirar.*")],
+'penal':[
+("a","¿Sabías que Baggio llevó a Italia a la final... y lo recuerdan por fallar un penal?","*¿Sabías que*|*Baggio* llevó a Italia|*a la final…*|y lo recuerdan|por *fallar un penal?*"),
+("b","Había metido cinco goles para llegar ahí.","Había metido|*cinco goles*|para llegar ahí."),
+("c","Hiciste mil cosas bien...","Hiciste|*mil cosas bien…*"),
+("d","y te recuerdan por una.","y te recuerdan|*por una.*")],
+'rayo':[
+("a","¿Sabías que es mentira... que un rayo no cae dos veces en el mismo lugar?","*¿Sabías que*|*es mentira…*|que *un rayo*|*no cae dos veces*|en el mismo lugar?"),
+("b","Hay un edificio al que le caen más de veinte al año.","Hay *un edificio*|al que le caen|*más de veinte* al año."),
+("c","Volviste pensando que esta vez no...","Volviste pensando|que *esta vez no…*"),
+("d","y te cayó otra vez.","y te cayó|*otra vez.*")],
+'tardi':[
+("a","¿Sabías que hay un animalito que sobrevive... hasta en el espacio?","*¿Sabías que*|hay *un animalito*|que *sobrevive…*|hasta en *el espacio?*"),
+("b","Cuando todo se pone feo, se hace bolita.","Cuando todo|*se pone feo,*|*se hace bolita.*"),
+("c","A veces no es rendirse...","A veces|*no es rendirse…*"),
+("d","es aguantar.","es *aguantar.*")],
+'muelle':[
+("a","¿Sabías que la mujer del muelle de San Blas... sí existió?","*¿Sabías que*|*la mujer del muelle*|*de San Blas…*|*sí existió?*"),
+("b","Se llamaba Rebeca. Cuentan que su novio se fue al mar... y ya no volvió.","Se llamaba *Rebeca.*|Cuentan que *su novio*|se fue *al mar…*|y *ya no volvió.*"),
+("c","Y ella iba al muelle, vestida de novia... a esperarlo.","Y ella iba *al muelle,*|*vestida de novia…*|*a esperarlo.*"),
+("d","Cuando le preguntaban por él, decía: es un misterio... que me llevaré a la tumba.","Cuando *le preguntaban*|por él, decía:|es *un misterio…*|que me llevaré *a la tumba.*"),
+("e","Tú también tienes tu muelle. Su chat. La foto que no borras. La canción que no quitas.","Tú también|tienes *tu muelle.*|*Su chat.*|*La foto* que no borras.|*La canción* que no quitas."),
+("f","Puedes querer mucho... y aun así, irte del muelle.","Puedes *querer mucho…*|y aun así,|*irte del muelle.*"),
+("g","Envíaselo a esa persona... que sigue esperando a alguien que no va a volver.","*Envíaselo*|a *esa persona…*|que *sigue esperando*|a alguien|que *no va a volver.*")],
+'cartero':[
+("a","¿Sabías que un cartero se tropezó con una piedra... y construyó un palacio?","*¿Sabías que*|*un cartero*|*se tropezó* con una piedra…|y construyó *un palacio?*"),
+("b","Fue en Francia. La piedra era tan rara... que se la llevó a su casa.","Fue *en Francia.*|La piedra era|*tan rara…*|que *se la llevó* a su casa."),
+("c","Al otro día trajo más. Y más. Treinta y tres años... juntando piedras.","Al otro día|*trajo más.*|*Y más.*|*Treinta y tres años…*|juntando *piedras.*"),
+("d","Los vecinos decían que estaba loco. Hoy la gente viaja... para ver su palacio.","Los vecinos decían|que *estaba loco.*|Hoy *la gente viaja…*|para ver *su palacio.*"),
+("e","Tú también te tropezaste. Con alguien. Con un trabajo. Contigo.","Tú también|*te tropezaste.*|*Con alguien.*|*Con un trabajo.*|*Contigo.*"),
+("f","Lo que te hizo caer... también sirve para construir.","Lo que *te hizo caer…*|también sirve|*para construir.*"),
+("g","Envíaselo a tu amigo... el que se tropezó, y sigue.","*Envíaselo*|a *tu amigo…*|el que *se tropezó,*|*y sigue.*")],
+'burro':[
+("a","¿Sabías que el burro... no es terco?","*¿Sabías que*|*el burro…*|*no es terco?*"),
+("b","Cuando un caballo se asusta... corre. El burro, muchas veces, se queda quieto.","Cuando *un caballo*|se asusta…|*corre.*|*El burro,* muchas veces,|*se queda quieto.*"),
+("c","No es que no quiera. Está viendo... si es seguro.","No es que|*no quiera.*|Está viendo…|*si es seguro.*"),
+("d","Y si lo jalan... se asusta más.","Y *si lo jalan…*|*se asusta más.*"),
+("e","A ti también te han dicho difícil. Frío. Orgulloso. Porque ya no confías a la primera.","A ti también|te han dicho *difícil.*|*Frío.*|*Orgulloso.*|Porque *ya no confías*|a la primera."),
+("f","No eres difícil... es que ya te lastimaron una vez.","*No eres difícil…*|es que *ya te lastimaron*|una vez."),
+("g","Envíaselo a esa persona... a la que le cuesta confiar.","*Envíaselo*|a *esa persona…*|a la que *le cuesta*|*confiar.*")],
+'culpa':[
+("a","¿Sabías que la cara de culpa de tu perro... no es culpa?","*¿Sabías que*|la *cara de culpa*|*de tu perro…*|*no es culpa?*"),
+("b","En un experimento, regañaron a perros... que no habían hecho nada.","En *un experimento,*|*regañaron* a perros…|que *no habían hecho nada.*"),
+("c","Y pusieron la misma cara. Hasta más.","Y pusieron|*la misma cara.*|*Hasta más.*"),
+("d","No parece que digan perdón... parece que digan: ya no te enojes.","No parece que|digan *perdón…*|parece que digan:|*ya no te enojes.*"),
+("e","Tú también has pedido perdón... sin haber hecho nada. Solo para que no se fuera.","Tú también has|*pedido perdón…*|*sin haber hecho nada.*|Solo para que|*no se fuera.*"),
+("f","Pedir perdón por todo... no es amor. Es miedo.","*Pedir perdón*|*por todo…*|*no es amor.*|*Es miedo.*"),
+("g","Envíaselo a esa persona... que siempre pide perdón primero.","*Envíaselo*|a *esa persona…*|que *siempre pide*|*perdón primero.*")],
+'casita':[
+("a","¿Sabías que una señora rechazó un millón de dólares... por su casita?","*¿Sabías que*|*una señora*|*rechazó un millón*|de dólares…|por *su casita?*"),
+("b","Querían tumbarla... para hacer un centro comercial. Y dijo que no.","*Querían tumbarla…*|para hacer|*un centro comercial.*|Y *dijo que no.*"),
+("c","Así que lo construyeron... alrededor de ella.","Así que|*lo construyeron…*|*alrededor de ella.*"),
+("d","El encargado de la obra... terminó llevándole la comida. Y ella le dejó la casa a él.","*El encargado*|de la obra…|terminó *llevándole la comida.*|Y ella le dejó|*la casa a él.*"),
+("e","A ti también te han ofrecido algo... para que dejes de ser tú.","A ti también|te han *ofrecido algo…*|para que *dejes*|*de ser tú.*"),
+("f","No todo lo tuyo... está en venta.","No todo *lo tuyo…*|*está en venta.*"),
+("g","Envíaselo a tu amigo... el que no cambia por nadie.","*Envíaselo*|a *tu amigo…*|el que *no cambia*|*por nadie.*")],
 }

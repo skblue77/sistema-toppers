@@ -97,7 +97,17 @@ const HER={
   langosta:{f:o=>lang(0,0,1,o)},
   jirafa:{f:o=>jira(0,0,1,{...o,nk:.55})},
   canario:{f:o=>cana(0,0,1,o),z:1.05},
-  papelito:{f:o=>pape(0,0,1,o),z:1.05}
+  papelito:{f:o=>pape(0,0,1,o),z:1.05},
+  bosque:{f:o=>elef(0,0,1,o),z:.98},
+  king:{f:o=>bolp(0,0,1,o),z:1.05},
+  penal:{f:o=>balo(0,0,1,o),z:1.05},
+  rayo:{f:o=>rayi(0,0,1,o),z:1.0},
+  tardi:{f:o=>tard(0,0,1,o),z:1.05},
+  muelle:{f:o=>barq(0,0,1,o),z:1.0},
+  cartero:GENTE(typeof CARTERO=='undefined'?{}:CARTERO),
+  burro:{f:o=>burr(0,0,1,o)},
+  culpa:{f:o=>can(0,0,1.12,{...o,cola:6,cu:'#d8a060',ca:'#a8683a'})},
+  casita:{f:o=>casit(0,0,1,o),z:1.0}
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------
