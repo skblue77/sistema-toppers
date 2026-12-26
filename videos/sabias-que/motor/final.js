@@ -67,7 +67,17 @@ const HER={
   piedra:{f:o=>pied(0,0,1,o),z:1.1},
   nariz:{f:o=>nari(0,0,1,o),z:1.1},
   vaca:{f:o=>vac(0,0,1,{...LOLA,...o})},
-  caja:{f:o=>caj(0,0,1,{...o,tor:0}),z:1.1}
+  caja:{f:o=>caj(0,0,1,{...o,tor:0}),z:1.1},
+  carta:GENTE(typeof BEET=='undefined'?{}:BEET),
+  casa:GENTE(typeof FRED=='undefined'?{}:FRED),
+  concierto:GENTE(typeof CASH=='undefined'?{}:CASH),
+  estrella:{f:o=>estr(0,0,1,o),z:1.05},
+  orca:{f:o=>orc(0,0,1,o),z:.85,inc:-.46,pata:.16},
+  puno:{f:o=>pulq(0,0,1,o)},
+  hambur:{f:o=>hamb(0,0,1,o),z:1.05},
+  saguaro:{f:o=>sagu(0,0,1,{...o,br:1})},
+  hiena:{f:o=>hien(0,0,1,o)},
+  aguila:{f:o=>agui(0,0,1,{...o,al:.42,ale:1})}
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------

@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -843,4 +843,68 @@ G={
 ("a","¿Sabías que la gente te mira mucho menos... de lo que crees?","*¿Sabías que*|*la gente* te mira|*mucho menos…*|de lo que *crees?*"),
 ("b","Se llama efecto foco.","Se llama|*efecto foco.*"),
 ("c","Tú subes una historia... para una sola persona.","Tú *subes una historia…*|para *una sola persona.*"),
-("d","Y esa persona... ni la vio.","Y *esa persona…*|*ni la vio.*")]}
+("d","Y esa persona... ni la vio.","Y *esa persona…*|*ni la vio.*")],
+# ---------- undecima tanda (con historias de famosos; fuentes en PROPUESTA_11.md) ----------
+'carta':[
+("a","¿Sabías que Beethoven escribió una carta de amor... que parece que nunca mandó?","*¿Sabías que*|*Beethoven* escribió|una *carta de amor…*|que parece que|*nunca mandó?*"),
+("b","La encontraron en su escritorio... cuando murió.","La encontraron|en *su escritorio…*|*cuando murió.*"),
+("c","Tú también tienes una.","*Tú también*|*tienes una.*"),
+("d","Está en borradores.","*Está en*|*borradores.*")],
+'casa':[
+("a","¿Sabías que Freddie Mercury le dejó su casa... a su ex?","*¿Sabías que*|*Freddie Mercury*|le dejó *su casa…*|*a su ex?*"),
+("b","Ya no eran pareja. Pero nunca dejaron... de ser amigos.","Ya *no eran pareja.*|Pero *nunca dejaron…*|de *ser amigos.*"),
+("c","No todo lo que se termina...","*No todo*|*lo que se termina…*"),
+("d","se pierde.","*se pierde.*")],
+'concierto':[
+("a","¿Sabías que Johnny Cash se fue... cuatro meses después que su esposa?","*¿Sabías que*|*Johnny Cash* se fue…|*cuatro meses* después|que *su esposa?*"),
+("b","En su último concierto... todavía hablaba de ella.","En su *último concierto…*|todavía *hablaba de ella.*"),
+("c","Hay amores que duran... lo que dura una historia.","*Hay amores* que duran…|*lo que dura una historia.*"),
+("d","Y hay amores... que duran toda la vida.","*Y hay amores…*|*que duran toda la vida.*")],
+'estrella':[
+("a","¿Sabías que es mentira... que las estrellas que ves ya están muertas?","*¿Sabías que*|*es mentira…*|que *las estrellas* que ves|ya *están muertas?*"),
+("b","Casi todas... siguen ahí, brillando.","*Casi todas…*|*siguen ahí,* brillando."),
+("c","Tú también crees... que ya te apagaste.","*Tú también crees…*|*que ya te apagaste.*"),
+("d","Nada más... es de noche.","*Nada más…*|*es de noche.*")],
+'orca':[
+("a","¿Sabías que una orca perdió a su bebé... y lo cargó diecisiete días?","*¿Sabías que*|*una orca*|*perdió a su bebé…*|y lo cargó *diecisiete días?*"),
+("b","Nadó más de mil kilómetros... así.","Nadó *más de mil kilómetros…*|*así.*"),
+("c","Tú también cargas algo... que ya se fue.","*Tú también* cargas algo…|*que ya se fue.*"),
+("d","Un día... lo vas a poder soltar.","*Un día…*|*lo vas a poder soltar.*")],
+'puno':[
+("a","¿Sabías que hay pulpos que les pegan a los peces... y parece que sin razón?","*¿Sabías que*|hay *pulpos*|que *les pegan* a los peces…|y parece que *sin razón?*"),
+("b","Están cazando juntos... y de repente, un puñetazo.","Están *cazando juntos…*|y de repente, *un puñetazo.*"),
+("c","Tú también te enojas con el mundo...","*Tú también*|*te enojas con el mundo…*"),
+("d","y te desquitas... con quien sí está.","*y te desquitas…*|*con quien sí está.*")],
+'hambur':[
+("a","¿Sabías que a Cristiano Ronaldo... le regalaban hamburguesas cuando era niño?","*¿Sabías que*|a *Cristiano Ronaldo…*|le regalaban *hamburguesas*|cuando *era niño?*"),
+("b","Vivía lejos de su familia. De noche, con hambre... iba a un restaurante, y pedía las que sobraban.","Vivía *lejos de su familia.*|De noche, *con hambre…*|iba a *un restaurante,*|y pedía *las que sobraban.*"),
+("c","Y unas muchachas... siempre le daban.","Y *unas muchachas…*|*siempre le daban.*"),
+("d","Años después, ya famoso... las mandó a buscar. Y a una, la encontró.","Años después, *ya famoso…*|las *mandó a buscar.*|Y a una, *la encontró.*"),
+("e","Tú también tuviste a alguien así. Te ayudó cuando no tenías nada. Y nunca te lo cobró.","Tú también *tuviste a alguien así.*|Te ayudó|cuando *no tenías nada.*|Y *nunca te lo cobró.*"),
+("f","Búscalo. Dale las gracias... antes de que sea tarde.","*Búscalo.*|Dale *las gracias…*|antes de *que sea tarde.*"),
+("g","Mándaselo a esa persona... que te dio la mano.","*Mándaselo*|a *esa persona…*|que *te dio la mano.*")],
+'saguaro':[
+("a","¿Sabías que hay un cactus que puede tardar setenta años... en sacar su primer brazo?","*¿Sabías que*|hay *un cactus*|que puede tardar *setenta años…*|en sacar *su primer brazo?*"),
+("b","Se llama saguaro. A los ocho años... es más chiquito que tu dedo.","Se llama *saguaro.*|A los *ocho años…*|es *más chiquito* que tu dedo."),
+("c","Su primera flor... le sale como a los treinta y cinco.","Su *primera flor…*|le sale como|a los *treinta y cinco.*"),
+("d","Y nadie le dice... que va tarde.","Y *nadie le dice…*|que *va tarde.*"),
+("e","A ti sí. Que ya deberías tener casa. Que ya deberías tener pareja. Que a tu edad... los demás ya.","*A ti sí.*|Que ya deberías *tener casa.*|Que ya deberías *tener pareja.*|Que *a tu edad…*|los demás *ya.*"),
+("f","Pero el saguaro vive más de cien años. No va tarde. Va a su tiempo.","Pero el saguaro|vive *más de cien años.*|*No va tarde.*|Va *a su tiempo.*"),
+("g","Envíaselo a tu amigo... el que siente que va atrasado.","*Envíaselo*|a *tu amigo…*|el que siente|que *va atrasado.*")],
+'hiena':[
+("a","¿Sabías que la hiena no se ríe... porque esté contenta?","*¿Sabías que*|*la hiena*|*no se ríe…*|porque *esté contenta?*"),
+("b","Ese ruidito le sale cuando pelea por comida... y no le toca nada.","Ese *ruidito* le sale|cuando *pelea por comida…*|y *no le toca nada.*"),
+("c","Entre menos manda en su grupo... más se ríe.","Entre *menos manda*|en su grupo…|*más se ríe.*"),
+("d","Suena a risa. Pero es pura frustración.","*Suena a risa.*|Pero es *pura frustración.*"),
+("e","Tú también te ríes así. Escribes jajaja... con la cara seria. Dices: no pasa nada. Y sí pasa.","Tú también *te ríes así.*|Escribes *jajaja…*|con *la cara seria.*|Dices: *no pasa nada.*|*Y sí pasa.*"),
+("f","No siempre tienes que ser... el que hace reír.","No siempre *tienes que ser…*|el que *hace reír.*"),
+("g","Mándaselo a esa persona... que todo lo vuelve chiste.","*Mándaselo*|a *esa persona…*|que todo *lo vuelve chiste.*")],
+'aguila':[
+("a","¿Sabías que es mentira... que el águila se arranca el pico para volver a nacer?","*¿Sabías que*|*es mentira…*|que el águila|*se arranca el pico*|para *volver a nacer?*"),
+("b","Seguro viste el video. Que a los cuarenta años se va a una montaña... y se rompe toda.","Seguro *viste el video.*|Que *a los cuarenta años*|se va a *una montaña…*|y *se rompe toda.*"),
+("c","Si un águila hiciera eso... se muere. Sin pico, no puede comer.","Si un águila *hiciera eso…*|*se muere.*|Sin pico, *no puede comer.*"),
+("d","Lo que sí hace... es cambiar sus plumas, poco a poco. Y sigue volando.","Lo que *sí hace…*|es *cambiar sus plumas,*|*poco a poco.*|Y *sigue volando.*"),
+("e","A ti también te dijeron... que para cambiar, tenías que romperte.","A ti también *te dijeron…*|que *para cambiar,*|tenías *que romperte.*"),
+("f","No. Una pluma a la vez... también es cambiar.","*No.*|*Una pluma* a la vez…|también *es cambiar.*"),
+("g","Envíaselo a esa persona... que está empezando de nuevo.","*Envíaselo*|a *esa persona…*|que está *empezando de nuevo.*")],
+}
