@@ -1,7 +1,7 @@
 // Lo que comparten todos los videos de la serie: tiempos, personas, efectos de dibujo, el clip final y el reparto de escenas.
 // Cada video define SUB (subtitulos), ESC (escenas), RAP (tramos rapidos), BARR (cortes con barrido) y negro(t) (el apagado).
 // los de CORTOS duran 30 s: dato, frase en negro, escena sin voz y el rayo; el final empieza antes, pero es el mismo
-const CORTOS=['flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran'],_corto=CORTOS.includes(new URLSearchParams(location.search).get('v')),FIN=_corto?30:45.667,CORTE=_corto?22.519:33.3,CLIP=33.85,AMOR=34.86;
+const CORTOS=['flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas'],_corto=CORTOS.includes(new URLSearchParams(location.search).get('v')),FIN=_corto?30:45.667,CORTE=_corto?22.519:33.3,CLIP=33.85,AMOR=34.86;
 // mezcla de dos colores #rrggbb
 const _hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mz=(a,b,k)=>{const p=_hx(a),q=_hx(b);k=clamp(k);return'#'+p.map((v,i)=>Math.round(lp(v,q[i],k)).toString(16).padStart(2,'0')).join('')};
 const entero=t=>Math.round(t*30)/30;   // el cuadro exacto: los numeros y las letras no se desenfocan

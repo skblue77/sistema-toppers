@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -972,4 +972,70 @@ G={
 ("e","A ti también te dicen difícil. Que tienes carácter. Que nadie te aguanta.","A ti también|*te dicen difícil.*|Que *tienes carácter.*|Que *nadie te aguanta.*"),
 ("f","No eres difícil. Nada más... no naciste para que te manden.","*No eres difícil.*|*Nada más…*|*no naciste*|para *que te manden.*"),
 ("g","Envíaselo a esa persona... que no se deja de nadie.","*Envíaselo*|a *esa persona…*|que *no se deja*|*de nadie.*")],
+# tanda 13
+'monalisa':[
+("a","¿Sabías que cuando se robaron la Mona Lisa... la gente iba a ver la pared vacía?","*¿Sabías que*|cuando se robaron|*la Mona Lisa…*|la gente iba a ver|*la pared vacía?*"),
+("b","Estuvo perdida... más de dos años.","*Estuvo perdida…*|*más de dos años.*"),
+("c","Tú también sigues yendo...","*Tú también*|*sigues yendo…*"),
+("d","a ver el hueco que dejó.","a ver *el hueco*|*que dejó.*")],
+'coro':[
+("a","¿Sabías que a Shakira no la dejaron entrar al coro... porque decían que cantaba como cabra?","*¿Sabías que*|*a Shakira*|*no la dejaron*|entrar al coro…|porque decían que|*cantaba como cabra?*"),
+("b","Era una niña. Y no cambió su voz.","Era *una niña.*|Y *no cambió* su voz."),
+("c","Eso que te criticaban...","Eso que|*te criticaban…*"),
+("d","es lo que te hace diferente.","es lo que|*te hace diferente.*")],
+'bolsas':[
+("a","¿Sabías que Bad Bunny empacaba bolsas en un súper... mientras subía sus canciones?","*¿Sabías que*|*Bad Bunny*|*empacaba bolsas*|en un súper…|mientras *subía sus canciones?*"),
+("b","Casi nadie sabía quién era.","*Casi nadie*|sabía *quién era.*"),
+("c","Lo que haces cuando nadie te ve...","Lo que haces|*cuando nadie te ve…*"),
+("d","también cuenta.","*también cuenta.*")],
+'semilla':[
+("a","¿Sabías que una semilla de dos mil años... sí nació?","*¿Sabías que*|una *semilla*|*de dos mil años…*|*sí nació?*"),
+("b","La encontraron en el desierto. Y hoy... es una palmera.","La encontraron|*en el desierto.*|Y hoy… *es una palmera.*"),
+("c","Tú no vas tarde.","Tú *no vas tarde.*"),
+("d","Te faltaba... tu tierra.","Te faltaba…|*tu tierra.*")],
+'copas':[
+("a","¿Sabías que hay árboles que crecen juntos... pero sin tocarse?","*¿Sabías que*|hay *árboles*|que *crecen juntos…*|pero *sin tocarse?*"),
+("b","Se dejan un espacio. Quizás... para no lastimarse.","Se dejan *un espacio.*|Quizás…|para *no lastimarse.*"),
+("c","Querer a alguien...","*Querer* a alguien…"),
+("d","también es darle su espacio.","también es|*darle su espacio.*")],
+'pisa':[
+("a","¿Sabías que lo que enchuecó a la torre de Pisa... también la salvó?","*¿Sabías que*|lo que *enchuecó*|a la *torre de Pisa…*|también *la salvó?*"),
+("b","La hicieron sobre un suelo muy blando. Y se empezó a ladear... antes de terminarla.","La hicieron sobre|un *suelo muy blando.*|Y *se empezó a ladear…*|*antes* de terminarla."),
+("c","Luego vinieron los terremotos. Por lo menos cuatro... y no se cayó.","Luego vinieron|*los terremotos.*|*Por lo menos cuatro…*|y *no se cayó.*"),
+("d","Ese mismo suelo blandito... la protegió.","Ese mismo|*suelo blandito…*|*la protegió.*"),
+("e","A ti también te dicen que eres muy sensible. Que todo te afecta. Que lloras por todo.","A ti también te dicen|que eres *muy sensible.*|Que *todo te afecta.*|Que *lloras por todo.*"),
+("f","Pero eso que te hace tambalear... es lo que te mantiene de pie.","Pero eso que te hace|*tambalear…*|es lo que te mantiene|*de pie.*"),
+("g","Envíaselo a esa persona... que tiene el corazón blandito.","*Envíaselo*|a *esa persona…*|que tiene|el *corazón blandito.*")],
+'langosta':[
+("a","¿Sabías que la langosta crece... pero su caparazón no?","*¿Sabías que*|la *langosta crece…*|pero *su caparazón no?*"),
+("b","Llega un día en que le aprieta. Y se lo tiene que quitar... completo.","Llega un día|en que *le aprieta.*|Y se lo tiene que quitar…|*completo.*"),
+("c","Se queda blandita. Cualquiera la puede lastimar. Así que se esconde... mientras se le pone duro el nuevo.","*Se queda blandita.*|*Cualquiera* la puede lastimar.|Así que *se esconde…*|mientras se le pone duro|*el nuevo.*"),
+("d","Y sale... más grande.","Y sale… *más grande.*"),
+("e","Tú también sientes que algo te aprieta. El trabajo. La relación. La vida que tenías.","Tú también sientes|que *algo te aprieta.*|*El trabajo.*|*La relación.*|*La vida* que tenías."),
+("f","No te estás rompiendo... es que ya no cabes ahí.","*No te estás rompiendo…*|es que *ya no cabes ahí.*"),
+("g","Mándaselo a tu amigo... el que anda escondido del mundo.","*Mándaselo*|a *tu amigo…*|el que anda|*escondido del mundo.*")],
+'jirafa':[
+("a","¿Sabías que las jirafas... nacen cayéndose?","*¿Sabías que*|las *jirafas…*|*nacen cayéndose?*"),
+("b","Su mamá está de pie. Y el bebé cae... casi dos metros.","Su mamá *está de pie.*|Y *el bebé cae…*|*casi dos metros.*"),
+("c","Lo primero que conoce del mundo... es un golpe. Y como en una hora... ya se paró.","Lo primero que conoce|del mundo…|es *un golpe.*|Y como *en una hora…*|*ya se paró.*"),
+("d","Temblando. Pero de pie.","*Temblando.*|Pero *de pie.*"),
+("e","Tú también empezaste con un golpe. Nadie te avisó. Nadie te enseñó a caer.","Tú también *empezaste*|*con un golpe.*|*Nadie* te avisó.|*Nadie* te enseñó a caer."),
+("f","Y mírate... aquí sigues, de pie.","Y *mírate…*|aquí sigues, *de pie.*"),
+("g","Envíaselo a esa persona... que se cayó, y se volvió a parar.","*Envíaselo*|a *esa persona…*|que *se cayó,*|y *se volvió a parar.*")],
+'canario':[
+("a","¿Sabías que en las minas... también salvaban al canario?","*¿Sabías que*|*en las minas…*|también *salvaban*|*al canario?*"),
+("b","Lo llevaban porque sentía el gas antes que todos. Si se caía... había que salir.","Lo llevaban porque|*sentía el gas*|*antes que todos.*|Si *se caía…*|había que *salir.*"),
+("c","Pero hubo una jaula especial. Cerraban la puerta, le abrían el oxígeno... y despertaba.","Pero hubo|una *jaula especial.*|*Cerraban* la puerta,|le abrían *el oxígeno…*|y *despertaba.*"),
+("d","Los mineros le tenían cariño.","Los mineros|*le tenían cariño.*"),
+("e","Tú también sientes todo primero. El ambiente pesado. El silencio raro. El pleito que viene.","Tú también|*sientes todo primero.*|El *ambiente pesado.*|El *silencio raro.*|*El pleito* que viene."),
+("f","Cuidas a todos... pero tú también necesitas aire.","*Cuidas a todos…*|pero tú también|*necesitas aire.*"),
+("g","Mándaselo a esa persona... que siempre cuida a los demás.","*Mándaselo*|a *esa persona…*|que *siempre cuida*|a los demás.")],
+'papelito':[
+("a","¿Sabías que el papelito amarillo... nació de un pegamento que casi no pegaba?","*¿Sabías que*|el *papelito amarillo…*|nació de *un pegamento*|que *casi no pegaba?*"),
+("b","Un científico lo inventó. Se pegaba... y se despegaba.","Un *científico* lo inventó.|*Se pegaba…*|y *se despegaba.*"),
+("c","Y pasaron años... sin que supieran para qué servía.","Y *pasaron años…*|sin que supieran|*para qué servía.*"),
+("d","Hasta que a un compañero... se le caían los papelitos de su libro.","Hasta que|a *un compañero…*|*se le caían* los papelitos|de su libro."),
+("e","Tú también has sentido que no sirves. Que eres poquito. Que no encajas en ningún lado.","Tú también has sentido|que *no sirves.*|Que *eres poquito.*|Que *no encajas*|en ningún lado."),
+("f","No es que no sirvas... es que no te han puesto donde te necesitan.","No es que *no sirvas…*|es que no te han puesto|*donde te necesitan.*"),
+("g","Envíaselo a tu amigo... el que cree que no sirve para nada.","*Envíaselo*|a *tu amigo…*|el que cree que|*no sirve para nada.*")],
 }

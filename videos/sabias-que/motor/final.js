@@ -87,7 +87,17 @@ const HER={
   perezoso:{f:o=>pere(0,0,1,o)},
   erizo:{f:o=>eriz(0,0,1,{...o,pu:1})},
   bici:GENTE(typeof ALI=='undefined'?{}:ALI),
-  cebra:{f:o=>cebr(0,0,1,o)}
+  cebra:{f:o=>cebr(0,0,1,o)},
+  monalisa:{f:o=>mona(0,0,1,o)},
+  coro:GENTE(typeof SHAKI=='undefined'?{}:SHAKI),
+  bolsas:GENTE(typeof BENITO=='undefined'?{}:BENITO),
+  semilla:{f:o=>semi(0,0,1,{...o,br:1}),z:1.05},
+  copas:{f:o=>arbo(0,0,1,o)},
+  pisa:{f:o=>torr(0,0,1,o)},
+  langosta:{f:o=>lang(0,0,1,o)},
+  jirafa:{f:o=>jira(0,0,1,{...o,nk:.55})},
+  canario:{f:o=>cana(0,0,1,o),z:1.05},
+  papelito:{f:o=>pape(0,0,1,o),z:1.05}
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------
