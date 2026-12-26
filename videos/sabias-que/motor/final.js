@@ -1,7 +1,7 @@
 // final.js: el final propio de la serie. El personaje de cada video, de rodillas en su mundo, se quita el visor y lanza un rayo rojo
 // al cielo, a los tiempos de la cancion (33.3 a 45.67 s). Se usa cuando HER tiene al personaje del video.
 // Cada entrada de HER: f(o) dibuja al personaje en (0,0) a escala 1; ojo = [x,y,separacion,radio] solo si no usa mirada() ni busto();
-// z = tamaño en los planos cercanos, zl = en los lejanos, dx = corrimiento, ce = signo de la ceja enojada, mano = 1 si se quita el visor con la mano,
+// uno = 1 si tiene un solo ojo visto de frente; z = tamaño en los planos cercanos, zl = en los lejanos, dx = corrimiento, ce = signo de la ceja enojada, mano = 1 si se quita el visor con la mano,
 // pata = parte del alto que queda escondida al arrodillarse, inc = cuanto se echa hacia atras al tirar al cielo; el mundo de cada uno esta en MUN
 let HE=null,finalP=null;
 (()=>{   // todo lo demas queda dentro, para no chocar con los nombres de cada video
@@ -36,8 +36,18 @@ const HER={
   bostezo:GENTE(),
   abeja:{f:o=>abe(0,0,1,{...o,bz:0})},
   candados:GENTE(),
-  dorado:{f:o=>dor(0,0,1,{...o,burb:0})},
-  cosquillas:{f:o=>cereb7(0,0,1,o.t,o)}
+  dorado:{f:o=>dor(0,0,1,{...o,burb:0}),ojo:[96,-22,0,34]},
+  cosquillas:{f:o=>cereb7(0,0,1,o.t,o)},
+  ajolote:{f:o=>ajo(0,0,1,o)},
+  kintsugi:{f:o=>tazo(0,0,1,o),z:1.2},
+  cigarra:{f:o=>ciga(0,0,1,o),z:1.25},
+  ciego:{f:o=>ojon(0,0,1,o),ojo:[0,-190,0,92],uno:1,z:1.8},
+  latidos:{f:o=>corj(0,0,1,o),z:1.12},
+  avestruz:{f:o=>aves(0,0,1,o)},
+  camaleon:{f:o=>cama(0,0,1,o),ojo:[92,-196,0,34]},
+  mantis:{f:o=>mant(0,0,1,o),z:1.3},
+  pendiente:GENTE({ro:'#7a5ad0',ro2:'#5a40a0'}),
+  proyeccion:GENTE()
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------
@@ -51,10 +61,10 @@ function medir(rod=0){rod=rod?1:0;if(MED[rod])return MED[rod];const g=c,cv=new O
 // ---------- visor ----------
 // una sola pieza oscura con una rendija roja; e=[matriz,x,y,sep,r]; rojo 0..1 = luz de la rendija; br -1..1 = por donde pasa el brillo; ox,oy,gira = corrimiento y giro al quitarselo
 const VIS={};function piezas(k){return VIS[k]||(VIS[k]={fuera:P('M-100,-26 C-60,-50 60,-50 100,-26 C106,-14 106,12 100,24 C78,46 34,50 14,38 C6,32 -6,32 -14,38 C-34,50 -78,46 -100,24 C-106,12 -106,-14 -100,-26Z'),rend:P('M-88,-12 C-50,-25 50,-25 88,-12 C93,-6 93,6 88,12 C60,22 -60,22 -88,12 C-93,6 -93,-6 -88,-12Z'),lado:P('M-150,-20 C-80,-34 30,-44 74,-34 C92,-26 94,16 78,30 C50,46 4,40 -26,22 C-70,8 -120,8 -150,6Z'),rendL:P('M-66,-12 C-20,-20 40,-24 72,-18 C82,-10 82,8 72,14 C40,20 -20,12 -66,2Z')})}
-function visor(e,{rojo=.6,br=-2,ox=0,oy=0,gira=0,s=1,a=1}={}){if(a<=0)return;const [m,x,y,sep,r]=e,k=(sep?Math.max(sep+r*1.45,r*2.3)/100:r*1.32/60)*s,L=sep?'fuera':'lado',R=sep?'rend':'rendL',q=piezas(1);c.save();c.setTransform(m);c.globalAlpha*=a;c.translate(x+ox*r,y+oy*r);c.rotate(gira);c.scale(k,sep?Math.max(k,r*1.16/42):k);
-  T(q[L],'#07060d',9);c.fillStyle=grad(0,-48,0,48,[[0,'#8b8fa6'],[.16,'#4a4c62'],[.5,'#1d1c2b'],[1,'#0c0b14']]);c.fill(q[L]);T(sep?'M-92,-27 C-56,-44 56,-44 92,-27':'M-140,-15 C-80,-28 30,-37 70,-28','rgba(255,255,255,.55)',4);T(q[R],'#07060d',8);
+function visor(e,{rojo=.6,br=-2,ox=0,oy=0,gira=0,s=1,a=1}={}){if(a<=0)return;const [m,x,y,sep,r]=e,dos=sep||HE.uno,k=(sep?Math.max(sep+r*1.45,r*2.3)/100:HE.uno?r*1.72/100:r*1.32/60)*s,L=dos?'fuera':'lado',R=dos?'rend':'rendL',q=piezas(1);c.save();c.setTransform(m);c.globalAlpha*=a;c.translate(x+ox*r,y+oy*r);c.rotate(gira);c.scale(k,sep?Math.max(k,r*1.16/42):HE.uno?r*.92/42:r*1.3/33);
+  T(q[L],'#07060d',9);c.fillStyle=grad(0,-48,0,48,[[0,'#8b8fa6'],[.16,'#4a4c62'],[.5,'#1d1c2b'],[1,'#0c0b14']]);c.fill(q[L]);T(dos?'M-92,-27 C-56,-44 56,-44 92,-27':'M-140,-15 C-80,-28 30,-37 70,-28','rgba(255,255,255,.55)',4);T(q[R],'#07060d',8);
   c.save();c.clip(q[R]);c.fillStyle='#3a0010';c.fillRect(-160,-60,320,120);c.globalAlpha=a*clamp(.35+.65*rojo);c.fillStyle=grad(0,-24,0,24,[[0,'#7a0014'],[.3,'#ff1226'],[.5,mz('#ff4a4a','#fff4ee',rojo)],[.7,'#ff1226'],[1,'#7a0014']]);c.fillRect(-160,-60,320,120);c.globalAlpha=a*.8;const bx=br*110;F(`M${bx-16},40 L${bx+12},-40 L${bx+34},-40 L${bx+6},40Z`,'rgba(255,255,255,.75)');c.restore();
-  for(const l of sep?[-1,1]:[])O(l*97,0,5,9,'#c9ccdb');if(rojo>.05){luz(sep?0:20,0,190,'255,30,50',.55*rojo*a);G(sep?0:10,0,0,[1,.16],()=>luz(0,0,230,'255,120,110',.8*rojo*a))}c.restore()}
+  for(const l of dos?[-1,1]:[])O(l*97,0,5,9,'#c9ccdb');if(rojo>.05){luz(dos?0:20,0,190,'255,30,50',.55*rojo*a);G(dos?0:10,0,0,[1,.16],()=>luz(0,0,230,'255,120,110',.8*rojo*a))}c.restore()}
 // ojos encendidos
 function brasas(e,k,s=1){if(k<=0)return;const [m,x,y,sep,r]=e;c.save();c.setTransform(m);for(const l of sep?[-1,1]:[1]){const X=x+l*sep;c.globalAlpha=clamp(k*1.4);O(X,y,r*1.03,r*1.07,rad(X,y,r*1.07,[[0,'#fff'],[.34*k,'#fff'],[.34*k+.2,'#ffb8a0'],[.8,'#ff3a40'],[1,'#e80a22']]))}c.globalAlpha=1;for(const l of sep?[-1,1]:[1])luz(x+l*sep,y,r*3.6*s,'255,60,60',.75*k);c.restore()}
 const punto=(e,l=0)=>new DOMPoint(e[1]+l*e[3],e[2]).matrixTransform(e[0]).matrixTransform(c.getTransform().inverse());   // el ojo, en las coordenadas del plano que se dibuja
@@ -87,7 +97,7 @@ function amorLetra(t,x,y,s){if(t<34.93||t>=36.96)return;const k=s*(1+.35*Math.ex
 const T2AM=(co,w)=>{c.lineJoin='round';c.lineWidth=w;c.strokeStyle=co;c.stroke(_AM);c.stroke(_ROM)};
 // ---------- planos ----------
 const tq=(x0,y0,x1,y1,s,m='source-atop')=>()=>{c.globalCompositeOperation=m;c.fillStyle=grad(x0,y0,x1,y1,s);c.fillRect(0,0,W,H)};
-const MUN={botella:'desierto',perla:'mar',medusa:'mar',camiseta:'ciudad',ballena:'mar',monito:'selva',perro:'ciudad',caracol:'campo',ave:'selva',vibra:'ciudad',girasol:'campo',caballito:'mar',rata:'ciudad',delfin:'mar',loro:'selva',aguja:'costa',mano:'ciudad',robot:'marte',lobo:'bosque',nutria:'mar',ciguena:'tejados',metro:'ciudad',vampiro:'cueva',patito:'campo',laika:'espacio',bostezo:'ciudad',abeja:'campo',candados:'paris',dorado:'mar',cosquillas:'ciudad'};
+const MUN={botella:'desierto',perla:'mar',medusa:'mar',camiseta:'ciudad',ballena:'mar',monito:'selva',perro:'ciudad',caracol:'campo',ave:'selva',vibra:'ciudad',girasol:'campo',caballito:'mar',rata:'ciudad',delfin:'mar',loro:'selva',aguja:'costa',mano:'ciudad',robot:'marte',lobo:'bosque',nutria:'mar',ciguena:'tejados',metro:'ciudad',vampiro:'cueva',patito:'campo',laika:'espacio',bostezo:'ciudad',abeja:'campo',candados:'paris',dorado:'mar',cosquillas:'ciudad',ajolote:'mar',kintsugi:'tejados',cigarra:'bosque',ciego:'ciudad',latidos:'ciudad',avestruz:'desierto',camaleon:'selva',mantis:'campo',pendiente:'ciudad',proyeccion:'ciudad'};
 const MU=MUN[v]||'campo',AGUA=MU=='mar';
 // siluetas del mundo de cada historia, con la base en y; k = escala
 function silueta(y,k,col,t,sd=0){c.fillStyle=col;const R=(x,Y,w,h)=>c.fillRect(x,Y,w,h);
