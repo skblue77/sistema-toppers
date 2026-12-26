@@ -120,7 +120,7 @@ const HER={
   modric:GENTE(typeof MODR=='undefined'?{}:MODR),
   cuarenta:{f:o=>lata(0,0,1,o),z:1.0},
   gaga:GENTE(typeof GAGA=='undefined'?{}:GAGA),
-  cris:GENTE(typeof CRIS=='undefined'?{}:CRIS),
+  nivel:{f:o=>carti(0,0,1,o),z:1.0},
   maripo:{f:o=>mari(0,0,1,o),z:1.0},
   descal:GENTE(typeof BIKI=='undefined'?{}:BIKI),
   consuelo:{f:o=>elef(0,0,1,o),z:.98},

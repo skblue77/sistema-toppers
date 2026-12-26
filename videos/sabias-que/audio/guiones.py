@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','cris','maripo','descal')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -1187,11 +1187,11 @@ G={
 ("b","Eran compañeros de su universidad.","Eran compañeros|de *su universidad.*"),
 ("c","Los que hoy se ríen de ti...","Los que hoy|*se ríen de ti…*"),
 ("d","mañana van a hacer fila.","mañana|*van a hacer fila.*")],
-'cris':[
-("a","¿Sabías que de niño, Cristiano Ronaldo... pedía las hamburguesas que sobraban?","*¿Sabías que*|de niño,|*Cristiano Ronaldo…*|pedía *las hamburguesas*|*que sobraban?*"),
-("b","Ya famoso, quiso encontrar a quienes se las daban.","*Ya famoso,*|quiso encontrar|a *quienes se las daban.*"),
-("c","No importa cuánto subas...","No importa|*cuánto subas…*"),
-("d","importa a quién no olvidas.","importa|*a quién no olvidas.*")],
+'nivel':[
+("a","¿Sabías que Nintendo empezó... haciendo cartas?","*¿Sabías que*|*Nintendo* empezó…|*haciendo cartas?*"),
+("b","Pasaron ochenta y ocho años... hasta su primera consola.","Pasaron|*ochenta y ocho años…*|hasta su *primera consola.*"),
+("c","No vas tarde...","No vas|*tarde…*"),
+("d","tu mejor nivel no ha empezado.","tu mejor nivel|*no ha empezado.*")],
 'maripo':[
 ("a","¿Sabías que hay mariposas... que beben lágrimas de tortuga?","*¿Sabías que*|hay *mariposas…*|que beben|*lágrimas de tortuga?*"),
 ("b","Buscan la sal, porque en las flores no hay.","Buscan *la sal,*|porque en las flores|*no hay.*"),
