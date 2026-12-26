@@ -147,7 +147,17 @@ const HER={
   zapas:{f:o=>zapi(0,0,1,o),z:1.0},
   pele:GENTE(typeof PELN=='undefined'?{}:PELN),
   tres:{f:o=>pulpi(0,0,1,o),z:.98},
-  groen:{f:o=>tibug(0,0,1,o),z:1.05}
+  groen:{f:o=>tibug(0,0,1,o),z:1.05},
+  tibur:{f:o=>tibaz(0,0,1,o),z:1.0},
+  lagri:{f:o=>lagi(0,0,1,{bola:1,pies:0,...o}),z:1.05},
+  pato:{f:o=>pati18(0,0,1,o),z:1.0},
+  satur:{f:o=>satu(0,0,1,o),z:1.0},
+  bruno:GENTE(typeof BRUM=='undefined'?{}:BRUM),
+  dimari:GENTE(typeof DIMA=='undefined'?{}:DIMA),
+  princip:GENTE(typeof ANTO=='undefined'?{}:ANTO),
+  caida:{f:o=>balli(0,0,1,o),z:.95},
+  wisdom:{f:o=>albi(0,0,1,{anillo:1,...o}),z:1.0},
+  ginkgo:{f:o=>ginki(0,0,1,o),z:.95}
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------
