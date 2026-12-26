@@ -127,7 +127,17 @@ const HER={
   otono:{f:o=>hojit(0,0,1,o),z:1.0},
   beeth:GENTE(typeof BEET=='undefined'?{}:BEET),
   redmon:GENTE(typeof JIM=='undefined'?{}:JIM),
-  magico:GENTE(typeof MAGI=='undefined'?{}:MAGI)
+  magico:GENTE(typeof MAGI=='undefined'?{}:MAGI),
+  feo:{f:o=>blobi(0,0,1,o),z:1.05},
+  moai:{f:o=>moa(0,0,1,o),z:.98},
+  venus:{f:o=>vens(0,0,1,o),z:1.05},
+  dueno:{f:o=>roblo(0,0,1,o),z:.95},
+  guerra:{f:o=>bandi(0,0,1,o),z:.98},
+  monta:GENTE(typeof MANJ=='undefined'?{}:MANJ()),
+  cobre:{f:o=>libe(0,0,1,o),z:.95},
+  collins:GENTE(typeof COLL=='undefined'?{}:COLL),
+  pando:{f:o=>alam(0,0,1,o),z:.92},
+  cheque:{f:o=>cheq(0,0,1,o),z:1.05}
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------

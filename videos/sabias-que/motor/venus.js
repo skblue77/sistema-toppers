@@ -1,0 +1,25 @@
+// VENUS (un dia dura mas que un ano). Corto de 30 s. Las horas salen de la voz
+const S1=cor('b'),S2=cor('c'),S3=cor('d'),S4=FR.d[1]+.4,LA=CORTE-S4,A1=S4+LA*.2,A2=S4+LA*.42,A3=S4+LA*.64,A4=S4+LA*.87;
+const SINSUB=t=>t>=S2-.05;
+const YO={ro:'#3f78c4',ro2:'#2f5fa4'};
+const barraT=(y,k,tx,n,co,p=1)=>{if(p<=0)return;G(540,y,0,p,()=>{RR(-400,-70,800,150,26,'rgba(10,8,34,.72)');texto(tx,-370,-16,50,'#fff',{al:'left'});texto(n,370,-16,50,co,{al:'right'});RR(-370,16,740,36,18,'rgba(255,255,255,.18)');RR(-370,16,Math.max(36,740*k),36,18,co)})};
+// ---------- 1. un dia dura mas que un ano ----------
+function e1(t){const z=pal('un día')-.12,q=pal('dura más que')-.12;CAM(540,lp(980,1000,li(0,z,t)),lp(lp(1.12,1.0,ss(0,1.3,t)),1.05,li(z,S1,t)),0,()=>{espa16(t);const k=ss(z,z+.4,t);vens(540,lp(1450,1520,k),lp(2.3,1.75,k),{t,mx:.3*Math.sin(t*1.7),my:lp(0,-.4,k),cejas:lp(-.1,.5,k),boca:lp(1.5,.5,k),gi:t*.05})});
+  barraT(430,lp(0,1,sal(li(z+.1,z+.8,t))),'1 DÍA','243','#ffd03a',pop(z,t));barraT(610,lp(0,.925,sal(li(q+.1,q+.8,t))),'1 AÑO','225','#5ac8ff',pop(q,t));if(t>z+.5)texto('DÍAS DE LA TIERRA',540,750,40,'rgba(255,255,255,.85)');
+  pastilla('¿SABÍAS QUE…?',210,pop(-.12,t,.35)*(1-ss(z-.35,z-.15,t)))}
+// ---------- 2. gira tan lento que primero termina de darle la vuelta al sol ----------
+function e2(t){const q=pal('que primero termina')-.12;if(t<q)CAM(540,1000,lp(1.0,1.07,li(S1,q,t)),0,()=>{espa16(t,1);vens(540,1420,2.1,{t,mx:-.4,my:.1,cejas:.7,boca:-.1,ab:.6,gi:(t-S1)*.18});c.save();c.setLineDash([30,24]);c.lineDashOffset=-t*30;c.beginPath();c.ellipse(540,1420-180*2.1,470,120,-.12,.15,Math.PI-.15);T2('#ffe07a',12);c.restore();F('M96,1100 l-34,-50 l64,-4Z','#ffe07a')});
+  else{const u=li(q,S2-.15,t),A=-Math.PI/2+TAU*ent(1-ent(1-u))*1.0,R=360,X=540+R*Math.cos(A),Y=960+R*.92*Math.sin(A);CAM(540,1000,1.0,0,()=>{espa16(t,1);luz(540,960,520,'255,210,110',.7);O(540,960,150,150,'#ffc62a');O(540,960,122,122,'#ffde6a');mirada(540,940,46,34,{mx:.8*Math.cos(A),my:.8*Math.sin(A),ab:1,cejas:-.1,piel:'#e8a010',t});boquita(540,1006,30,1.3,'#a8601a',9);c.save();c.setLineDash([14,18]);c.beginPath();c.ellipse(540,960,R,R*.92,0,0,TAU);T2('rgba(255,255,255,.28)',6);c.restore();c.beginPath();c.ellipse(540,960,R,R*.92,0,-Math.PI/2,A);T2('#5ac8ff',12);vens(X,Y+180*.55,.55,{t,cara:0,gi:.4*u});mirada(X,Y-8,34,25,{mx:.3,my:0,ab:1,cejas:.3,piel:'#a86a2a',t});boquita(X,Y+34,18,.4,'#6a2418',6)})}
+  letrero(t<q?'GIRA LENTÍSIMO':'¡YA PASÓ UN AÑO!',540,400,-.03,t<q?1.15*pop(S1+.15,t):1.1*pop(q+.75*(S2-q),t),0,t<q?'#c8701a':'#1f7ac8')}
+// ---------- en negro ----------
+function e3(t){negro10(t,'c',[['HAY DÍAS'],['QUE SE SIENTEN ASÍ…']],-1)}
+function e4(t){negro10(t,'d',[['PERO TAMBIÉN'],['SE ACABAN.']],1,'#ffd03a')}
+// ---------- sin voz: un dia que no se acaba; de noche tampoco; amanece; y ya es otro dia ----------
+function a1(t){const u=li(S4,A1,t);CAM(540,1000,lp(1.0,1.06,u),0,()=>{ofi16(t,.2);reloj16(760,700,150,3,1+.6*u);chibi(360,1600,1.7,{...YO,mx:.5,my:-.5,cejas:1,boca:-.6,ab:.7,manoI:[-40,-150],manoD:[70,-330]});RR(60,1380,960,44,8,'#8a6a5a');RR(90,1424,900,300,6,'#75584a');for(let i=0;i<5;i++)RR(620-i*4,1356-i*26,270,24,4,i%2?'#fffaf0':'#e8e2f0')});letrero('LUNES, 3:01',330,520,-.03,1.2*pop(S4+.1,t),0,'#5a5a8a')}
+function a2(t){const u=li(A1,A2,t);CAM(540,1000,lp(1.0,1.06,u),0,()=>{cuarto4(t,{x:800,y:560,tono:.1});RR(60,1330,960,60,14,'#6a4a5a');RR(40,1120,50,520,12,'#5a3a4a');RR(80,1250,900,150,30,'#c8c4e0');RR(100,1190,240,110,40,'#e8e4f8');G(330,1250,-1.35,1,()=>{chibi(0,360,1.35,{...YO,mx:.2,my:-.3,cejas:1,boca:-.5,ab:.8})});F('M360,1200 C520,1120 860,1130 970,1200 L980,1400 L330,1400Z','#5a4a9a');reloj16(300,640,130,3,1+14*u,{bo:'#4a4a8a'})});letrero('3 DE LA MAÑANA',540,960,-.03,1.1*pop(A1+.1,t),0,'#3a3a7a')}
+function a3(t){const u=li(A2,A3,t),k=ss(.1,.75,u);CAM(540,1000,lp(1.06,1.0,u),0,()=>{fondo([[0,mz('#2a2a58','#ff9a6a',k)],[1,mz('#5a4a80','#ffe6b0',k)]]);luz(540,lp(1350,960,k),700,'255,220,140',.8*k);O(540,lp(1420,900,k),150,150,mz('#ff9a5a','#fff0a8',k));loma(1300,24,3,mz('#2a2a50','#7ab06a',k));loma(1420,14,5,mz('#22224a','#5c9a5a',k));chibi(540,1610,1.45,{...YO,mx:0,my:-.3,cejas:lp(.9,-.2,k),boca:lp(-.4,1.6,k),ab:lp(.7,1,k),manoI:k>.6?[-120,-390]:[-66,-140],manoD:k>.6?[120,-390]:[66,-140]})})}
+function a4(t){const u=li(A3,A4,t);CAM(540,1000,lp(1.0,1.07,u),0,()=>{parque14(t);for(const[x,o,d]of[[210,{ella:1,ro:'#e0902a',pelo:'#5a3020'},1],[870,{ro:'#4a9a6a',pelo:'#8a5a2a'},-1],[540,YO,1]])chibi(x,x==540?1620:1560,x==540?1.7:1.5,{...o,dir:d,mx:x==540?0:.4,my:0,cejas:-.2,boca:1.8,manoI:[-100,-250-20*Math.sin(t*6+x)],manoD:[100,-250-20*Math.sin(t*6+x)]});const p=pop(A3+.15,t);G(540,560,lp(-.5,-.04,p),1,()=>calen16(0,0,1.15*p+.001,'MARTES','¡YA!',{co:'#2a9a5a'}))})}
+function a5(t){const u=li(A4,CORTE,t),k=ss(0,.8,u);CAM(540,lp(1000,960,k),lp(1.0,1.13,k),0,()=>{espa16(t,1);vens(540,1420,2.0,{t,mx:lp(.4,0,k),my:0,cejas:lp(-.1,-1,ss(.35,.8,u)),boca:lp(1.4,-.2,k),ab:lp(1,.75,k)})})}
+const ESC=[[0,S1,e1],[S1,S2,e2],[S2,S3,e3],[S3,S4,e4],[S4,A1,a1],[A1,A2,a2],[A2,A3,a3],[A3,A4,a4],[A4,CORTE,a5]];
+const RAP=[];
+const BARR=[[S1,1],[A3,1]];

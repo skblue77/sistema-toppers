@@ -1,3 +1,3 @@
-// falsa
-const SUB=[[0.2, 1.09, "*¿Sabías que*"], [1.09, 2.1, "*el oso polar…*"], [2.1, 3.58, "tiene *la piel negra?*"], [4.13, 4.89, "Y *su pelo*"], [4.89, 6.5, "ni siquiera *es blanco.*"], [6.5, 7.65, "*No tiene color.*"], [8.2, 9.09, "La gente ve"], [9.09, 10.24, "*lo que enseñas…*"], [10.79, 12.07, "no *lo que cargas.*"]].map(([a,b,txt])=>({a,b,txt}));
-const FR={"a": [0.2, 3.58], "b": [4.13, 7.65], "c": [8.2, 10.24], "d": [10.79, 12.07]};
+// lo escribe audio/arma_brian.py
+const SUB=[[0.2, 0.79, "*¿Sabías que*"], [0.79, 2.08, "*el oso polar…*"], [2.08, 3.42, "tiene *la piel negra?*"], [3.78, 4.25, "Y *su pelo*"], [4.25, 5.81, "ni siquiera *es blanco.*"], [5.81, 6.97, "*No tiene color.*"], [7.32, 8.15, "La gente ve"], [8.15, 9.3, "*lo que enseñas…*"], [9.66, 10.9, "no *lo que cargas.*"]].map(([a,b,txt])=>({a,b,txt}));
+const FR={"a": [0.2, 3.1], "b": [3.78, 6.65], "c": [7.32, 8.98], "d": [9.66, 10.58]};
