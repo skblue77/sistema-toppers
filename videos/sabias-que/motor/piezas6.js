@@ -1,0 +1,23 @@
+// Piezas de la septima tanda
+// perrito (sentado o caminando); cu color del cuerpo, ca color de la cara
+function can(x,y,s,{dir=1,t=0,mx=.3,my=0,ab=1,cejas=0,boca=1,cola=0,rot=0,cab=0,anda=0,ore=0,cu='#f3ead9',ca='#5a3d2e',pa='#fffaf2',arnes=0,echado=0}={}){G(x,y,rot,[s*dir,s],()=>{const w=cola?Math.sin(t*cola)*.35:.05*Math.sin(t*1.5),som=mz(cu,'#8a6a50',.25);
+  if(echado){G(-150,-50,w+.5,1,()=>T('M0,0 C-50,0 -80,-30 -70,-60',cu,34));F('M-170,0 C-190,-110 -80,-140 20,-130 C110,-124 130,-60 120,0Z',cu);O(-90,-34,70,40,som);RR(60,-36,120,34,17,cu);RR(30,-30,120,30,15,som)}
+  else if(anda){const p=Math.sin(t*9)*30;for(const[a,q]of[[-120,1],[-84,-1],[60,1],[96,-1]])T(`M${a},-90 L${a+p*q},-14`,q>0?cu:som,34),O(a+p*q+8,-10,26,14,pa);G(-140,-170,-.6+w,1,()=>T('M0,0 C-40,-40 -60,-100 -10,-120 C30,-124 30,-80 0,-76',cu,38));F('M-160,-120 C-170,-210 -60,-220 60,-214 C130,-210 150,-150 130,-100 C60,-70 -110,-66 -160,-120Z',cu)}
+  else{G(-104,-40,w,1,()=>T('M0,0 C-70,-10 -110,-80 -60,-120 C-20,-140 0,-100 -34,-84',cu,38));F('M-120,0 C-140,-120 -80,-230 20,-240 C90,-230 110,-120 96,0Z',cu);O(-76,-38,62,46,som);for(const l of[34,84]){RR(l-20,-130,38,126,18,l>50?cu:som);O(l+2,-10,28,15,pa)}}
+  if(arnes&&!echado)T(anda?'M-40,-210 L-30,-90 M50,-212 L60,-90':'M-40,-214 Q30,-150 96,-190 M-60,-120 Q20,-80 100,-110','#d8324a',20);
+  G(echado?120:anda?110:40,echado?-96:anda?-230:-262,cab,1,()=>{for(const l of[-1,1])G(l*70,-62,l*(.2+ore*.5),1,()=>{F('M-36,24 C-40,-30 -10,-76 6,-84 C22,-60 44,-20 36,24Z',ca);F('M-14,-34 C-6,-60 2,-76 6,-84 C22,-60 34,-34 38,-6 C20,-14 0,-20 -14,-34Z',mz(ca,'#1a1010',.35))});O(0,0,104,90,ca);F('M0,-88 C16,-50 14,-20 50,12 C80,60 40,92 0,92 C-40,92 -80,60 -50,12 C-14,-20 -16,-50 0,-88Z',pa);mirada(0,-14,44,23,{mx,my,ab,cejas,piel:ca,t});O(0,24,19,14,'#2a1a1a');O(-5,19,6,4,'rgba(255,255,255,.6)');T('M0,36 l0,12','#2a1a1a',6);T(`M-30,${50-boca*4} Q-14,${50+boca*14} 0,48 Q14,${50+boca*14} 30,${50-boca*4}`,'#2a1a1a',6);if(boca>1.1)O(0,66,13,17,'#ff8fa0')})})}
+// casa sencilla de pueblo: base en y=0
+const casa6=(x,y,s,co,te,{luzv=0,puerta=1}={})=>G(x,y,0,s,()=>{RR(-150,-250,300,260,6,co);F('M-190,-236 L0,-390 L190,-236Z',te);T('M-190,-236 L0,-390 L190,-236',mz(te,'#1a1030',.3),12);for(const l of[-1,1]){RR(l*82-32,-190,64,70,8,luzv?'#ffe08a':'#8fb8dc','#fffaf0',8);T(`M${l*82},-190 l0,70 M${l*82-32},-155 l64,0`,'#fffaf0',6)}if(puerta)RR(-34,-112,68,122,[34,34,0,0],mz(co,'#4a2a20',.65))});
+// ciudad de noche o de dia, en dos filas
+const urbe=(t,{n=1,s=0,y0=1500,a,b}={})=>{const m=(p,q)=>mz(p,q,n);fondo([[0,a||m('#8fd0f0','#141a48')],[.75,b||m('#f6ead0','#6a5a94')]]);if(n>.4)estrellas(80,s+3,t,900,n);for(let f=0;f<2;f++)for(let i=0;i<8;i++){const x=-110+i*165+f*70,h=[620,380][f]+200*az(i,s+41+f),w=138,y=y0-h;RR(x,y,w,h+60,8,f?m('#b9a8c8','#2a2658'):m('#d3c8dc','#373068'));for(let j=0;j<Math.floor(h/70)-1;j++)for(let k=0;k<3;k++)if(az(i*31+j*7+k,s+f)>.42)RR(x+18+k*38,y+26+j*66,24,34,4,n>.4&&az(i*13+j*5+k,s+9)>.45?'#ffd98a':m('#ffffff','#4a4484'))}};
+// boca abierta de bostezo encima de un busto (k 0..1); mismo x,y,s del busto
+const boste=(x,y,s,k)=>{if(k<=.02)return;G(x,y,0,s,()=>{O(0,96,lp(18,40,k),lp(6,52,k),'#7a1f2e');if(k>.4)O(0,96+30*k,24*k,18*k,'#ff8fa0');for(const l of[-1,1])if(k>.6)T(`M${l*76},${26} q${l*8},10 ${l*2},22`,'rgba(150,210,255,.9)',7)})};
+// candado; ab 0 cerrado, 1 abierto
+const cand=(x,y,s,co='#e0a83c',tx='',ab=0,r=0)=>G(x,y,r,s,()=>{G(-34,-40,-ab*.75,1,()=>T('M0,10 L0,-40 C0,-92 68,-92 68,-40 L68,10','#8f98b4',20));RR(-68,-44,136,116,22,co);RR(-68,-44,40,116,[22,0,0,22],'rgba(255,255,255,.22)');if(tx)texto(tx,0,28,46,'#fff');else{O(0,4,14,14,'#3a2a20');RR(-7,6,14,34,5,'#3a2a20')}});
+const llave=(x,y,s,r=0,co='#ffd34f')=>G(x,y,r,s,()=>{c.beginPath();c.arc(-46,0,28,0,TAU);T2(co,15);T('M-16,0 L70,0 M44,0 L44,24 M66,0 L66,20',co,15)});
+// cronometro o reloj redondo con aguja k (0..1 = una vuelta) y numero al centro
+const crono=(x,y,s,k,tx,co='#d8324a')=>G(x,y,0,s,()=>{RR(-18,-150,36,40,8,'#8f98b4');RR(-34,-166,68,24,10,'#6a7494');O(0,0,122,122,'#6a7494');O(0,0,104,104,'#fffaf0');c.beginPath();c.moveTo(0,0);c.arc(0,0,92,-Math.PI/2,-Math.PI/2+TAU*clamp(k,0,.9999));c.closePath();c.fillStyle=mz(co,'#ffffff',.55);c.fill();if(tx)texto(tx,0,32,92,'#17122b')});
+// sofa de frente, base en y=0
+const sofa6=(x,y,s,co='#7a68b8',w=700)=>G(x,y,0,s,()=>{const o=mz(co,'#1a1440',.3);RR(-w/2,-330,w,300,60,o);RR(-w/2+40,-170,w-80,130,34,co);RR(-w/2-50,-240,110,230,46,co);RR(w/2-60,-240,110,230,46,co);T(`M0,-160 L0,-50`,o,6);RR(-w/2+10,-20,40,30,6,'#3a2a3a');RR(w/2-50,-20,40,30,6,'#3a2a3a')});
+// silueta hueca (el que ya no esta)
+const huecoP=(x,y,s,t,o={})=>velo(.42,()=>G(x,y,0,1,()=>chibi(0,0,s,{ro:'#8a92b8',ro2:'#6a7298',pant:'#5a6288',gris:1,tipo:'nada',...o})));

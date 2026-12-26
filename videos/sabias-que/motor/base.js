@@ -94,8 +94,8 @@ function polilla(x,y,rot,s,{fase=0,esp=1,mx=.3,my=0,tipo='',ab=1,triste=0,t=0,bo
     if(lomo>0){c.save();c.globalCompositeOperation='screen';c.globalAlpha=lomo;T('M-118,-20 C-70,-50 -30,-50 -18,-50 C6,-66 50,-60 66,-42 C80,-52 100,-48 116,-34','rgba(200,226,255,1)',13);c.restore()}
   })}
 // ---------- personas ----------
-function busto(x,y,s,{ella=0,mx=0,my=0,cejas=0,boca=0,ab=1,sorpresa=0,sudor=0,rot=0,resp=0,manos,ro,ro2,parte='',tipo='',gris=0}={}){
-  const piel=ella?'#f6bf98':'#efb48c',som=ella?'#e09c74':'#d99468',R1=ro||(ella?'#c9425e':'#3f78c4'),R2=ro2||(ella?'#a42f4b':'#2d5c9f'),pe=ella?'#3a1d33':'#2b1b2c';
+function busto(x,y,s,{ella=0,mx=0,my=0,cejas=0,boca=0,ab=1,sorpresa=0,sudor=0,rot=0,resp=0,manos,ro,ro2,parte='',tipo='',gris=0,pelo}={}){
+  const piel=ella?'#f6bf98':'#efb48c',som=ella?'#e09c74':'#d99468',R1=ro||(ella?'#c9425e':'#3f78c4'),R2=ro2||(ella?'#a42f4b':'#2d5c9f'),pe=pelo||(ella?'#3a1d33':'#2b1b2c');
   G(x,y,0,s,()=>{
     if(ella&&parte!='cabeza')F('M-112,-60 C-150,40 -140,190 -128,300 C-100,330 -70,300 -62,240 L62,240 C70,300 100,330 128,300 C140,190 150,40 112,-60Z',pe);
     if(parte=='pelo')return;
