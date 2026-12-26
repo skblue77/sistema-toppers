@@ -40,7 +40,7 @@ const FIN2={
     meta:(t,k)=>{const q=ss(.2,.85,k);if(q>0)haces(0,-60,16,620,.35*q,t,3,'255,240,200');chibi(0,250,1.6,{...CH15,mx:0,my:lp(.6,-.5,k),cejas:lp(1,-.3,k),ab:lp(.2,1,q),boca:lp(-.6,1.8,k),...(q>.6?{manoI:[-140,-420],manoD:[140,-420]}:{manoI:[-60,-150],manoD:[60,-150]})});if(q>.6)for(let i=0;i<4;i++)regal20(-330+i*220,250-20*Math.abs(Math.sin(t*5+i)),1.0*ss(.6,.8+i*.05,q)+.001,['#e8485a','#3a8ac8','#5ab86a','#a85ac8'][i],0)},my_:1180,mx_:770,ap:[-60,-60],nE:.05,
     simb:t=>agujero20(0,-30,1.0,t)},
   koko:{K:'#ffa04a',mov:'salta',gy:1450,h:560,sinloma:1,mundo:(t,n)=>selva20(t,{n:Math.max(n,.85)}),cx:785,cy:890,R:290,
-    cosa:t=>roca13(['ERA SOLO','UN GATO'],'#5a5a7a',92),
+    cosa:t=>roca13(['ERA SOLO','UN GATO'],'#5a5a7a',80),
     testigos:(t,z)=>tres15(t,z,.95,(x,y,s,i,o)=>gatib(x,y,s*(i==1?1:.95),{...o,co:['#e8a05a','#8a90a0','#4a4454'][i]})),
     meta:(t,k)=>{const q=ss(.25,.8,k);chibi(-90,250,1.4,{...CH15,mx:.4,my:lp(.7,.1,k),cejas:lp(1,-.2,k),boca:lp(-.7,1.7,k),manoD:q>.7?[150,-190]:[60,-150]});if(q>.02)gatib(lp(420,170,q),250-30*Math.abs(Math.sin(q*9)),1.25,{t,co:'#e8a05a',dir:-1,mx:.4,my:-.4,cejas:-.3,boca:1.7,amor:q>.8?1:0,a:.95});if(q>.75)corazon(40,-330,1.0*ss(.75,1,q)*(1+.08*Math.sin(t*8)))},my_:1180,mx_:770,ap:[-60,-60],nE:.05,
     simb:t=>{corazon(0,-60,2.7);gatib(0,190,1.35,{t,mx:0,my:0,cejas:-.3,boca:1.7})}},

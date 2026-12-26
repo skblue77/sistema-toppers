@@ -167,7 +167,17 @@ const HER={
   frida:GENTE(typeof FRIK=='undefined'?{}:FRIK),
   hawki:{f:o=>hawf20(0,0,1,o),mano:1,z:.95},
   koko:{f:o=>gori(0,0,1,o),z:.95},
-  kante:GENTE(typeof KANT=='undefined'?{}:KANT)
+  kante:GENTE(typeof KANT=='undefined'?{}:KANT),
+  arco:{f:o=>arci(0,0,1,o),z:1.0},
+  marte:{f:o=>mart(0,0,1,o),z:1.0},
+  azul:{f:o=>balli(0,0,1,{...o,co:'#3a72c8'}),z:1.0},
+  masa:{f:o=>plasi(0,0,1,o),z:1.0},
+  vela:{f:o=>pati18(0,0,1,o),z:1.0},
+  selena:GENTE(typeof SELE=='undefined'?{}:SELE),
+  togo:{f:o=>husk(0,0,1,{...o,co:'#7e86a0'}),z:1.0},
+  sangre:GENTE(typeof HARR=='undefined'?{}:HARR),
+  winton:GENTE(typeof WINV=='undefined'?{}:WINV),
+  mane:GENTE(typeof MANU=='undefined'?{}:MANU)
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------

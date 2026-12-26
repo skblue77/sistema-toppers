@@ -43,7 +43,7 @@ const FIN2={
     meta:(t,k)=>{const q=ss(.2,.8,k);for(let i=0;i<4;i++)chibi(-255+i*170,170,1.0,{...FAM16[i],mx:i<2?.4*(1-2*q)*(i?-1:-1)+.1:.4*q-.1,my:lp(.5,-.1,k),cejas:lp(.9,-.1,k),boca:lp(-.5,1.8,k)});raices16([-255,-85,85,255],180,0,330,q,'#c88a4a',q,t)},my_:1150,mx_:750,ap:[-60,-60],nE:.05,
     simb:t=>alam(0,300,1.0,{t,mx:0,boca:1.7,mI:[-150,-300],mD:[150,-300]})},
   cheque:{K:'#4aff8a',mov:'salta',gy:1450,h:520,sinloma:1,mundo:(t,n)=>tarima(t,{n:1,col:'#8affb0'}),cx:785,cy:890,R:290,
-    cosa:t=>roca13(['YA','OLVÍDALO'],'#4a5a6a',96),
+    cosa:t=>roca13(['YA','OLVÍDALO'],'#4a5a6a',74),
     testigos:(t,z)=>gente15(t,z,[{ro:'#e0902a',pelo:'#8a5a2a'},JIMC,{ella:1,ro:'#8a5ac8',pelo:'#2a1c1e'}]),
     meta:(t,k)=>{const q=ss(.25,.8,k);chibi(-70,240,1.45,{...CH15,mx:.2,my:lp(.6,-.3,k),cejas:lp(1,-.3,k),boca:lp(-.7,1.8,k),manoD:[lp(70,130,q),lp(-150,-330,q)]});G(150,lp(120,-300,q),.08*Math.sin(t*4),lp(.5,1,q),()=>{RR(-90,-110,180,220,12,'#3a6ac8');RR(-90,-110,30,220,[12,0,0,12],'#2a4a94');texto('MI SUEÑO',14,10,32,'#fff',{w:900})});if(q>.7)brillos(150,-300,180,170,9,t,.9)},my_:1180,mx_:770,ap:[-60,-60],nE:.05,
     simb:t=>cheq(0,240,1.0,{t,mx:0,boca:1.7,mI:[-250,-330],mD:[250,-330]})}
