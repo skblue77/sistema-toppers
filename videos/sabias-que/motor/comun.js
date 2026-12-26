@@ -1,6 +1,7 @@
 // Lo que comparten todos los videos de la serie: tiempos, personas, efectos de dibujo, el clip final y el reparto de escenas.
 // Cada video define SUB (subtitulos), ESC (escenas), RAP (tramos rapidos), BARR (cortes con barrido) y negro(t) (el apagado).
-const FIN=45.667,CORTE=33.3,CLIP=33.85,AMOR=34.86;
+// los de CORTOS duran 30 s: dato, frase en negro, escena sin voz y el rayo; el final empieza antes, pero es el mismo
+const CORTOS=['flor','foco'],_corto=CORTOS.includes(new URLSearchParams(location.search).get('v')),FIN=_corto?30:45.667,CORTE=_corto?22.519:33.3,CLIP=33.85,AMOR=34.86;
 // mezcla de dos colores #rrggbb
 const _hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mz=(a,b,k)=>{const p=_hx(a),q=_hx(b);k=clamp(k);return'#'+p.map((v,i)=>Math.round(lp(v,q[i],k)).toString(16).padStart(2,'0')).join('')};
 const entero=t=>Math.round(t*30)/30;   // el cuadro exacto: los numeros y las letras no se desenfocan
@@ -36,7 +37,7 @@ function clip(t,img){c.fillStyle='#000';c.fillRect(0,0,W,H);const g=Math.max(...
 let TF=null;   // tiempo del cuadro: decide la escena, para que el desenfoque nunca mezcle dos escenas en un corte
 function escena(t){const f=TF==null?t:TF;if(f>=CORTE-1e-6){negro(Math.max(t,CORTE));return}const e=ESC.find(q=>f>=q[0]-1e-6&&f<q[1]-1e-6);t=clamp(t,e[0],e[1]-1e-4);let dx=0;for(const [z,s] of BARR)if(s){if(t<z&&t>z-.13)dx=-W*.55*Math.pow((t-z+.13)/.13,3);if(t>=z&&t<z+.2)dx=W*.5*Math.pow(1-(t-z)/.2,3)}
   if(dx){todo('#120c30')}c.save();if(dx)c.translate(dx,0);e[2](t);if(dx){c.restore();c.save()}c.restore()}
-function textos(t){const s=SUB.find(q=>t>=q.a&&t<q.b);if(s&&t<CORTE)subtitulo(s,t)}
+function textos(t){if(typeof SINSUB!='undefined'&&SINSUB(t))return;const s=SUB.find(q=>t>=q.a&&t<q.b);if(s&&t<CORTE)subtitulo(s,t)}
 // ---------- persona de cuerpo entero (los pies en y=0) ----------
 function chibi(x,y,s,{ella=0,dir=1,paso=0,anda=0,manoI,manoD,ro,ro2,pant,sent=0,...o}={}){const R=ro||(ella?'#c9425e':'#3f78c4'),pi=ella?'#f6bf98':'#efb48c',pa=pant||(ella?'#3b2a5e':'#27305f'),cx=()=>({ella,ro:R,...o});
   G(x,y,0,[s*dir,s],()=>{const sw=Math.sin(paso)*36*anda,bob=-Math.abs(Math.cos(paso))*9*anda;

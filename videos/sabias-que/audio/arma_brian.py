@@ -2,7 +2,7 @@
 con pausas naturales, hace el reloj MAPA que lleva los dibujos y efectos (clavados en tiempos.json) a su palabra y escribe mus/<video>/voz.wav y motor/voz_<video>.js"""
 import soundfile as sf,numpy as np,subprocess,json,sys,re,unicodedata,difflib,os,sherpa_onnx as so
 from scipy.signal import resample_poly
-from guiones import G
+from guiones import G,CORTOS
 AQ=os.path.dirname(os.path.abspath(__file__));SR=48000;N=int(45.667*SR);FINVOZ=33.1;vid=sys.argv[1];g=G[vid];TI=json.load(open(AQ+'/tiempos.json')).get(vid);NUEVO=TI is None   # los de la tercera tanda no tienen tiempos viejos: sus escenas se escriben con los de la voz
 PED=json.load(open(AQ+'/pedidos.json')).get(vid,{}) if os.path.exists(AQ+'/pedidos.json') else {}
 NUM={'365':'trescientos sesenta y cinco','1869':'mil ochocientos sesenta y nueve','1977':'mil novecientos setenta y siete','62':'sesenta y dos','53':'cincuenta y tres','47':'cuarenta y siete','*4 c':'*cuatro c','*25 ':'*veinticinco ','96':'noventa y seis','*18 h':'*dieciocho h','*90 d':'*noventa d','*15 a':'*quince a','*13 m':'*trece m','*20 a':'*veinte a','*45 t':'*cuarenta y cinco t','*3 s':'*tres s'}   # como se escribe -> como se dice
@@ -50,7 +50,9 @@ def trozos(i):
     for h0,h1 in huecos(a+.1,b-.1,.20):tr.append((q,h0+.04));q=h1-.03
     return tr+[(q,b)]
 # una sola velocidad para todo el guion: la minima que deja respirar entre frases
-TR=[trozos(i) for i in range(len(g))];lon=[sum(z[1]-z[0] for z in t) for t in TR];HI=[[min(float(os.environ.get("DENTRO",.30)),max(.12,t[m][0]-t[m-1][1]+.04)) for m in range(1,len(t))] for t in TR];TOT=FINVOZ-.2
+TR=[trozos(i) for i in range(len(g))];lon=[sum(z[1]-z[0] for z in t) for t in TR];HI=[[min(float(os.environ.get("DENTRO",.30)),max(.12,t[m][0]-t[m-1][1]+.04)) for m in range(1,len(t))] for t in TR]
+if vid in CORTOS:FINVOZ=.2+sum(lon)+sum(map(sum,HI))+float(os.environ.get('PAUSA',.62))*(len(g)-1)   # en los cortos la voz ocupa lo suyo y el resto se actua sin hablar
+TOT=FINVOZ-.2
 AIRE=float(os.environ.get('AIRE',.30));te=1.
 while TOT-sum(lon)/te-sum(map(sum,HI))/te<AIRE*(len(g)-1) and te<1.6:te+=.005
 te=te if te>1.01 else 1.;libre=TOT-sum(lon)/te-sum(map(sum,HI))/te

@@ -1,4 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
+CORTOS=('flor','foco')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -707,7 +708,7 @@ G={
 ("g","Envíaselo a tu amigo... el que siempre perdona.","*Envíaselo*|a *tu amigo…*|el que *siempre perdona.*")],
 'toro':[
 ("a","¿Sabías que al toro... no le enoja el color rojo?","*¿Sabías que*|al *toro…*|*no le enoja*|el *color rojo?*"),
-("b","Ni siquiera lo distingue. Lo que lo prende... es que se lo mueven.","Ni siquiera|*lo distingue.*|Lo que *lo prende…*|es que *se lo mueven.*"),
+("b","Casi ni lo distingue. Lo que lo prende... es que se lo mueven.","Casi ni|*lo distingue.*|Lo que *lo prende…*|es que *se lo mueven.*"),
 ("c","En una prueba, ignoró al de rojo... que estaba quieto. Y persiguió a los que corrían.","En una prueba,|*ignoró al de rojo…*|que estaba *quieto.*|Y *persiguió*|a los que *corrían.*"),
 ("d","No era el color. Era el movimiento.","*No era* el color.|Era *el movimiento.*"),
 ("e","A ti te hacen igual. Ya estás tranquilo... y te mueven el trapito. Un like. Una historia. Un hola.","*A ti* te hacen igual.|Ya estás *tranquilo…*|y te mueven|*el trapito.*|*Un like.*|*Una historia.*|*Un hola.*"),
@@ -768,4 +769,78 @@ G={
 ("d","Y en la mañana, tiembla... y vuelve a volar.","Y *en la mañana,*|*tiembla…*|y *vuelve a volar.*"),
 ("e","Tú también has tenido noches así. Que no sientes nada. Que te apagas.","*Tú* también has tenido|*noches así.*|Que *no sientes nada.*|Que *te apagas.*"),
 ("f","Pero no se acabó. Nada más... es de noche.","Pero *no se acabó.*|Nada más…|*es de noche.*"),
-("g","Envíaselo a esa persona... que hoy anda apagada.","*Envíaselo*|a *esa persona…*|que *hoy anda apagada.*")]}
+("g","Envíaselo a esa persona... que hoy anda apagada.","*Envíaselo*|a *esa persona…*|que *hoy anda apagada.*")],
+'serpiente':[
+("a","¿Sabías que una serpiente se queda casi ciega... antes de cambiar de piel?","*¿Sabías que*|una *serpiente*|se queda *casi ciega…*|antes de *cambiar de piel?*"),
+("b","Los ojos se le ponen azules. No ve bien. Y se esconde.","Los ojos se le ponen|*azules.*|*No ve bien.*|Y *se esconde.*"),
+("c","Anda de malas. No tiene hambre. Parece enferma.","Anda *de malas.*|No tiene *hambre.*|*Parece enferma.*"),
+("d","Pero no está enferma. Está cambiando.","Pero *no está* enferma.|Está *cambiando.*"),
+("e","Tú también andas así. No ves claro. No quieres ver a nadie. Y piensas que algo está mal contigo.","*Tú* también|*andas así.*|No ves *claro.*|No quieres|*ver a nadie.*|Y piensas que algo|*está mal contigo.*"),
+("f","Espérate unos días. A ella se le aclaran los ojos... y deja lo viejo atrás.","*Espérate* unos días.|A ella *se le aclaran*|*los ojos…*|y deja|*lo viejo atrás.*"),
+("g","Envíaselo a esa persona... que anda bien perdida.","*Envíaselo*|a *esa persona…*|que *anda bien perdida.*")],
+'telefono':[
+("a","¿Sabías que en Japón hay un teléfono sin línea... para llamar a los que ya no están?","*¿Sabías que*|*en Japón* hay|un teléfono *sin línea…*|para llamar|a *los que ya no están?*"),
+("b","Un señor lo puso en su jardín, cuando murió su primo.","Un señor lo puso|en *su jardín,*|cuando *murió su primo.*"),
+("c","Nadie contesta. Y aun así... han ido más de treinta mil personas.","*Nadie contesta.*|Y aun así…|han ido más de|*treinta mil personas.*"),
+("d","Él quería que el viento... se llevara sus palabras.","Él quería que *el viento…*|se llevara|*sus palabras.*"),
+("e","Tú también tienes un chat así. Escribes todo. Lo lees. Y no lo mandas.","*Tú* también tienes|*un chat así.*|*Escribes* todo.|*Lo lees.*|Y *no lo mandas.*"),
+("f","Dilo en voz alta. No es para que te oiga... es para soltarlo.","*Dilo* en voz alta.|No es para que|*te oiga…*|es para *soltarlo.*"),
+("g","Mándaselo a alguien... que se quedó con algo por decir.","*Mándaselo*|a *alguien…*|que se quedó|*con algo por decir.*")],
+'doradilla':[
+("a","¿Sabías que hay una planta que parece muerta... y revive con agua?","*¿Sabías que*|hay *una planta*|que *parece muerta…*|y *revive con agua?*"),
+("b","Se llama doradilla. Vive en el desierto. Se seca, se hace bolita... y aguanta años.","Se llama *doradilla.*|Vive en *el desierto.*|*Se seca,*|*se hace bolita…*|y *aguanta años.*"),
+("c","La ves café. Tiesa. Cualquiera la tira.","La ves *café.*|*Tiesa.*|Cualquiera *la tira.*"),
+("d","Pero le cae agua, y en unas horas... se abre. Poco a poco, se pone verde.","Pero *le cae agua,*|y en *unas horas…*|*se abre.*|*Poco a poco,*|se pone *verde.*"),
+("e","A ti también te vieron así. Ya no salías. Ya no te reías. Ya no querías a nadie.","*A ti* también|*te vieron así.*|Ya *no salías.*|Ya *no te reías.*|Ya *no querías*|*a nadie.*"),
+("f","No era el final. Era... falta de agua.","*No era* el final.|Era… *falta de agua.*"),
+("g","Envíaselo a tu amigo... el que dice que ya no siente nada.","*Envíaselo*|a *tu amigo…*|el que dice que|*ya no siente nada.*")],
+'cabra':[
+("a","¿Sabías que hay cabras que se caen del susto... pero no se desmayan?","*¿Sabías que*|hay *cabras*|que *se caen del susto…*|pero *no se desmayan?*"),
+("b","Algo las asusta, se ponen tiesas... y se van de lado.","*Algo* las asusta,|se ponen *tiesas…*|y *se van de lado.*"),
+("c","Pero están despiertas. Lo ven todo. Nada más... no se pueden mover.","Pero están *despiertas.*|*Lo ven todo.*|Nada más…|*no se pueden mover.*"),
+("d","Y a los pocos segundos... se paran, y siguen comiendo.","Y a los *pocos segundos…*|*se paran,*|y *siguen comiendo.*"),
+("e","A ti también te pasó. Te dijo: tenemos que hablar. Y te quedaste ahí... sin decir nada.","*A ti* también|*te pasó.*|Te dijo:|*tenemos que hablar.*|Y *te quedaste ahí…*|*sin decir nada.*"),
+("f","No es que no te importara. Fue el susto. Ya te puedes parar.","No es que|*no te importara.*|Fue *el susto.*|*Ya te puedes parar.*"),
+("g","Mándaselo a tu amigo... el que se quedó congelado.","*Mándaselo*|a *tu amigo…*|el que *se quedó congelado.*")],
+'piedra':[
+("a","¿Sabías que hay piedras en el desierto... que se mueven solas?","*¿Sabías que*|hay *piedras*|en *el desierto…*|que *se mueven solas?*"),
+("b","Algunas pesan más de trescientos kilos. Y dejan su camino marcado.","Algunas pesan más de|*trescientos kilos.*|Y dejan|*su camino marcado.*"),
+("c","Por años, nadie las vio moverse. Nadie sabía cómo.","Por años,|*nadie las vio* moverse.|*Nadie sabía* cómo."),
+("d","Era hielo. Una capa muy fina... y un viento suave.","*Era hielo.*|Una capa *muy fina…*|y un *viento suave.*"),
+("e","Tú también avanzas así. Un día no revisas su perfil. Otro día no lloras. Y juras que sigues en el mismo lugar.","*Tú* también|*avanzas así.*|Un día *no revisas*|*su perfil.*|Otro día *no lloras.*|Y juras que sigues|en *el mismo lugar.*"),
+("f","Voltea. Mira todo... lo que ya caminaste.","*Voltea.*|*Mira todo…*|lo que *ya caminaste.*"),
+("g","Envíaselo a esa persona... que cree que no ha avanzado.","*Envíaselo*|a *esa persona…*|que cree que|*no ha avanzado.*")],
+'nariz':[
+("a","¿Sabías que siempre estás viendo tu nariz... y no te das cuenta?","*¿Sabías que*|siempre *estás viendo*|*tu nariz…*|y *no te das cuenta?*"),
+("b","Ahí está. Enfrente de tus ojos. Toda la vida.","*Ahí está.*|Enfrente de *tus ojos.*|*Toda la vida.*"),
+("c","Pero tu cerebro la borra. Porque siempre está. Porque nunca cambia.","Pero *tu cerebro*|*la borra.*|Porque *siempre está.*|Porque *nunca cambia.*"),
+("d","Ya la viste... ¿verdad?","*Ya la viste…*|*¿verdad?*"),
+("e","Así tienes a alguien. Que te pregunta si ya comiste. Que te espera despierto. Y tú, viendo el teléfono... a ver si te escribió esa persona.","Así *tienes a alguien.*|Que te pregunta|*si ya comiste.*|Que *te espera* despierto.|Y tú, *viendo el teléfono…*|a ver si te escribió|*esa persona.*"),
+("f","No es que no esté. Es que ya no lo ves. Voltea.","No es que *no esté.*|Es que *ya no lo ves.*|*Voltea.*"),
+("g","Mándaselo a quien siempre ha estado.","*Mándaselo*|a quien *siempre*|*ha estado.*")],
+'vaca':[
+("a","¿Sabías que hay vacas... que tienen mejor amiga?","*¿Sabías que*|hay *vacas…*|que tienen *mejor amiga?*"),
+("b","Las separaron del grupo media hora. A unas, con su amiga. A otras... con cualquiera.","Las separaron del grupo|*media hora.*|A unas, *con su amiga.*|A otras…|*con cualquiera.*"),
+("c","Con su amiga, el corazón les latía más despacio.","*Con su amiga,*|el corazón les latía|*más despacio.*"),
+("d","No arregló nada. Nada más... estaba ahí.","*No arregló* nada.|Nada más…|*estaba ahí.*"),
+("e","Tú también tienes a alguien así. No te da consejos. No te resuelve la vida. Llega... y te trae comida.","*Tú* también tienes|a *alguien así.*|No te da *consejos.*|No te *resuelve la vida.*|*Llega…*|y *te trae comida.*"),
+("f","Y el corazón... se te baja solito.","Y *el corazón…*|*se te baja solito.*"),
+("g","Mándaselo a tu mejor amistad. Y dile: eres mi vaca.","*Mándaselo*|a tu *mejor amistad.*|Y dile:|*eres mi vaca.*")],
+'flor':[   # corto de 30 s: la frase c y la d van en pantalla negra y despues la escena sin voz
+("a","¿Sabías que hay una flor que se abre... una sola noche?","*¿Sabías que*|hay *una flor*|que *se abre…*|*una sola noche?*"),
+("b","Y cuando sale el sol... se cierra.","Y cuando *sale el sol…*|*se cierra.*"),
+("c","Tú también te abriste.","*Tú también*|*te abriste.*"),
+("d","Y esa persona... llegó al otro día.","Y *esa persona…*|llegó *al otro día.*")],
+'caja':[
+("a","¿Sabías que quieres más algo... solo porque tú lo armaste?","*¿Sabías que*|*quieres más* algo…|solo porque|*tú lo armaste?*"),
+("b","A unas personas les dieron una caja para armar. A otras... ya hecha.","A unas personas|les dieron *una caja*|*para armar.*|A otras…|*ya hecha.*"),
+("c","Las que la armaron pagaban mucho más por ella. Y era la misma caja.","Las que *la armaron*|*pagaban mucho más*|por ella.|Y era *la misma caja.*"),
+("d","Le dicen el efecto IKEA.","Le dicen|*el efecto IKEA.*"),
+("e","Por eso te cuesta soltar. Esa relación la armaste tú. Tú pusiste las ganas. Tú juntabas las piezas.","Por eso|*te cuesta soltar.*|Esa relación|*la armaste tú.*|Tú pusiste *las ganas.*|Tú juntabas *las piezas.*"),
+("f","Pero que te haya costado... no quiere decir que valga.","Pero que *te haya costado…*|no quiere decir|*que valga.*"),
+("g","Mándaselo a tu amigo... el que sigue armando solo.","*Mándaselo*|a *tu amigo…*|el que *sigue armando solo.*")],
+'foco':[   # corto de 30 s
+("a","¿Sabías que la gente te mira mucho menos... de lo que crees?","*¿Sabías que*|*la gente* te mira|*mucho menos…*|de lo que *crees?*"),
+("b","Se llama efecto foco.","Se llama|*efecto foco.*"),
+("c","Tú subes una historia... para una sola persona.","Tú *subes una historia…*|para *una sola persona.*"),
+("d","Y esa persona... ni la vio.","Y *esa persona…*|*ni la vio.*")]}

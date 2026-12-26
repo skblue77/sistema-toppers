@@ -21,4 +21,4 @@ def sube(t,d,g=-24,a=500,b=2400,s=0,pan=0,nombre=''):A(barrido(d,[(0,a),(d*.9,b)
 def lat(t,g=-11,nombre=''):A(sub(.26,92,46,.02,.08,2.,.5),t,g,0,name=nombre);A(sub(.22,78,42,.02,.07,2.,.5),t+.17,g-4)
 def pip(t,g=-20,d=.10,f=980,nombre='',pan=.15):q=tt(d);A(norm(np.sin(TAU*f*q)+.15*np.sin(TAU*2*f*q))*env(d,[(0,0),(.006,1),(d-.02,.9),(d,0)]),t,g,pan,small=-14,name=nombre)
 def redoble():   # final de la serie: crece, se apaga la luz y entra el clip
-    A(barrido(.55,[(0,180),(.55,1600)],1.1,[(0,0),(.5,1),(.55,0)],55),32.75,-20,name='crece con el redoble');A(B('q_apaga'),33.255,-6,-.2,small=-10,big=-16,name='se apaga');A(sub(.7,95,34,.08,.26,2.,.4),33.3,-9,big=-14);clip_final()
+    A(barrido(.55,[(0,180),(.55,1600)],1.1,[(0,0),(.5,1),(.55,0)],55),CORTE-.55,-20,name='crece con el redoble');A(B('q_apaga'),CORTE-.045,-6,-.2,small=-10,big=-16,name='se apaga');A(sub(.7,95,34,.08,.26,2.,.4),CORTE,-9,big=-14);clip_final()

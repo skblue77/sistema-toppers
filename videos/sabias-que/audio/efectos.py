@@ -4,9 +4,11 @@ import sonidos as so
 so.TUN=-.05;so.TRAS=0        # la cancion esta en Mi menor, 5 centesimos por debajo de La 440
 from sonidos import *
 from scipy.signal import resample_poly
-FIN=45.667;CORTE=33.3;AMOR=34.93
+from guiones import CORTOS
+V_=os.path.basename(sys.argv[0]).split('_')[0];CORTO=V_ in CORTOS;DES=10.781 if CORTO else 0     # los cortos (30 s) llevan el final 10.781 s antes
+FIN=30. if CORTO else 45.667;CORTE=33.3-DES;AMOR=34.93-DES
 M=Mezcla(FIN);A=M.add;B=lambda n,**k:norm(banco(n,**k));rg=np.random.default_rng(5)
-V_=os.path.basename(sys.argv[0]).split('_')[0];_f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor/voz_'+V_+'.js')      # reloj: hora vieja -> hora nueva
+_f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor/voz_'+V_+'.js')      # reloj: hora vieja -> hora nueva
 if os.path.exists(_f) and 'MAPA=' in open(_f).read():
     import json;_m=np.array(json.loads(open(_f).read().split('MAPA=')[1].split(';')[0]));M.reloj=lambda t:np.interp(t,_m[:,1],_m[:,0])
 def curva(t,p):p=np.array(p,float);return np.interp(t,p[:,0],p[:,1])
@@ -35,7 +37,7 @@ def mezclar():   # python <video>_efectos.py carpeta_con_musica_y_voz salida
     voz=lee('voz.wav')*db(E('VOZ',1.0));mus=lee('musica.wav')*db(E('MUS',-8.5));fx=filt(M.out(),35)*db(E('EFX',.8))
     e=np.sqrt(media((voz**2).mean(1),.05));h=np.clip(e/.03,0,1);from scipy.ndimage import maximum_filter1d,uniform_filter1d
     q=h[::441];q=maximum_filter1d(q,31);q=uniform_filter1d(q,21);h=np.interp(np.arange(N),np.arange(len(q))*441,q)     # la musica baja cuando habla y vuelve sola en las pausas
-    SUBE=E('SUBE',6);mus*=db(np.interp(t,[0,.1,33.3,33.9,34.8,34.92,45.0,45.62,45.667],[SUBE,SUBE,SUBE,SUBE+2,SUBE+5,E('CLIP',12.5),E('CLIP',12.5),E('CLIP',12.5)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
+    SUBE=E('SUBE',6);mus*=db(np.interp(t,[0,.1,CORTE,CORTE+.6,CORTE+1.5,CORTE+1.62]+([29.5,29.95,30.] if CORTO else [45.0,45.62,45.667]),[SUBE,SUBE,SUBE,SUBE+2,SUBE+5,E('CLIP',12.5),E('CLIP',12.5),E('CLIP',12.5)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
     fx*=db(-E('BAJA',4.5)*h)[:,None]
     hu=(h*E('HUECO',.55))[:,None];mus-=filt(mus,900,5500)*hu;fx-=filt(fx,900,5500)*hu*.6      # en vez de forzar la voz, se le abre sitio donde se entienden las palabras
     sf.write(out+'/p_voz.wav',voz,SR,subtype='FLOAT');sf.write(out+'/p_mus.wav',mus,SR,subtype='FLOAT');sf.write(out+'/p_fx.wav',fx,SR,subtype='FLOAT')
