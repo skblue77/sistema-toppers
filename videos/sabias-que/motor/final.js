@@ -137,7 +137,17 @@ const HER={
   cobre:{f:o=>libe(0,0,1,o),z:.95},
   collins:GENTE(typeof COLL=='undefined'?{}:COLL),
   pando:{f:o=>alam(0,0,1,o),z:.92},
-  cheque:{f:o=>cheq(0,0,1,o),z:1.05}
+  cheque:{f:o=>cheq(0,0,1,o),z:1.05},
+  miel:{f:o=>mielu(0,0,1,o),z:1.02},
+  everest:{f:o=>evere(0,0,1,o),z:.95},
+  paleta:{f:o=>palin(0,0,1,o),z:1.0},
+  arroz:{f:o=>murit(0,0,1,o),z:1.0},
+  jordan:{f:o=>balon17(0,0,1,o),z:1.05},
+  hedy:GENTE(typeof HEDY=='undefined'?{}:HEDY),
+  zapas:{f:o=>zapi(0,0,1,o),z:1.0},
+  pele:GENTE(typeof PELN=='undefined'?{}:PELN),
+  tres:{f:o=>pulpi(0,0,1,o),z:.98},
+  groen:{f:o=>tibug(0,0,1,o),z:1.05}
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------

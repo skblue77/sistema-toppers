@@ -1,0 +1,26 @@
+// LA MIEL (casi nunca se echa a perder). Corto de 30 s. Las horas salen de la voz
+const S1=cor('b'),S2=cor('c'),S3=cor('d'),S4=FR.d[1]+.4,LA=CORTE-S4,A1=S4+LA*.2,A2=S4+LA*.42,A3=S4+LA*.64,A4=S4+LA*.87;
+const SINSUB=t=>t>=S2-.05;
+const EL18={ro:'#3f78c4',ro2:'#2f5fa4'},ELLA18={ella:1,ro:'#e0902a',ro2:'#b8701a',pelo:'#5a3020'},ELV18={...EL18,pelo:'#d8d4de',pant:'#5a5468'},ELLAV18={...ELLA18,pelo:'#dcd6e0'};
+const telar=(x,y,s,k)=>{if(k>0)G(x,y,0,s,()=>{for(let i=0;i<5;i++){const A=i*Math.PI/8;T(`M0,0 L${200*Math.cos(A)*k},${200*Math.sin(A)*k}`,'rgba(255,255,255,.7)',4)}for(let j=1;j<5;j++){c.beginPath();for(let i=0;i<5;i++){const A=i*Math.PI/8,r=j*44*k;c[i?'lineTo':'moveTo'](r*Math.cos(A),r*Math.sin(A))}T2('rgba(255,255,255,.55)',3)}})};
+const cuchM=(x,y,s,r)=>G(x,y,r,s,()=>{RR(-9,-330,18,250,8,'#a8703a');for(let i=0;i<5;i++)O(0,-70+i*22,34-Math.abs(i-2)*6,12,i%2?'#c88a4a':'#a8703a');F('M-26,20 C-20,60 -10,70 0,120 C10,70 20,60 26,20Z','#f2a31e')});
+const mesaM=(n=0)=>{RR(-40,1500,1160,56,14,mz('#c88a4a','#5a4468',n));RR(-40,1552,1160,500,0,mz('#a86a34','#46345c',n))};
+// ---------- 1. casi nunca se echa a perder ----------
+function e1(t){const z=pal('casi nunca')-.12;CAM(540,lp(990,1000,li(0,z,t)),lp(1.12,1.0,ss(0,1.3,t)),0,()=>{panal17(t);if(t>=z)haces(540,1100,18,1600,.3,t,3,'255,250,210');mielu(540,1500,2.05,{t,mx:.3*Math.sin(t*1.8),my:-.05,cejas:t<z?.1:-.3,boca:t<z?1.1:1.8,...(t>=z?{mI:[-250,-330],mD:[250,-330]}:{})});if(t>=z+.35)brillos(540,1150,430,400,12,t,.9)});if(t>=z){G(540,400,.04*Math.sin(t*3),1.0*pop(z+.1,t)+.001,()=>{RR(-250,-92,500,184,22,'#fffaf0','#c8283e',14);texto('VENCE:',0,-14,64,'#3a3450',{w:900});texto('CASI NUNCA',0,60,58,'#c8283e',{w:900})})}pastilla('¿SABÍAS QUE…?',210,pop(-.12,t,.35)*(1-ss(z-.35,z-.15,t)))}
+// ---------- 2. pasan los anos y sigue dulce ----------
+function e2(t){const q=pal('años y años.')-.3,z=pal('Y sigue dulce.')-.12,k=li(q,z,t),n=t<q?0:.5-.5*Math.cos(k*Math.PI*6);if(t<z)CAM(540,1000,lp(1.0,1.08,li(S1,z,t)),0,()=>{despe17(t,{n:n*.7});mielu(540,1590,1.75,{t,mx:t<q?0:.5*Math.sin(t*5),my:-.1,cejas:0,boca:.9});if(t<q){const u=pop(S1+.1,t);T(`M${540-190*u},${830} h${380*u}`,'rgba(255,255,255,.0)',4)}telar(20,560,1.0,k);telar(20,1180,.8,li(.3,1,k));for(let i=0;i<26;i++)O(540+(az(i,1)-.5)*500,860+az(i,2)*20,10*k+.01,6*k+.01,'rgba(240,235,225,.8)')});
+  else CAM(540,1000,lp(1.0,1.08,li(z,S2,t)),0,()=>{panal17(t);haces(540,1000,18,1600,.3,t,3,'255,250,210');mielu(470,1580,1.8,{t,tapa:0,mx:.5,my:-.3,cejas:-.3,boca:1.8});const u=sal(li(z,z+.4,t));cuchM(lp(980,800,u),lp(560,860,u),1.5,.35+.05*Math.sin(t*5));brillos(700,820,300,220,10,t,.9)});
+  if(t>=q&&t<z){const A=Math.max(1,Math.round(lp(1,30,ent(k))));calen(540,380,1.05,'AÑO',''+A,{r:.03*Math.sin(t*14)})}if(t>=z)letrero('SIGUE DULCE',540,400,-.03,1.3*pop(z+.1,t),0,'#c8781a')}
+// ---------- en negro ----------
+function e3(t){negro10(t,'c',[['LO QUE ES'],['DE VERDAD…']],-1)}
+function e4(t){negro10(t,'d',[['NO TIENE FECHA'],['DE VENCIMIENTO.']],1,'#ffc02a')}
+// ---------- sin voz: la misma mesa, la misma miel, toda una vida ----------
+const pareja=(t,A,B,n,o={})=>{chibi(280,1660,1.6,{...A,mx:.6,my:0,cejas:-.2,boca:1.4,...o.a});chibi(800,1660,1.6,{...B,dir:-1,mx:.6,my:0,cejas:-.2,boca:1.4,...o.b});mesaM(n);mielu(540,1510,.62,{t,mx:.3*Math.sin(t*2),boca:1.3,tapa:o.tapa??0})};
+function a1(t){const u=li(S4,A1,t);CAM(540,1000,lp(1.0,1.07,u),0,()=>{cocina14(t);pareja(t,EL18,ELLA18,0,{a:{manoD:[150,-250+10*Math.sin(t*8)]},b:{boca:1.8}});G(280+150*1.6,1660-250*1.6,0,1,()=>{RR(-50,-40,100,64,18,'#e8b06a');O(0,-36,46,16,'#ffc83a')});if(u>.5)corazon(540,760,1.0*pop(S4+(A1-S4)*.5,t))});}
+function a2(t){const u=li(A1,A2,t),k=ss(.1,.9,u),q=u*4%1;CAM(540,1000,lp(1.0,1.04,u),0,()=>{const n=.5-.5*Math.cos(u*TAU*4);cocina14(t,{n:n*.8});const A={...EL18,pelo:mz('#2b1b2c','#d8d4de',k)},B={...ELLA18,pelo:mz('#5a3020','#dcd6e0',k)};pareja(t,A,B,n*.8,{a:{boca:1.0,my:.1*Math.sin(t*6)},b:{boca:1.0}})});calen(540,430,1.0,'AÑO',''+Math.round(lp(1,50,k)),{r:.03*Math.sin(t*14)})}
+function a3(t){const u=li(A2,A3,t),k=sal(li(.1,.5,u));CAM(540,lp(1000,1080,u),lp(1.05,1.22,u),0,()=>{cocina14(t,{n:.15});pareja(t,ELV18,ELLAV18,.1,{a:{manoD:[lp(70,176,k),lp(-160,-300,k)],boca:1.2},b:{boca:u>.5?1.7:1.0,ab:u>.6?.3:1,my:-.1}});G(280+lp(70,176,k)*1.6,1660-lp(160,300,k)*1.6,0,1,()=>{RR(-50,-40,100,64,18,'#e8b06a');O(0,-36,46,16,'#ffc83a')})})}
+function a4(t){const u=li(A3,A4,t);CAM(540,1000,lp(1.0,1.08,u),0,()=>{fondo([[0,'#ffb060'],[1,'#fff0c0']]);haces(540,1000,20,1600,.35,t,3,'255,250,220');piso('#d88a4a',1500);chibi(425,1640,1.8,{...ELV18,mx:.5,my:.1,cejas:-.2,ab:.12,boca:1.5,rot:.06,manoD:[120,-190]});chibi(665,1640,1.75,{...ELLAV18,dir:-1,mx:.5,my:.1,cejas:-.2,ab:.12,boca:1.5,rot:-.06});corazon(540,690,1.7*pop(A3+.15,t)*(1+.07*Math.sin(t*7)));mielu(540,1800,.9,{t,mx:0,my:-.5,amor:1,boca:1.7})});letrero('SIGUE DULCE',540,430,-.03,1.2*pop(A3+.3,t),0,'#c8781a')}
+function a5(t){const u=li(A4,CORTE,t),k=ss(0,.8,u);CAM(540,lp(1000,980,k),lp(1.0,1.12,k),0,()=>{panal17(t,{n:lp(0,.85,k)});mielu(540,1500,2.0,{t,mx:lp(.4,0,k),my:0,cejas:lp(-.1,-1,ss(.35,.8,u)),boca:lp(1.4,-.2,k),ab:lp(1,.75,k)})})}
+const ESC=[[0,S1,e1],[S1,S2,e2],[S2,S3,e3],[S3,S4,e4],[S4,A1,a1],[A1,A2,a2],[A2,A3,a3],[A3,A4,a4],[A4,CORTE,a5]];
+const RAP=[];
+const BARR=[[S1,1],[A2,1]];

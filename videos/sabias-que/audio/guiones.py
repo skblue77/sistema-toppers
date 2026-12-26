@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra','miel','everest','paleta','arroz','jordan')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -1308,4 +1308,70 @@ G={
 ("e","Tú también guardaste un sueño. En un cuaderno. En un cajón. Donde ya nadie pregunta.","Tú también|*guardaste un sueño.*|*En un cuaderno.*|*En un cajón.*|Donde *ya nadie pregunta.*"),
 ("f","No basta con soñarlo... pero tampoco lo tires.","No basta|*con soñarlo…*|pero tampoco|*lo tires.*"),
 ("g","Envíaselo a tu amigo... el que todavía cree en su sueño.","*Envíaselo*|a *tu amigo…*|el que *todavía cree*|*en su sueño.*")],
+# ---------- tanda 18 ----------
+'miel':[
+("a","¿Sabías que la miel... casi nunca se echa a perder?","*¿Sabías que*|*la miel…*|*casi nunca*|se echa a perder?"),
+("b","Bien cerrada, puede durar años y años. Y sigue dulce.","*Bien cerrada,*|puede durar *años y años.*|*Y sigue dulce.*"),
+("c","Lo que es de verdad...","Lo que es|*de verdad…*"),
+("d","no tiene fecha de vencimiento.","no tiene *fecha*|*de vencimiento.*")],
+'everest':[
+("a","¿Sabías que la montaña más alta del mundo... todavía está creciendo?","*¿Sabías que*|*la montaña más alta*|del mundo…|*todavía está creciendo?*"),
+("b","Crece unos milímetros al año. Y nadie se da cuenta.","Crece *unos milímetros*|al año.|Y *nadie se da cuenta.*"),
+("c","Tú también estás creciendo...","Tú también|*estás creciendo…*"),
+("d","aunque no se note.","aunque|*no se note.*")],
+'paleta':[
+("a","¿Sabías que la paleta de hielo... la inventó un niño de once años?","*¿Sabías que*|*la paleta de hielo…*|la inventó|*un niño de once años?*"),
+("b","Dejó su bebida afuera, y se le olvidó. Amaneció congelada.","*Dejó su bebida*|afuera,|y *se le olvidó.*|*Amaneció congelada.*"),
+("c","Lo mejor que te va a pasar...","*Lo mejor*|que te va a pasar…"),
+("d","no lo tienes planeado.","no lo tienes|*planeado.*")],
+'arroz':[
+("a","¿Sabías que hay partes de la muralla china... pegadas con arroz?","*¿Sabías que*|hay partes|de *la muralla china…*|*pegadas con arroz?*"),
+("b","Arroz del que se come. Y siglos después... siguen de pie.","*Arroz del que se come.*|Y *siglos después…*|*siguen de pie.*"),
+("c","Lo que te sostiene...","Lo que|*te sostiene…*"),
+("d","casi nunca se ve.","*casi nunca*|*se ve.*")],
+'jordan':[
+("a","¿Sabías que Michael Jordan... no quedó en el primer equipo de su escuela?","*¿Sabías que*|*Michael Jordan…*|*no quedó*|en *el primer equipo*|de su escuela?"),
+("b","Buscó su nombre en la lista. Y no estaba.","*Buscó su nombre*|en la lista.|*Y no estaba.*"),
+("c","Que no te elijan hoy...","Que *no te elijan*|*hoy…*"),
+("d","no decide quién vas a ser.","no decide|*quién vas a ser.*")],
+'hedy':[
+("a","¿Sabías que una estrella de cine... ayudó a crear la idea que hoy usa tu wifi?","*¿Sabías que*|*una estrella de cine…*|ayudó a crear|la idea que hoy|*usa tu wifi?*"),
+("b","Se llamaba Jedi Lamar. Todos hablaban de su cara... y nadie de sus ideas.","Se llamaba *Hedy Lamarr.*|Todos hablaban|*de su cara…*|y *nadie de sus ideas.*"),
+("c","En plena guerra, inventó una señal que iba saltando... para que nadie la bloqueara.","*En plena guerra,*|inventó *una señal*|que *iba saltando…*|para que *nadie la bloqueara.*"),
+("d","No le hicieron caso. Y nunca le pagaron.","*No le hicieron caso.*|Y *nunca le pagaron.*"),
+("e","A ti también te han visto solo por fuera. Qué bonita. Qué callado. Qué raro.","A ti también te han visto|*solo por fuera.*|*Qué bonita.*|*Qué callado.*|*Qué raro.*"),
+("f","Y casi nadie te pregunta... qué llevas en la cabeza.","Y *casi nadie*|*te pregunta…*|qué llevas|*en la cabeza.*"),
+("g","Envíaselo a esa persona... que vale más de lo que le dicen.","*Envíaselo*|a *esa persona…*|que *vale más*|*de lo que le dicen.*")],
+'zapas':[
+("a","¿Sabías que Adidas y Puma... nacieron de dos hermanos que dejaron de hablarse?","*¿Sabías que*|*Adidas y Puma…*|nacieron de *dos hermanos*|que *dejaron de hablarse?*"),
+("b","Hacían zapatos juntos. Un día se pelearon... y nadie sabe bien por qué.","*Hacían zapatos juntos.*|Un día *se pelearon…*|y nadie sabe bien|*por qué.*"),
+("c","Cada uno puso su fábrica... con un río en medio.","Cada uno|*puso su fábrica…*|con *un río en medio.*"),
+("d","Nunca se reconciliaron. Hasta en el cementerio... quedaron lejos.","*Nunca se reconciliaron.*|Hasta en *el cementerio…*|*quedaron lejos.*"),
+("e","Y tú, ¿con quién dejaste de hablar? ¿Te acuerdas... de cómo empezó?","Y tú, ¿con quién|*dejaste de hablar?*|¿Te acuerdas…|de *cómo empezó?*"),
+("f","El orgullo te puede dar la razón... pero nunca un abrazo.","*El orgullo*|te puede dar *la razón…*|pero *nunca un abrazo.*"),
+("g","Envíaselo a tu hermano... o a ese amigo que es como tu hermano.","*Envíaselo*|a *tu hermano…*|o a *ese amigo*|que es *como tu hermano.*")],
+'pele':[
+("a","¿Sabías que Pelé... le prometió un mundial a su papá?","*¿Sabías que*|*Pelé…*|le prometió *un mundial*|*a su papá?*"),
+("b","Tenía nueve años. Brasil perdió... y vio llorar a su papá por primera vez.","*Tenía nueve años.*|*Brasil perdió…*|y *vio llorar a su papá*|*por primera vez.*"),
+("c","Y le dijo: No llores, papá. Yo voy a ganar uno para ti.","Y le dijo:|*No llores, papá.*|Yo voy a ganar *uno para ti.*"),
+("d","Ocho años después... lo ganó. Y su papá volvió a llorar. Pero de alegría.","*Ocho años después…*|*lo ganó.*|Y su papá *volvió a llorar.*|Pero *de alegría.*"),
+("e","Tú también viste llorar a alguien en tu casa. Y te prometiste algo... en silencio.","Tú también viste|*llorar a alguien*|*en tu casa.*|Y *te prometiste algo…*|*en silencio.*"),
+("f","Quizá todavía no lo logras... pero por eso te levantas.","Quizá *todavía*|*no lo logras…*|pero *por eso*|*te levantas.*"),
+("g","Envíaselo a esa persona... por la que no te rindes.","*Envíaselo*|a *esa persona…*|por la que|*no te rindes.*")],
+'tres':[
+("a","¿Sabías que el pulpo tiene tres corazones... y uno se le para cuando nada?","*¿Sabías que*|*el pulpo*|tiene *tres corazones…*|y *uno se le para*|*cuando nada?*"),
+("b","Ese es el que le lleva la sangre a todo el cuerpo.","Ese es el que|*le lleva la sangre*|a *todo el cuerpo.*"),
+("c","Por eso se cansa rápido... y casi siempre prefiere ir caminando.","Por eso *se cansa rápido…*|y casi siempre|prefiere *ir caminando.*"),
+("d","No es flojera. Está cuidando su corazón.","*No es flojera.*|Está *cuidando*|*su corazón.*"),
+("e","Tú también andas corriendo. El trabajo. La escuela. Los pendientes.","Tú también|*andas corriendo.*|*El trabajo.*|*La escuela.*|*Los pendientes.*"),
+("f","Descansar no es rendirse... es que tu corazón también cuenta.","*Descansar*|*no es rendirse…*|es que *tu corazón*|*también cuenta.*"),
+("g","Envíaselo a ese amigo... que nunca descansa.","*Envíaselo*|a *ese amigo…*|que *nunca descansa.*")],
+'groen':[
+("a","¿Sabías que hay un tiburón... que puede vivir cuatrocientos años?","*¿Sabías que*|hay *un tiburón…*|que puede vivir|*cuatrocientos años?*"),
+("b","Es el tiburón de Groenlandia. Nada despacio... en lo más frío del mar.","Es el tiburón|*de Groenlandia.*|*Nada despacio…*|en *lo más frío*|*del mar.*"),
+("c","Crece un centímetro al año. Y tiene hijos... como a los ciento cincuenta.","Crece *un centímetro*|*al año.*|Y tiene hijos…|como *a los 150.*"),
+("d","Y nadie le dice que va tarde.","Y *nadie le dice*|que *va tarde.*"),
+("e","A ti, sí. ¿Ya te casaste? ¿Ya terminaste? ¿Ya tienes casa?","*A ti, sí.*|¿Ya *te casaste?*|¿Ya *terminaste?*|¿Ya *tienes casa?*"),
+("f","No vas tarde... vas a tu paso.","*No vas tarde…*|*vas a tu paso.*"),
+("g","Envíaselo a esa persona... que siente que se está quedando atrás.","*Envíaselo*|a *esa persona…*|que siente que|se está *quedando atrás.*")],
 }
