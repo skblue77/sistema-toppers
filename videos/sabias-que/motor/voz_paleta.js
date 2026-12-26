@@ -1,3 +1,3 @@
-// falsa
-const SUB=[[0.2, 1.09, "*¿Sabías que*"], [1.09, 2.5, "*la paleta de hielo…*"], [2.5, 3.32, "la inventó"], [3.32, 4.87, "*un niño de once años?*"], [5.42, 6.5, "*Dejó su bebida*"], [6.5, 7.12, "afuera,"], [7.12, 8.27, "y *se le olvidó.*"], [8.27, 9.69, "*Amaneció congelada.*"], [10.24, 10.92, "*Lo mejor*"], [10.92, 12.27, "que te va a pasar…"], [12.82, 13.77, "no lo tienes"], [13.77, 14.53, "*planeado.*"]].map(([a,b,txt])=>({a,b,txt}));
-const FR={"a": [0.2, 4.87], "b": [5.42, 9.69], "c": [10.24, 12.27], "d": [12.82, 14.53]};
+// lo escribe audio/arma_brian.py
+const SUB=[[0.2, 0.72, "*¿Sabías que*"], [0.72, 1.99, "*la paleta de hielo…*"], [1.99, 2.75, "la inventó"], [2.75, 4.31, "*un niño de once años?*"], [4.66, 5.56, "*Dejó su bebida*"], [5.56, 6.18, "afuera,"], [6.18, 7.2, "y *se le olvidó.*"], [7.2, 8.95, "*Amaneció congelada.*"], [9.3, 9.78, "*Lo mejor*"], [9.78, 10.98, "que te va a pasar…"], [11.34, 11.98, "no lo tienes"], [11.98, 12.83, "*planeado.*"]].map(([a,b,txt])=>({a,b,txt}));
+const FR={"a": [0.2, 3.99], "b": [4.66, 8.63], "c": [9.3, 10.66], "d": [11.33, 12.51]};
