@@ -77,7 +77,17 @@ const HER={
   hambur:{f:o=>hamb(0,0,1,o),z:1.05},
   saguaro:{f:o=>sagu(0,0,1,{...o,br:1})},
   hiena:{f:o=>hien(0,0,1,o)},
-  aguila:{f:o=>agui(0,0,1,{...o,al:.42,ale:1})}
+  aguila:{f:o=>agui(0,0,1,{...o,al:.42,ale:1})},
+  huella:GENTE(typeof ASTRO=='undefined'?{}:ASTRO),
+  servilleta:{f:o=>servi(0,0,1,{...o,cara:1})},
+  titanic:GENTE(typeof MUSI=='undefined'?{}:MUSI),
+  ventana:GENTE(typeof VANG=='undefined'?{}:VANG),
+  bumeran:{f:o=>bume(0,-170,1,o),z:1.1},
+  koala:{f:o=>koal(0,0,1,o)},
+  perezoso:{f:o=>pere(0,0,1,o)},
+  erizo:{f:o=>eriz(0,0,1,{...o,pu:1})},
+  bici:GENTE(typeof ALI=='undefined'?{}:ALI),
+  cebra:{f:o=>cebr(0,0,1,o)}
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------

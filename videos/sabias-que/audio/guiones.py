@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -907,4 +907,69 @@ G={
 ("e","A ti también te dijeron... que para cambiar, tenías que romperte.","A ti también *te dijeron…*|que *para cambiar,*|tenías *que romperte.*"),
 ("f","No. Una pluma a la vez... también es cambiar.","*No.*|*Una pluma* a la vez…|también *es cambiar.*"),
 ("g","Envíaselo a esa persona... que está empezando de nuevo.","*Envíaselo*|a *esa persona…*|que está *empezando de nuevo.*")],
+'huella':[
+("a","¿Sabías que las pisadas que dejaron en la luna... siguen ahí?","*¿Sabías que*|*las pisadas*|que dejaron *en la luna…*|*siguen ahí?*"),
+("b","Allá no hay viento... que las borre.","Allá *no hay viento…*|que *las borre.*"),
+("c","Hay gente que pasó una sola vez por tu vida...","*Hay gente que pasó*|*una sola vez por tu vida…*"),
+("d","y ahí sigue... la huella.","*y ahí sigue…*|*la huella.*")],
+'servilleta':[
+("a","¿Sabías que a Messi lo ficharon... en una servilleta?","*¿Sabías que*|a *Messi*|*lo ficharon…*|en *una servilleta?*"),
+("b","Tenía trece años. Y le cumplieron.","Tenía *trece años.*|Y *le cumplieron.*"),
+("c","A ti te prometieron... toda la vida.","*A ti te prometieron…*|*toda la vida.*"),
+("d","Y duró menos... que una servilleta.","*Y duró menos…*|*que una servilleta.*")],
+'titanic':[
+("a","¿Sabías que los músicos del Titanic... siguieron tocando mientras se hundía?","*¿Sabías que*|*los músicos del Titanic…*|*siguieron tocando*|mientras *se hundía?*"),
+("b","Tocaban para que los demás... no tuvieran miedo.","Tocaban para que *los demás…*|*no tuvieran miedo.*"),
+("c","Tú también sonríes...","*Tú también*|*sonríes…*"),
+("d","mientras te estás hundiendo.","*mientras te estás*|*hundiendo.*")],
+'ventana':[
+("a","¿Sabías que Van Gogh pintó La noche estrellada... cuando estaba internado?","*¿Sabías que*|*Van Gogh* pintó|*La noche estrellada…*|cuando *estaba internado?*"),
+("b","Le salió... de lo que veía por su ventana.","Le salió…|de lo que veía *por su ventana.*"),
+("c","A veces, lo más bonito que vas a hacer...","*A veces, lo más bonito*|*que vas a hacer…*"),
+("d","sale de tu peor momento.","*sale de*|*tu peor momento.*")],
+'bumeran':[
+("a","¿Sabías que la mayoría de los búmeran... no regresan?","*¿Sabías que*|*la mayoría*|de *los búmeran…*|*no regresan?*"),
+("b","Eran para cazar. Los lanzaban... y ya.","Eran *para cazar.*|Los lanzaban… *y ya.*"),
+("c","No todo lo que se va...","*No todo*|*lo que se va…*"),
+("d","tiene que volver.","*tiene que*|*volver.*")],
+'koala':[
+("a","¿Sabías que el koala... no es flojo?","*¿Sabías que*|*el koala…*|*no es flojo?*"),
+("b","Come puro eucalipto. Para casi todos los animales... es veneno.","Come *puro eucalipto.*|Para *casi todos* los animales…|*es veneno.*"),
+("c","Su cuerpo gasta muchísima energía... en digerir eso.","Su cuerpo gasta|*muchísima energía…*|en *digerir eso.*"),
+("d","Por eso duerme... hasta veinte horas al día.","Por eso *duerme…*|hasta *veinte horas* al día."),
+("e","Tú también andas cansado. Duermes, y sigues cansado. No es flojera. Es que todos los días... te tragas algo que te hace daño.","Tú también *andas cansado.*|Duermes, y *sigues cansado.*|*No es flojera.*|Es que *todos los días…*|*te tragas algo*|que *te hace daño.*"),
+("f","Un trabajo. Una relación. O algo que no le has contado... a nadie.","*Un trabajo.*|*Una relación.*|O algo que *no le has contado…*|*a nadie.*"),
+("g","Envíaselo a tu amigo... el que siempre anda cansado.","*Envíaselo*|a *tu amigo…*|el que siempre|*anda cansado.*")],
+'perezoso':[
+("a","¿Sabías que un perezoso puede morirse de hambre... con la panza llena?","*¿Sabías que*|*un perezoso*|puede *morirse de hambre…*|con *la panza llena?*"),
+("b","Si hace mucho frío... se le mueren los bichitos que le ayudan a digerir.","Si hace *mucho frío…*|*se le mueren* los bichitos|que le ayudan *a digerir.*"),
+("c","Y come. Hojas tiene de sobra. Pero ya nada... lo alimenta.","*Y come.*|Hojas tiene *de sobra.*|Pero *ya nada…*|*lo alimenta.*"),
+("d","No le falta comida. Le falta calor.","*No le falta* comida.|Le falta *calor.*"),
+("e","Tú también tienes de todo. Trabajo. Cosas. Gente alrededor. Y te sientes vacío.","Tú también *tienes de todo.*|*Trabajo.* *Cosas.*|*Gente* alrededor.|Y te sientes *vacío.*"),
+("f","No te falta nada... te falta un abrazo.","*No te falta* nada…|te falta *un abrazo.*"),
+("g","Mándaselo a esa persona... a la que le debes un abrazo.","*Mándaselo*|a *esa persona…*|a la que *le debes*|*un abrazo.*")],
+'erizo':[
+("a","¿Sabías que las púas del erizo... no siempre pinchan?","*¿Sabías que*|*las púas* del erizo…|*no siempre*|*pinchan?*"),
+("b","Tiene miles. Cuando está tranquilo... las lleva acostadas.","Tiene *miles.*|Cuando está *tranquilo…*|las lleva *acostadas.*"),
+("c","Se le paran... cuando tiene miedo.","*Se le paran…*|cuando *tiene miedo.*"),
+("d","Y cuando nace, las trae escondidas bajo la piel... para no lastimar a su mamá.","Y *cuando nace,*|las trae *escondidas* bajo la piel…|para *no lastimar*|*a su mamá.*"),
+("e","Tú también conoces a alguien así. Contesta feo. Se cierra. Parece que nada le importa.","Tú también conoces|*a alguien así.*|*Contesta feo.*|*Se cierra.*|Parece que *nada le importa.*"),
+("f","No es que sea malo... es que tiene miedo.","No es que *sea malo…*|es que *tiene miedo.*"),
+("g","Mándaselo a esa persona... que pincha, pero te quiere.","*Mándaselo*|a *esa persona…*|que *pincha,*|pero *te quiere.*")],
+'bici':[
+("a","¿Sabías que Muhammad Ali empezó a boxear... porque le robaron la bicicleta?","*¿Sabías que*|*Muhammad Ali*|*empezó a boxear…*|porque *le robaron* la bicicleta?"),
+("b","Tenía doce años. Fue con un policía... y le dijo que le iba a pegar al ladrón.","Tenía *doce años.*|Fue con *un policía…*|y le dijo que *le iba a pegar*|*al ladrón.*"),
+("c","El policía entrenaba boxeadores. Le dijo: primero... aprende a pelear.","El policía *entrenaba boxeadores.*|Le dijo: *primero…*|*aprende a pelear.*"),
+("d","Casi diez años después... ya era campeón del mundo.","Casi *diez años* después…|ya era *campeón del mundo.*"),
+("e","A ti también te quitaron algo. Un trabajo. Un plan. Una persona. Y sentiste que era el final.","A ti también *te quitaron algo.*|*Un trabajo.*|*Un plan.*|*Una persona.*|Y sentiste que *era el final.*"),
+("f","A lo mejor... era tu bicicleta.","*A lo mejor…*|era *tu bicicleta.*"),
+("g","Envíaselo a tu amigo... al que le acaban de quitar algo.","*Envíaselo*|a *tu amigo…*|al que le acaban|de *quitar algo.*")],
+'cebra':[
+("a","¿Sabías que a la cebra... nunca la pudieron domesticar?","*¿Sabías que*|a *la cebra…*|nunca la pudieron|*domesticar?*"),
+("b","Le pusieron silla. Le pusieron carreta. Y mordía, y pateaba... hasta que la dejaban en paz.","Le pusieron *silla.*|Le pusieron *carreta.*|Y *mordía,* y *pateaba…*|hasta que *la dejaban en paz.*"),
+("c","Es que creció entre leones. Aprendió a no confiar... en cualquiera.","Es que creció *entre leones.*|Aprendió a *no confiar…*|en *cualquiera.*"),
+("d","No es mala. Se cuida.","*No es mala.*|*Se cuida.*"),
+("e","A ti también te dicen difícil. Que tienes carácter. Que nadie te aguanta.","A ti también|*te dicen difícil.*|Que *tienes carácter.*|Que *nadie te aguanta.*"),
+("f","No eres difícil. Nada más... no naciste para que te manden.","*No eres difícil.*|*Nada más…*|*no naciste*|para *que te manden.*"),
+("g","Envíaselo a esa persona... que no se deja de nadie.","*Envíaselo*|a *esa persona…*|que *no se deja*|*de nadie.*")],
 }
