@@ -47,7 +47,17 @@ const HER={
   camaleon:{f:o=>cama(0,0,1,o),ojo:[92,-196,0,34]},
   mantis:{f:o=>mant(0,0,1,o),z:1.3},
   pendiente:GENTE({ro:'#7a5ad0',ro2:'#5a40a0'}),
-  proyeccion:GENTE()
+  proyeccion:GENTE(),
+  flamenco:{f:o=>flam(0,0,1,o),pata:.24},
+  caiman:{f:o=>caim(0,0,1,o)},
+  toro:{f:o=>tor(0,0,1,o)},
+  tortuga:{f:o=>tortu(0,0,1,{...o,suelo:1})},
+  golpe:{f:o=>cerebA(0,0,1,o.t,o)},
+  monarca:{f:o=>monar(0,0,1,{...o,v:.5+.5*Math.sin(o.t*3)})},
+  gato:{f:o=>gat(0,0,1,o)},
+  globo:{f:o=>pglo(0,0,1,o)},
+  camello:{f:o=>cam9(0,0,1,o),pata:.24},
+  colibri:{f:o=>coli(0,0,1,{...o,posado:1})}
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------
@@ -97,7 +107,7 @@ function amorLetra(t,x,y,s){if(t<34.93||t>=36.96)return;const k=s*(1+.35*Math.ex
 const T2AM=(co,w)=>{c.lineJoin='round';c.lineWidth=w;c.strokeStyle=co;c.stroke(_AM);c.stroke(_ROM)};
 // ---------- planos ----------
 const tq=(x0,y0,x1,y1,s,m='source-atop')=>()=>{c.globalCompositeOperation=m;c.fillStyle=grad(x0,y0,x1,y1,s);c.fillRect(0,0,W,H)};
-const MUN={botella:'desierto',perla:'mar',medusa:'mar',camiseta:'ciudad',ballena:'mar',monito:'selva',perro:'ciudad',caracol:'campo',ave:'selva',vibra:'ciudad',girasol:'campo',caballito:'mar',rata:'ciudad',delfin:'mar',loro:'selva',aguja:'costa',mano:'ciudad',robot:'marte',lobo:'bosque',nutria:'mar',ciguena:'tejados',metro:'ciudad',vampiro:'cueva',patito:'campo',laika:'espacio',bostezo:'ciudad',abeja:'campo',candados:'paris',dorado:'mar',cosquillas:'ciudad',ajolote:'mar',kintsugi:'tejados',cigarra:'bosque',ciego:'ciudad',latidos:'ciudad',avestruz:'desierto',camaleon:'selva',mantis:'campo',pendiente:'ciudad',proyeccion:'ciudad'};
+const MUN={botella:'desierto',perla:'mar',medusa:'mar',camiseta:'ciudad',ballena:'mar',monito:'selva',perro:'ciudad',caracol:'campo',ave:'selva',vibra:'ciudad',girasol:'campo',caballito:'mar',rata:'ciudad',delfin:'mar',loro:'selva',aguja:'costa',mano:'ciudad',robot:'marte',lobo:'bosque',nutria:'mar',ciguena:'tejados',metro:'ciudad',vampiro:'cueva',patito:'campo',laika:'espacio',bostezo:'ciudad',abeja:'campo',candados:'paris',dorado:'mar',cosquillas:'ciudad',ajolote:'mar',kintsugi:'tejados',cigarra:'bosque',ciego:'ciudad',latidos:'ciudad',avestruz:'desierto',camaleon:'selva',mantis:'campo',pendiente:'ciudad',proyeccion:'ciudad',flamenco:'costa',caiman:'selva',toro:'campo',tortuga:'costa',golpe:'ciudad',monarca:'bosque',gato:'tejados',globo:'mar',camello:'desierto',colibri:'selva'};
 const MU=MUN[v]||'campo',AGUA=MU=='mar';
 // siluetas del mundo de cada historia, con la base en y; k = escala
 function silueta(y,k,col,t,sd=0){c.fillStyle=col;const R=(x,Y,w,h)=>c.fillRect(x,Y,w,h);

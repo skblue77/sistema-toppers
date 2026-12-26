@@ -19,6 +19,6 @@ t_=pal('El corazón…')-.12;s=pal('se repone');corte(cor('f'),.2,48,-22)
 for i in range(int((t_-cor('f'))/.25)):tic(cor('f')+.12+.25*i,-21,1+.1*(i%2),.2*(-1)**i)
 lat(t_+.15,-14);crece(s-.25,.6,-17,'se repone',49);lat(s+.5,-12);acorde(s+.3,cor('g')-s-.35,-20,(60,64,67,72),49,3000,'')
 # 7 mandaselo a esa persona que hoy anda rota
-e=pal('esa persona');x=pal('que hoy anda')-.12;corte(cor('g'),0,56,-22);envia(cor('g')+.35,e+.35);corte(x,.2,58,-22);agua(x,33.2,-33,2.);lat(x+.5,-15);amores(x+.7,5,-20,79,'un abrazo');lat(x+1.2,-15)
+e=pal('esa persona');x=pal('que hoy anda')-.12;corte(cor('g'),0,56,-22);envia(cor('g')+.35,e+.35);corte(x,.2,58,-22);agua(x,33.2,-33,2.);lat(x+.15,-16);amores(x+.3,4,-25,79,'un abrazo')
 redoble()
 if __name__=='__main__':mezclar()
