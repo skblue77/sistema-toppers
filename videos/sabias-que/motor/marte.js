@@ -7,7 +7,7 @@ function e1(t){const z=pal('los atardeceres')-.14;if(t<z)CAM(540,1000,lp(1.12,1.
   else{const k=ss(z,pal('son azules?')+.4,t);CAM(540,lp(1000,980,k),lp(1.0,1.1,k),0,()=>{rojo20(t,{k});G(330,1640,0,1,()=>chibi(0,0,1.35,{...ASTR16('#5a3a26'),mx:.6,my:-.4,cejas:.2,boca:1.6,sorpresa:.7}))})}
   pastilla('¿SABÍAS QUE…?',210,pop(-.12,t,.35)*(1-ss(z-.35,z-.15,t)));if(t<z)letrero('MARTE',540,400,-.03,1.5*pop(pal('en Marte')-.05,t),0,'#c8482a');else letrero('AZULES',540,400,.03,1.5*pop(pal('son azules?')-.08,t),0,'#2a7ac8')}
 // ---------- 2. de dia rojizo; cuando el sol se va, azul ----------
-function e2(t){const z=pal('Pero cuando')-.14,k=ss(z+.1,pal('se pinta de azul.')+.5,t);CAM(540,1000,lp(1.0,1.1,li(S1,S2,t)),0,()=>{rojo20(t,{k,s:4});if(t>pal('se pinta de azul.'))brillos(700,1000,380,300,10,t,1);mart(260,1700,.95,{t,mx:.7,my:lp(-.6,-.2,k),boca:lp(1.0,1.7,k),cejas:-.2,amor:0})});if(t<z)letrero('DE DÍA',540,400,-.03,1.3*pop(pal('De día,')-.02,t),0,'#c8482a');else letrero('AL FINAL DEL DÍA',540,400,.03,1.15*pop(pal('el sol se va')-.05,t),0,'#2a5ab0')}
+function e2(t){const z=pal('Pero cuando')-.14,k=ss(z+.1,pal('se pinta de azul.')+.5,t);CAM(540,1000,lp(1.0,1.1,li(S1,S2,t)),0,()=>{rojo20(t,{k,s:4});if(t>pal('se pinta de azul.'))brillos(700,1000,380,300,10,t,1);mart(250,1390,1.05,{t,mx:.7,my:lp(-.6,-.2,k),boca:lp(1.0,1.7,k),cejas:-.2,amor:0})});if(t<z)letrero('DE DÍA',540,400,-.03,1.3*pop(pal('De día,')-.02,t),0,'#c8482a');else letrero('AL FINAL DEL DÍA',540,400,.03,1.15*pop(pal('el sol se va')-.05,t),0,'#2a5ab0')}
 // ---------- en negro ----------
 function e3(t){negro10(t,'c',[['NO TODOS'],['LOS FINALES…']],-1)}
 function e4(t){negro10(t,'d',[['SON COMO'],['LOS IMAGINAS.']],1,'#5ac0ff')}
