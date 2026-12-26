@@ -37,7 +37,9 @@ def mezclar():   # python <video>_efectos.py carpeta_con_musica_y_voz salida
     voz=lee('voz.wav')*db(E('VOZ',1.0));mus=lee('musica.wav')*db(E('MUS',-8.5));fx=filt(M.out(),35)*db(E('EFX',.8))
     e=np.sqrt(media((voz**2).mean(1),.05));h=np.clip(e/.03,0,1);from scipy.ndimage import maximum_filter1d,uniform_filter1d
     q=h[::441];q=maximum_filter1d(q,31);q=uniform_filter1d(q,21);h=np.interp(np.arange(N),np.arange(len(q))*441,q)     # la musica baja cuando habla y vuelve sola en las pausas
-    SUBE=E('SUBE',6);mus*=db(np.interp(t,[0,.1,CORTE,CORTE+.6,CORTE+1.5,CORTE+1.62]+([29.5,29.95,30.] if CORTO else [45.0,45.62,45.667]),[SUBE,SUBE,SUBE,SUBE+2,SUBE+5,E('CLIP',12.5),E('CLIP',12.5),E('CLIP',12.5)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
+    SUBE=E('SUBE',6);CB=[(0,SUBE),(.1,SUBE),(CORTE,SUBE),(CORTE+.6,SUBE+2)]
+    if CORTO:z=float(np.flatnonzero(e>.008)[-1]/SR);CB=[(0,SUBE),(z+.1,SUBE),(z+.8,SUBE+4),(CORTE,SUBE+4),(CORTE+.6,SUBE+4)]     # en los cortos la escena sin voz va llevada por la cancion
+    ta,va=zip(*CB);mus*=db(np.interp(t,[*ta,CORTE+1.5,CORTE+1.62]+([29.5,29.95,30.] if CORTO else [45.0,45.62,45.667]),[*va,SUBE+5,E('CLIP',12.5),E('CLIP',12.5),E('CLIP',12.5)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
     fx*=db(-E('BAJA',4.5)*h)[:,None]
     hu=(h*E('HUECO',.55))[:,None];mus-=filt(mus,900,5500)*hu;fx-=filt(fx,900,5500)*hu*.6      # en vez de forzar la voz, se le abre sitio donde se entienden las palabras
     sf.write(out+'/p_voz.wav',voz,SR,subtype='FLOAT');sf.write(out+'/p_mus.wav',mus,SR,subtype='FLOAT');sf.write(out+'/p_fx.wav',fx,SR,subtype='FLOAT')

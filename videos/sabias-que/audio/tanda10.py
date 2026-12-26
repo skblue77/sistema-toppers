@@ -1,7 +1,7 @@
 """Efectos que comparten los videos de la decima tanda (encima de tanda9.py)."""
 from tanda9 import *
 def negro(k,g=-12):   # frase en pantalla negra (los cortos): un golpe sordo por cada linea
-    for i,z in enumerate(q for q in SUBS if FR[k][0]-.02<=q[0]<=FR[k][1]):golpe(z[0]-.02,g-1.5*i,nombre='frase en negro' if i==0 else '')
+    for i,z in enumerate(q for q in SUBS if FR[k][0]-.02<=q[0]<=FR[k][1]):golpe(z[0]-.12,g-4-1.5*i,nombre='frase en negro' if i==0 else '')
 def balido(t,g=-14,p=0,k=1.,n='',s=0):   # beee de cabra hecho con codigo
     d=.62*k;q=tt(d);f=(430+40*np.sin(TAU*9*q))*(1-.12*q/d);y=np.sign(np.sin(TAU*np.cumsum(f)/SR))*.5+np.sin(TAU*np.cumsum(f)/SR);A(norm(filt(y*(.6+.4*np.sin(TAU*13*q+s)),380,3200))*env(d,[(0,0),(.05,1),(d*.7,.8),(d,0)]),t,g,p,small=-12,name=n)
 def muu(t,g=-13,p=0,k=1.,n=''):   # mugido hecho con codigo

@@ -28,3 +28,4 @@ Regla: solo lo que contó la propia persona o medios serios, sin nombrar a la ot
 - **Descartada:** «la dejó porque era demasiado perfecto» (Kaká). Es falso: su ex lo desmintió y fue a la justicia contra quienes lo repiten (Band, 28 de mayo de 2026).
 - **Descartadas también:** infidelidades que solo cuenta una de las dos partes.
 - **Buenas para empezar:** la carta de amor de Beethoven que apareció entre sus cosas cuando murió, y nadie sabe para quién era (National Geographic; JSTOR Daily); la casa que Freddie Mercury le dejó a la persona que siempre quiso, aunque ya no eran pareja (Euronews; Smooth Radio).
+- **También sirven:** la carta de Johnny Cash a su esposa, elegida la mejor carta de amor (Bustle; HuffPost), y que él murió cuatro meses después que ella (Biography); las señoras que le regalaban hamburguesas a Cristiano Ronaldo de niño y a las que buscó ya famoso (Medio Tiempo; Diário de Notícias), que lo contó él mismo.

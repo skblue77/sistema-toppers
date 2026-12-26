@@ -165,6 +165,12 @@ En procesador tarda unas tres veces lo que dura el audio, y mucho más si a la v
 
 La cuarta tanda (datos, fuentes y cuidados) está en `PROPUESTA_4.md`.
 
+## Final por historia, marca de agua y cortos de 30 s (desde la novena y la décima tanda)
+
+- **Final** (`motor/final2.js`): el gesto y la canción no cambian (se quita el visor, tira el rayo, AMOR), pero cada video pone lo suyo en `FIN2` (`motor/final2_9.js`, `motor/final2_10.js`): color del rayo (`K`), escenario (`mundo`), cómo se mueve (`mov`: gira, vuela, salta, vibra, desliza), qué se rompe (`cosa`), quién mira (`testigos`), qué cambia (`meta`) y qué se dibuja en el cielo (`simb`). El personaje se registra en `HER`, en `motor/final.js`. Los videos de las tandas 5 a 9 que no están en `FIN2` usan el final de `final.js`.
+- **Marca de agua** (`motor/marca.js`): `@loqueteibaacontar` en todo el video.
+- **Cortos**: se anotan en `CORTOS`, en `audio/guiones.py` y en `motor/comun.js`. Duran 900 cuadros; la historia va de 0 a 22.52 s (cuadros 0 a 675) y el final empieza 10.781 s antes que en los largos. La canción sale de `musica_serie.py orig.wav salida.wav corto` (repite la frase una sola vez y AMOR cae en 24.15 s). Partes: dato con voz, dos frases en negro, escena sin voz desde que termina la última frase, y el rayo.
+
 ## Voz y sonidos
 Voz: Brian, de ElevenLabs. Todo lo de abajo es CC0, revisado el 23 de diciembre de 2026.
 
