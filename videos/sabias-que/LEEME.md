@@ -230,6 +230,14 @@ Voz: Brian, de ElevenLabs. Todo lo de abajo es CC0, revisado el 23 de diciembre 
 | q_cuervo | un cuervo | pepv 188287 (ESC-50) |
 | q_puerta | puerta que rechina | Bratok999 173568 (ESC-50) |
 | q_respira, q_jadeo | respiración, jadeo | movethemoon 205526, tcrocker68 235593 (ESC-50) |
+| q_ladra, q_ladra2 | ladridos | LittleBigSounds 163459, fabiopx 170015 (ESC-50) |
+| q_tren | tren que se detiene | avakas 197118 (ESC-50) |
+| q_canto | zorzal que canta | urupin 122616 (ESC-50) |
+| q_pajaros | pájaros de campo | dwareing 187769 (ESC-50) |
+| q_trueno | trueno | kijjaz 144891 (ESC-50) |
+| q_viento | viento de invierno | klangfabrik 117504 (ESC-50) |
+| q_risa | risa de mujer | sagetyrtle 72695 (ESC-50) |
+| q_lavadora | lavadora | GJOS 207811 (ESC-50) |
 | 4-195707-A-13 | grillos | adneonlux 195707 (ESC-50) |
 | 5-193339-A-10, 4-181286-A-10 | lluvia | soundman9826 193339, asbestos bill 181286 (ESC-50) |
 
