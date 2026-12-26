@@ -152,6 +152,19 @@ ecualizador, de-esser ni compresión fuerte), se estira la toma entera de una ve
 rubberband-cli`) y, para que se entienda, se baja la música mientras habla (`efectos.py`). Los guiones de más de unos 32 s
 hablados obligan a acelerarla: conviene escribirlos más cortos.
 
+## Voz libre (desde la cuarta tanda)
+Desde el 26 de diciembre de 2026 la narración usa una voz gratuita: **Qwen3-TTS 1.7B**, licencia Apache 2.0 (permite publicar
+y ganar dinero). `VoiceDesign` crea una voz nueva a partir de una descripción escrita y `Base` la repite en cada guion. No es
+una copia de Brian ni usa audio suyo: se eligió, entre varias, la de tono y timbre más cercanos.
+
+1. `audio/disena_voz.py` creó la muestra (`voz_serie.wav`, fuera del repositorio).
+2. `audio/voz_libre.py <video>:1` graba un guion; `audio/frase.py <video> a 1,2` repite solo una frase.
+3. `audio/arma_brian.py` usa `libre/<video>.wav` si existe y saca de ahí las horas de `motor/voz_<video>.js`.
+
+En procesador tarda unas tres veces lo que dura el audio, y mucho más si a la vez corre ffmpeg o Chromium: conviene turnarlos.
+
+La cuarta tanda (datos, fuentes y cuidados) está en `PROPUESTA_4.md`.
+
 ## Voz y sonidos
 Voz: Brian, de ElevenLabs. Todo lo de abajo es CC0, revisado el 23 de diciembre de 2026.
 
@@ -213,6 +226,10 @@ Voz: Brian, de ElevenLabs. Todo lo de abajo es CC0, revisado el 23 de diciembre 
 | q_hielo, q_hielo2 | hielo que cruje | timbreknight 342546, humanoide9000 329744 (Freesound) |
 | q_goteo | goteo | Patrick_Corra 696438 (Freesound) |
 | q_premio | melodía de premio | Freesound, CC0 (autor sin anotar) |
+| q_cuervos | bandada de cuervos | conleec 173865 (ESC-50) |
+| q_cuervo | un cuervo | pepv 188287 (ESC-50) |
+| q_puerta | puerta que rechina | Bratok999 173568 (ESC-50) |
+| q_respira, q_jadeo | respiración, jadeo | movethemoon 205526, tcrocker68 235593 (ESC-50) |
 | 4-195707-A-13 | grillos | adneonlux 195707 (ESC-50) |
 | 5-193339-A-10, 4-181286-A-10 | lluvia | soundman9826 193339, asbestos bill 181286 (ESC-50) |
 
