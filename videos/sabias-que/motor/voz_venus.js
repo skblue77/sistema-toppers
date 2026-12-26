@@ -1,3 +1,3 @@
-// falsa
-const SUB=[[0.2, 1.09, "*¿Sabías que*"], [1.09, 1.84, "en *Venus…*"], [1.84, 2.4, "*un día*"], [2.4, 3.88, "dura más que *un año?*"], [4.43, 5.58, "*Gira tan lento…*"], [5.58, 6.99, "que primero termina"], [6.99, 8.87, "de darle *la vuelta al sol.*"], [9.42, 10.1, "Hay días"], [10.1, 11.52, "*que se sienten así…*"], [12.07, 13.02, "pero también"], [13.02, 13.84, "*se acaban.*"]].map(([a,b,txt])=>({a,b,txt}));
-const FR={"a": [0.2, 3.88], "b": [4.43, 8.87], "c": [9.42, 11.52], "d": [12.07, 13.84]};
+// lo escribe audio/arma_brian.py
+const SUB=[[0.2, 0.79, "*¿Sabías que*"], [0.79, 1.51, "en *Venus…*"], [1.51, 2.03, "*un día*"], [2.03, 3.42, "dura más que *un año?*"], [3.77, 4.79, "*Gira tan lento…*"], [4.79, 5.95, "que primero termina"], [5.95, 7.53, "de darle *la vuelta al sol.*"], [7.88, 8.39, "Hay días"], [8.39, 9.7, "*que se sienten así…*"], [10.04, 10.61, "pero también"], [10.61, 11.49, "*se acaban.*"]].map(([a,b,txt])=>({a,b,txt}));
+const FR={"a": [0.2, 3.1], "b": [3.77, 7.21], "c": [7.88, 9.38], "d": [10.04, 11.17]};

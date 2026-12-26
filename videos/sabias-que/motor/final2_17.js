@@ -14,7 +14,7 @@ const FIN2={
     cosa:t=>{G(0,0,.05*Math.sin(t*3),1,()=>{O(0,0,250,270,'#ffe0a8');O(0,40,250,230,'rgba(200,120,40,.12)');for(const e of[-1,1])T(`M${e*88-46},-60 q46,-52 92,0`,'#3a2a44',20);T('M-120,50 q120,120 240,0','#3a2a44',22);RR(-250,150,500,104,14,'#c8283e');texto('TODO BIEN',0,224,72,'#fff')})},
     testigos:(t,z)=>tres15(t,z,.52,(x,y,s,i,o)=>moa(x,y,s,{...o,p:i,co:['#a8a08c','#9aa0b4','#b89a8a'][i],...brz15(z,190,360)}))},
   venus:{K:'#ffd03a',mov:'gira',gy:1450,h:580,sinloma:1,mundo:(t,n)=>espa16(t,1),cx:785,cy:890,R:290,
-    cosa:t=>{calen16(0,30,1.75,'HOY','MAL DÍA',{co:'#4a4a7a'})},
+    cosa:t=>{calen16(0,30,1.75,'HOY','',{co:'#4a4a7a'});texto('MAL',0,90,130,'#2a2440',{w:900});texto('DÍA',0,215,130,'#2a2440',{w:900})},
     testigos:(t,z)=>tres15(t,z,.5,(x,y,s,i,o)=>vens(x,y,s,{...o,co:['#5aa8e8','#e8704a','#c8a0e8'][i],...brz15(z,220,330)}))},
   dueno:{K:'#7aff5a',mov:'quieto',gy:1450,h:640,sinloma:1,mundo:(t,n)=>parque14(t,{n:Math.max(n,.8)}),cx:785,cy:880,R:290,
     cosa:t=>{RR(-250,-270,500,540,20,'#fffaf0','#8a6a4a',14);texto('PERMISO',0,-140,92,'#3a3450');T('M-180,-60 L180,-60 M-180,0 L180,0 M-180,60 L60,60','#c8c0d0',14);G(20,140,-.16,1,()=>{RR(-190,-66,380,116,14,'rgba(200,40,62,.12)','#c8283e',12);texto('NEGADO',0,24,82,'#c8283e')})},

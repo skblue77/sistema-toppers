@@ -157,7 +157,17 @@ const HER={
   princip:GENTE(typeof ANTO=='undefined'?{}:ANTO),
   caida:{f:o=>balli(0,0,1,o),z:.95},
   wisdom:{f:o=>albi(0,0,1,{anillo:1,...o}),z:1.0},
-  ginkgo:{f:o=>ginki(0,0,1,o),z:.95}
+  ginkgo:{f:o=>ginki(0,0,1,o),z:.95},
+  einst:GENTE(typeof EINS=='undefined'?{}:EINS),
+  empera:{f:o=>empe(0,0,1,o),z:1.0},
+  neptu:{f:o=>neptu20(0,0,1,o),z:1.0},
+  curie:GENTE(typeof CURI=='undefined'?{}:CURI),
+  yanki:GENTE(typeof YANK=='undefined'?{}:YANK),
+  fredi:GENTE(typeof FRES=='undefined'?{}:FRES),
+  frida:GENTE(typeof FRIK=='undefined'?{}:FRIK),
+  hawki:{f:o=>hawf20(0,0,1,o),mano:1,z:.95},
+  koko:{f:o=>gori(0,0,1,o),z:.95},
+  kante:GENTE(typeof KANT=='undefined'?{}:KANT)
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------

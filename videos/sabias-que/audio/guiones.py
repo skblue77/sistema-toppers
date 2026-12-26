@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra','miel','everest','paleta','arroz','jordan','tibur','lagri','pato','satur','bruno')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra','miel','everest','paleta','arroz','jordan','tibur','lagri','pato','satur','bruno','einst','empera','neptu','curie','yanki')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -851,7 +851,7 @@ G={
 ("c","Tú también tienes una.","*Tú también*|*tienes una.*"),
 ("d","Está en borradores.","*Está en*|*borradores.*")],
 'casa':[
-("a","¿Sabías que Freddie Mercury le dejó su casa... a su ex?","*¿Sabías que*|*Freddie Mercury*|le dejó *su casa…*|*a su ex?*"),
+("a","¿Sabías que Fredi Mércuri le dejó su casa... a su ex?","*¿Sabías que*|*Freddie Mercury*|le dejó *su casa…*|*a su ex?*"),
 ("b","Ya no eran pareja. Pero nunca dejaron... de ser amigos.","Ya *no eran pareja.*|Pero *nunca dejaron…*|de *ser amigos.*"),
 ("c","No todo lo que se termina...","*No todo*|*lo que se termina…*"),
 ("d","se pierde.","*se pierde.*")],
@@ -1439,5 +1439,71 @@ G={
 ("d","Y en la primavera siguiente... les salieron hojitas verdes.","Y en la *primavera siguiente…*|les salieron|*hojitas verdes.*"),
 ("e","Porque abajo, donde nadie veía... la raíz seguía viva.","Porque abajo,|donde nadie veía…|*la raíz seguía viva.*"),
 ("f","A ti también te dejaron sin nada un día. Y mírate.","A ti también|*te dejaron sin nada*|un día.|*Y mírate.*"),
-("g","Envíaselo a esa persona... que está volviendo a florecer.","*Envíaselo*|*a esa persona…*|que está|*volviendo a florecer.*")]
+("g","Envíaselo a esa persona... que está volviendo a florecer.","*Envíaselo*|*a esa persona…*|que está|*volviendo a florecer.*")],
+# ---- vigesima tanda ----
+'einst':[
+("a","¿Sabías que es mentira... que Einstein reprobó matemáticas?","*¿Sabías que*|*es mentira…*|que Einstein|*reprobó matemáticas?*"),
+("b","Le enseñaron esa noticia. Y dijo que antes de los quince... ya dominaba el cálculo.","Le enseñaron *esa noticia.*|Y dijo que|*antes de los quince…*|ya *dominaba* el cálculo."),
+("c","No todo lo que dicen de ti...","No todo|lo que dicen de ti…"),
+("d","es la verdad.","es|la verdad.")],
+'empera':[
+("a","¿Sabías que los pingüinos emperador... se turnan para aguantar el frío?","*¿Sabías que*|los *pingüinos emperador…*|*se turnan*|para *aguantar el frío?*"),
+("b","Se mueven pasito a pasito. Y así, a todos les toca un rato... en el calor.","Se mueven *pasito a pasito.*|Y así,|*a todos* les toca un rato…|*en el calor.*"),
+("c","Nadie debería aguantar el frío...","Nadie debería|aguantar el frío…"),
+("d","siempre solo.","siempre|solo.")],
+'neptu':[
+("a","¿Sabías que en Neptuno... podrían llover diamantes?","*¿Sabías que*|en *Neptuno…*|podrían *llover diamantes?*"),
+("b","Allá adentro todo aprieta tanto... que el carbono se vuelve diamante.","Allá adentro|todo *aprieta tanto…*|que el carbono|*se vuelve diamante.*"),
+("c","Lo que hoy te aprieta...","Lo que hoy|te aprieta…"),
+("d","mañana te hace brillar.","mañana|te hace brillar.")],
+'curie':[
+("a","¿Sabías que los cuadernos de Marí Curí... todavía son radiactivos?","*¿Sabías que*|los cuadernos|de *Marie Curie…*|*todavía* son radiactivos?"),
+("b","Los guardan en cajas de plomo. Y para verlos... hay que firmar un permiso.","Los guardan|en *cajas de plomo.*|Y para verlos…|*hay que firmar* un permiso."),
+("c","Lo que haces con el corazón...","Lo que haces|con el corazón…"),
+("d","dura más que tú.","dura|más que tú.")],
+'yanki':[
+("a","¿Sabías que Dadi Yanqui iba a ser beisbolista... y una bala perdida le cambió la vida?","*¿Sabías que*|*Daddy Yankee*|iba a ser *beisbolista…*|y *una bala perdida*|le cambió la vida?"),
+("b","Le dio en la pierna. Se acabó el béisbol... y empezó la música.","Le dio *en la pierna.*|*Se acabó* el béisbol…|y *empezó la música.*"),
+("c","A veces se cierra una puerta...","A veces|se cierra una puerta…"),
+("d","para que oigas la otra.","para que oigas|la otra.")],
+'fredi':[
+("a","¿Sabías que Fredi Mércuri nunca se arregló los dientes... por miedo a perder su voz?","*¿Sabías que*|*Freddie Mercury*|nunca se arregló *los dientes…*|por miedo|*a perder su voz?*"),
+("b","Le daba pena. Cuando salía en la tele... se los tapaba con la mano.","*Le daba pena.*|Cuando salía en la tele…|se los tapaba|*con la mano.*"),
+("c","Podía arreglárselos. Pero creía que entonces... ya no iba a sonar igual.","*Podía* arreglárselos.|Pero creía que entonces…|ya *no iba a sonar igual.*"),
+("d","Y con esos dientes... puso a cantar a un estadio entero.","Y con *esos dientes…*|puso a cantar|*a un estadio entero.*"),
+("e","Tú también tienes algo que te tapas. Tu risa. Tu nariz. Tu forma de hablar.","Tú también tienes|algo *que te tapas.*|*Tu risa.*|*Tu nariz.*|*Tu forma de hablar.*"),
+("f","A lo mejor... ahí está tu voz.","A lo mejor…|*ahí está tu voz.*"),
+("g","Envíaselo a esa persona... que se tapa la boca cuando se ríe.","*Envíaselo*|*a esa persona…*|que *se tapa la boca*|*cuando se ríe.*")],
+'frida':[
+("a","¿Sabías que Frida Calo empezó a pintar... porque no podía levantarse de la cama?","*¿Sabías que*|*Frida Kahlo*|*empezó a pintar…*|porque no podía|*levantarse de la cama?*"),
+("b","Tenía dieciocho años y quería ser doctora. Pero un accidente... la dejó acostada por meses.","Tenía *18 años*|y *quería ser doctora.*|Pero *un accidente…*|la dejó *acostada* por meses."),
+("c","Sus papás le pusieron un caballete en la cama. Y arriba... un espejo.","Sus papás le pusieron|*un caballete* en la cama.|Y arriba…|*un espejo.*"),
+("d","No podía ver el mundo. Así que se pintó a ella misma.","*No podía* ver el mundo.|Así que|*se pintó a ella misma.*"),
+("e","Y hoy, el mundo entero... conoce su cara.","Y hoy,|el mundo entero…|*conoce su cara.*"),
+("f","A ti también te tocó parar. A lo mejor no es el final. A lo mejor... es tu espejo.","A ti también|*te tocó parar.*|A lo mejor|*no es el final.*|A lo mejor…|*es tu espejo.*"),
+("g","Envíaselo a esa persona... a la que la vida puso en pausa.","*Envíaselo*|*a esa persona…*|a la que la vida|*puso en pausa.*")],
+'hawki':[
+("a","¿Sabías que a Stiven Jóquin le dieron dos años de vida... y vivió cincuenta y cinco?","*¿Sabías que*|a *Stephen Hawking*|le dieron *dos años de vida…*|y *vivió 55?*"),
+("b","Tenía veintiún años. Y una enfermedad... le empezó a apagar el cuerpo.","Tenía *21 años.*|Y *una enfermedad…*|le empezó|*a apagar el cuerpo.*"),
+("c","Dejó de caminar. Dejó de escribir. Y un día... se quedó sin voz.","*Dejó de caminar.*|*Dejó de escribir.*|Y un día…|*se quedó sin voz.*"),
+("d","Y desde esa silla... nos explicó el universo.","Y desde *esa silla…*|nos explicó|*el universo.*"),
+("e","Decía que a los veintiuno dejó de esperar algo. Y que todo lo demás... fue un regalo.","Decía que *a los 21*|dejó de esperar algo.|Y que *todo lo demás…*|*fue un regalo.*"),
+("f","Tú hoy también despertaste. Y casi ni te das cuenta.","Tú hoy también|*despertaste.*|Y casi|*ni te das cuenta.*"),
+("g","Envíaselo a esa persona... que sigue aquí, contra todo.","*Envíaselo*|*a esa persona…*|que *sigue aquí,*|*contra todo.*")],
+'koko':[
+("a","¿Sabías que una gorila adoptó un gatito... y cuando lo perdió, lo dijo con las manos?","*¿Sabías que*|*una gorila*|*adoptó un gatito…*|y cuando lo perdió,|lo dijo *con las manos?*"),
+("b","Se llamaba Koko. Le habían enseñado a hablar con señas.","Se llamaba *Koko.*|Le habían enseñado|a hablar *con señas.*"),
+("c","En su cumpleaños la dejaron escoger un gatito. Y escogió... al que no tenía cola.","En *su cumpleaños*|la dejaron escoger un gatito.|Y escogió…|*al que no tenía cola.*"),
+("d","Lo cargaba como a un bebé. Hasta que un día... un carro se lo llevó.","Lo cargaba|*como a un bebé.*|Hasta que un día…|*un carro se lo llevó.*"),
+("e","Le preguntaron por él. Y ella hizo unas señas: gato, llorar, perdón... Koko, amor.","Le preguntaron *por él.*|Y ella hizo unas señas:|*gato,*|*llorar,*|*perdón…*|*Koko, amor.*"),
+("f","No era solo un gato. Nunca es solo un gato.","No era *solo un gato.*|*Nunca es*|*solo un gato.*"),
+("g","Envíaselo a tu amigo... al que todavía extraña a su mascota.","*Envíaselo*|*a tu amigo…*|al que *todavía extraña*|*a su mascota.*")],
+'kante':[
+("a","¿Sabías que a Kanté lo rechazaban por pequeño... y terminó campeón del mundo?","*¿Sabías que*|a *Kanté*|lo rechazaban *por pequeño…*|y terminó|*campeón del mundo?*"),
+("b","De niño, buscaba entre la basura cosas para vender... y ayudarle a su mamá.","*De niño,*|buscaba *entre la basura*|cosas para vender…|y *ayudarle a su mamá.*"),
+("c","Tocó la puerta de un equipo. Y de otro. Y de otro. Nadie lo quiso.","Tocó la puerta *de un equipo.*|Y de otro.|Y de otro.|*Nadie lo quiso.*"),
+("d","Cuando por fin entró... él llegaba en monopatín. Los demás, en carros de lujo.","*Cuando por fin entró…*|él llegaba *en monopatín.*|Los demás,|*en carros de lujo.*"),
+("e","Y el día que ganó el Mundial... le daba pena pedir la copa.","Y el día|*que ganó el Mundial…*|le daba *pena*|*pedir la copa.*"),
+("f","Tú tampoco eres pequeño. Es que todavía no te han visto jugar.","Tú *tampoco*|*eres pequeño.*|Es que todavía|*no te han visto jugar.*"),
+("g","Envíaselo a tu amigo... al que siempre dejan en la banca.","*Envíaselo*|*a tu amigo…*|al que siempre|*dejan en la banca.*")]
 }
