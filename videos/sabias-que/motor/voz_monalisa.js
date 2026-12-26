@@ -1,3 +1,3 @@
-// falsa
-const SUB=[[0.2, 1.09, "*¿Sabías que*"], [1.09, 2.37, "cuando se robaron"], [2.37, 3.39, "*la Mona Lisa…*"], [3.39, 4.73, "la gente iba a ver"], [4.73, 5.88, "*la pared vacía?*"], [6.43, 7.58, "*Estuvo perdida…*"], [7.58, 8.8, "*más de dos años.*"], [9.35, 10.17, "*Tú también*"], [10.17, 11.19, "*sigues yendo…*"], [11.74, 12.82, "a ver *el hueco*"], [12.82, 13.58, "*que dejó.*"]].map(([a,b,txt])=>({a,b,txt}));
-const FR={"a": [0.2, 5.88], "b": [6.43, 8.8], "c": [9.35, 11.19], "d": [11.74, 13.58]};
+// lo escribe audio/arma_brian.py
+const SUB=[[0.2, 0.72, "*¿Sabías que*"], [0.72, 1.51, "cuando se robaron"], [1.51, 2.63, "*la Mona Lisa…*"], [2.63, 3.69, "la gente iba a ver"], [3.69, 4.83, "*la pared vacía?*"], [5.18, 5.68, "*Estuvo perdida…*"], [6.31, 7.91, "*más de dos años.*"], [8.26, 8.89, "*Tú también*"], [8.89, 9.96, "*sigues yendo…*"], [10.31, 11.16, "a ver *el hueco*"], [11.16, 11.89, "*que dejó.*"]].map(([a,b,txt])=>({a,b,txt}));
+const FR={"a": [0.2, 4.51], "b": [5.19, 7.59], "c": [8.26, 9.64], "d": [10.31, 11.57]};

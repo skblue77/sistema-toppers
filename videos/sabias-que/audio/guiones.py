@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -1103,4 +1103,78 @@ G={
 ("e","A ti también te han ofrecido algo... para que dejes de ser tú.","A ti también|te han *ofrecido algo…*|para que *dejes*|*de ser tú.*"),
 ("f","No todo lo tuyo... está en venta.","No todo *lo tuyo…*|*está en venta.*"),
 ("g","Envíaselo a tu amigo... el que no cambia por nadie.","*Envíaselo*|a *tu amigo…*|el que *no cambia*|*por nadie.*")],
+'osopo':[
+("a","¿Sabías que el oso polar... tiene la piel negra?","*¿Sabías que*|*el oso polar…*|tiene *la piel negra?*"),
+("b","Y su pelo ni siquiera es blanco. No tiene color.","Y *su pelo*|ni siquiera *es blanco.*|*No tiene color.*"),
+("c","La gente ve lo que enseñas...","La gente ve|*lo que enseñas…*"),
+("d","no lo que cargas.","no *lo que cargas.*")],
+
+'urraca':[
+("a","¿Sabías que es mentira... que la urraca roba cosas brillantes?","*¿Sabías que*|*es mentira…*|que *la urraca*|roba *cosas brillantes?*"),
+("b","En un estudio, casi ni las tocaron. Les daban desconfianza.","En *un estudio,*|*casi ni las tocaron.*|Les daban *desconfianza.*"),
+("c","Te inventaron una fama...","Te inventaron|*una fama…*"),
+("d","y nadie te preguntó.","y *nadie te preguntó.*")],
+
+'tubo':[
+("a","¿Sabías que YouTube empezó... como una página para buscar pareja?","*¿Sabías que*|*YouTube empezó…*|como una página|para *buscar pareja?*"),
+("b","En cinco días, nadie subió ni un video.","En *cinco días,*|*nadie subió*|*ni un video.*"),
+("c","A veces lo que te sale mal...","A veces|lo que *te sale mal…*"),
+("d","te está cambiando de camino.","te está *cambiando*|*de camino.*")],
+
+'cebolla':[
+("a","¿Sabías que la cebolla te hace llorar... porque la cortaste?","*¿Sabías que*|*la cebolla*|te hace *llorar…*|porque *la cortaste?*"),
+("b","Así se defiende cuando le hacen daño.","Así *se defiende*|cuando *le hacen daño.*"),
+("c","A veces quien te hace llorar...","A veces|quien *te hace llorar…*"),
+("d","también viene herido.","también|*viene herido.*")],
+
+'eiffel':[
+("a","¿Sabías que a la torre Eiffel... la iban a desarmar a los veinte años?","*¿Sabías que*|a *la torre Eiffel…*|*la iban a desarmar*|a los *veinte años?*"),
+("b","La salvó una antena. Servía para mandar mensajes.","La salvó *una antena.*|Servía para|*mandar mensajes.*"),
+("c","No es que ya no sirvas...","No es que|*ya no sirvas…*"),
+("d","es que nadie te ha preguntado.","es que nadie|*te ha preguntado.*")],
+
+'pluton':[
+("a","¿Sabías que a Plutón le quitaron lo de planeta... y resulta que tenía un corazón?","*¿Sabías que*|*a Plutón*|le quitaron *lo de planeta…*|y resulta que|*tenía un corazón?*"),
+("b","En dos mil seis decidieron que ya no contaba como los demás.","En *dos mil seis*|decidieron que|*ya no contaba*|como *los demás.*"),
+("c","Nueve años después, una nave pasó cerca. Y ahí estaba.","*Nueve años después,*|una nave *pasó cerca.*|Y *ahí estaba.*"),
+("d","Un corazón enorme... de hielo. Ya lo tenía. Nadie lo había visto.","*Un corazón enorme…*|*de hielo.*|*Ya lo tenía.*|Nadie *lo había visto.*"),
+("e","A ti también te sacaron de un grupo. De una casa. De una vida.","A ti también|te sacaron *de un grupo.*|*De una casa.*|*De una vida.*"),
+("f","No es que no valieras... es que nadie se acercó lo suficiente.","*No es que no valieras…*|es que nadie|*se acercó* lo suficiente."),
+("g","Envíaselo a esa persona... que vale más de lo que le dijeron.","*Envíaselo*|a *esa persona…*|que *vale más*|de lo que *le dijeron.*")],
+
+'bonsai':[
+("a","¿Sabías que un bonsái... no es un árbol enano?","*¿Sabías que*|*un bonsái…*|no es *un árbol enano?*"),
+("b","Es un árbol normal. Como los de tu calle.","Es *un árbol normal.*|Como los *de tu calle.*"),
+("c","Lo tienen en una maceta chiquita, y le cortan las ramas... y las raíces.","Lo tienen en|*una maceta chiquita,*|y le cortan *las ramas…*|y *las raíces.*"),
+("d","Por eso no crece. No es que no pueda... es que no lo dejan.","*Por eso* no crece.|*No es que no pueda…*|es que *no lo dejan.*"),
+("e","A ti también te dijeron: no sueñes tanto. Eso no es para ti. Quédate ahí.","A ti también te dijeron:|*no sueñes tanto.*|Eso *no es para ti.*|*Quédate ahí.*"),
+("f","No eres chiquito... es que te tienen en una maceta.","*No eres chiquito…*|es que te tienen|*en una maceta.*"),
+("g","Envíaselo a tu amigo... el que ya no cabe donde está.","*Envíaselo*|a *tu amigo…*|el que *ya no cabe*|*donde está.*")],
+
+'chopin':[
+("a","¿Sabías que el corazón de Chopin... no está enterrado con él?","*¿Sabías que*|*el corazón*|*de Chopin…*|no está *enterrado con él?*"),
+("b","Su cuerpo está en París. Su corazón... en su tierra.","Su cuerpo|está en *París.*|*Su corazón…*|*en su tierra.*"),
+("c","Se fue de Polonia a los veinte años, y nunca pudo volver.","Se fue *de Polonia*|a los *veinte años,*|y *nunca pudo volver.*"),
+("d","Antes de morir, pidió que al menos llevaran su corazón. Y su hermana lo llevó.","*Antes de morir,*|pidió que al menos|*llevaran su corazón.*|Y *su hermana* lo llevó."),
+("e","Tú también te fuiste lejos. O alguien de tu casa se fue.","Tú también|*te fuiste lejos.*|O *alguien de tu casa*|*se fue.*"),
+("f","Uno se puede ir... pero el corazón se queda con los suyos.","*Uno se puede ir…*|pero *el corazón*|se queda|*con los suyos.*"),
+("g","Envíaselo a esa persona... que extraña su casa.","*Envíaselo*|a *esa persona…*|que *extraña su casa.*")],
+
+'sheeran':[
+("a","¿Sabías que Ed Sheeran era tartamudo... y lo ayudó un disco de rap?","*¿Sabías que*|*Ed Sheeran*|era *tartamudo…*|y lo ayudó|*un disco de rap?*"),
+("b","De niño sabía qué decir... pero las palabras no le salían.","De niño|*sabía qué decir…*|pero *las palabras*|*no le salían.*"),
+("c","A los nueve años su papá le regaló un disco de Eminem. Y se lo aprendió todo.","A los *nueve años*|su papá le regaló|*un disco de Eminem.*|Y *se lo aprendió todo.*"),
+("d","Dice que así, rapeando... se le quitó.","Dice que así,|*rapeando…*|*se le quitó.*"),
+("e","A ti también te da pena algo. Tu voz. Tu cuerpo. Tu forma de ser.","A ti también|*te da pena algo.*|*Tu voz.*|*Tu cuerpo.*|*Tu forma de ser.*"),
+("f","Eso raro que escondes... a lo mejor es lo mejor que tienes.","Eso raro|*que escondes…*|a lo mejor|es *lo mejor que tienes.*"),
+("g","Envíaselo a tu amigo... al que le da pena ser como es.","*Envíaselo*|a *tu amigo…*|al que *le da pena*|*ser como es.*")],
+
+'modric':[
+("a","¿Sabías que a Modric lo rechazaron de niño... por flaquito?","*¿Sabías que*|*a Modric*|*lo rechazaron* de niño…|*por flaquito?*"),
+("b","La guerra lo sacó de su casa. Creció en un hotel... con otros refugiados.","*La guerra*|lo sacó de su casa.|Creció *en un hotel…*|con *otros refugiados.*"),
+("c","Fue a probarse a un equipo grande. Y le dijeron que era muy débil.","Fue a probarse|a *un equipo grande.*|Y le dijeron que|era *muy débil.*"),
+("d","Años después... le dieron el Balón de Oro.","*Años después…*|le dieron|*el Balón de Oro.*"),
+("e","A ti también te midieron por fuera. Muy bajito. Muy callado. Muy poquito.","A ti también|te midieron *por fuera.*|*Muy bajito.*|*Muy callado.*|*Muy poquito.*"),
+("f","Te vieron el tamaño... pero no las ganas.","Te vieron *el tamaño…*|pero *no las ganas.*"),
+("g","Envíaselo a tu amigo... al que siempre escogen de último.","*Envíaselo*|a *tu amigo…*|al que *siempre escogen*|*de último.*")],
 }

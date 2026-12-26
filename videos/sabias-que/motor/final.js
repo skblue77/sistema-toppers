@@ -107,7 +107,17 @@ const HER={
   cartero:GENTE(typeof CARTERO=='undefined'?{}:CARTERO),
   burro:{f:o=>burr(0,0,1,o)},
   culpa:{f:o=>can(0,0,1.12,{...o,cola:6,cu:'#d8a060',ca:'#a8683a'})},
-  casita:{f:o=>casit(0,0,1,o),z:1.0}
+  casita:{f:o=>casit(0,0,1,o),z:1.0},
+  osopo:{f:o=>osop(0,0,1,o),z:1.0},
+  urraca:{f:o=>urra(0,0,1,o),z:1.0},
+  tubo:{f:o=>tubi(0,0,1,o),z:1.05},
+  cebolla:{f:o=>cebo(0,0,1,{...o,cur:1}),z:1.05},
+  eiffel:{f:o=>eiff(0,0,1,{...o,ant:1}),z:.95},
+  pluton:{f:o=>plut(0,0,1,o),z:1.05},
+  bonsai:{f:o=>bons(0,0,1,o),z:1.0},
+  chopin:GENTE(typeof CHOP=='undefined'?{}:CHOP),
+  sheeran:GENTE(typeof SHEE=='undefined'?{}:SHEE),
+  modric:GENTE(typeof MODR=='undefined'?{}:MODR)
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------
