@@ -117,7 +117,17 @@ const HER={
   bonsai:{f:o=>bons(0,0,1,o),z:1.0},
   chopin:GENTE(typeof CHOP=='undefined'?{}:CHOP),
   sheeran:GENTE(typeof SHEE=='undefined'?{}:SHEE),
-  modric:GENTE(typeof MODR=='undefined'?{}:MODR)
+  modric:GENTE(typeof MODR=='undefined'?{}:MODR),
+  cuarenta:{f:o=>lata(0,0,1,o),z:1.0},
+  gaga:GENTE(typeof GAGA=='undefined'?{}:GAGA),
+  cris:GENTE(typeof CRIS=='undefined'?{}:CRIS),
+  maripo:{f:o=>mari(0,0,1,o),z:1.0},
+  descal:GENTE(typeof BIKI=='undefined'?{}:BIKI),
+  consuelo:{f:o=>elef(0,0,1,o),z:.98},
+  otono:{f:o=>hojit(0,0,1,o),z:1.0},
+  beeth:GENTE(typeof BEET=='undefined'?{}:BEET),
+  redmon:GENTE(typeof JIM=='undefined'?{}:JIM),
+  magico:GENTE(typeof MAGI=='undefined'?{}:MAGI)
 };
 HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------

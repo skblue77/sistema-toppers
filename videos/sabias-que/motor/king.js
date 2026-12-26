@@ -1,7 +1,7 @@
 // EL LIBRO EN LA BASURA (Stephen King tiro las primeras paginas de Carrie y su esposa las saco). Corto de 30 s. Las horas salen de la voz
 const S1=cor('b'),S2=cor('c'),S3=cor('d'),S4=FR.d[1]+.4,LA=CORTE-S4,A1=S4+LA*.2,A2=S4+LA*.42,A3=S4+LA*.64,A4=S4+LA*.87;
 const SINSUB=t=>t>=S2-.05;
-const libro13=(x,y,s,r=0)=>G(x,y,r,s,()=>{RR(-190,-250,390,520,14,'#5a0f1c');RR(-200,-260,380,520,14,'#c8283e');RR(-200,-260,44,520,[14,0,0,14],'#8a1628');texto('CARRIE',12,-70,84,'#fffaf0');T('M-110,-30 L140,-30','rgba(255,250,240,.7)',6);texto('STEPHEN KING',12,200,40,'#ffd98a');O(12,70,54,54,'#ffd34f');F('M12,28 L24,58 L56,60 L31,80 L40,112 L12,94 L-16,112 L-7,80 L-32,60 L0,58Z','#c8283e')});
+const libro13=(x,y,s,r=0)=>G(x,y,r,s,()=>{RR(-190,-250,390,520,14,'#5a0f1c');RR(-200,-260,380,520,14,'#c8283e');RR(-200,-260,44,520,[14,0,0,14],'#8a1628');texto('CARRIE',22,-70,76,'#fffaf0');T('M-110,-30 L140,-30','rgba(255,250,240,.7)',6);texto('STEPHEN KING',22,200,38,'#ffd98a');O(12,70,54,54,'#ffd34f');F('M12,28 L24,58 L56,60 L31,80 L40,112 L12,94 L-16,112 L-7,80 L-32,60 L0,58Z','#c8283e')});
 const mesaE=(x,y,w)=>{RR(x-w/2,y,w,34,10,'#a06c40');for(const e of[-1,1])RR(x+e*(w/2-40)-12,y+30,24,190,4,'#7a4c2c')};
 // ---------- 1. escribe; lo tira; el libro que lo hizo famoso ----------
 function e1(t){const q=pal('tiró a la basura')-.12,z=pal('el libro que')-.12;

@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','cris','maripo','descal')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -1177,4 +1177,69 @@ G={
 ("e","A ti también te midieron por fuera. Muy bajito. Muy callado. Muy poquito.","A ti también|te midieron *por fuera.*|*Muy bajito.*|*Muy callado.*|*Muy poquito.*"),
 ("f","Te vieron el tamaño... pero no las ganas.","Te vieron *el tamaño…*|pero *no las ganas.*"),
 ("g","Envíaselo a tu amigo... al que siempre escogen de último.","*Envíaselo*|a *tu amigo…*|al que *siempre escogen*|*de último.*")],
+'cuarenta':[
+("a","¿Sabías que el doble u de cuarenta... se llama así por su intento número cuarenta?","*¿Sabías que*|el *WD-40…*|se llama así por|*su intento número 40?*"),
+("b","Los primeros treinta y nueve... no funcionaron.","Los primeros *39…*|*no funcionaron.*"),
+("c","No has fracasado...","*No has fracasado…*"),
+("d","vas por el treinta y nueve.","*vas por el 39.*")],
+'gaga':[
+("a","¿Sabías que a Lady Gaga le hicieron un grupo... que se llamaba: nunca serás famosa?","*¿Sabías que*|a *Lady Gaga*|le hicieron *un grupo…*|que se llamaba:|*nunca serás famosa?*"),
+("b","Eran compañeros de su universidad.","Eran compañeros|de *su universidad.*"),
+("c","Los que hoy se ríen de ti...","Los que hoy|*se ríen de ti…*"),
+("d","mañana van a hacer fila.","mañana|*van a hacer fila.*")],
+'cris':[
+("a","¿Sabías que de niño, Cristiano Ronaldo... pedía las hamburguesas que sobraban?","*¿Sabías que*|de niño,|*Cristiano Ronaldo…*|pedía *las hamburguesas*|*que sobraban?*"),
+("b","Ya famoso, quiso encontrar a quienes se las daban.","*Ya famoso,*|quiso encontrar|a *quienes se las daban.*"),
+("c","No importa cuánto subas...","No importa|*cuánto subas…*"),
+("d","importa a quién no olvidas.","importa|*a quién no olvidas.*")],
+'maripo':[
+("a","¿Sabías que hay mariposas... que beben lágrimas de tortuga?","*¿Sabías que*|hay *mariposas…*|que beben|*lágrimas de tortuga?*"),
+("b","Buscan la sal, porque en las flores no hay.","Buscan *la sal,*|porque en las flores|*no hay.*"),
+("c","Hasta de lo que lloraste...","Hasta de|*lo que lloraste…*"),
+("d","puede salir algo bonito.","puede salir|*algo bonito.*")],
+'descal':[
+("a","¿Sabías que un hombre ganó el maratón olímpico... descalzo?","*¿Sabías que*|un hombre ganó|*el maratón olímpico…*|*descalzo?*"),
+("b","No había zapatos que le quedaran. Y rompió el récord.","No había zapatos|*que le quedaran.*|Y *rompió el récord.*"),
+("c","No necesitas tenerlo todo...","No necesitas|*tenerlo todo…*"),
+("d","para empezar.","*para empezar.*")],
+'consuelo':[
+("a","¿Sabías que cuando un elefante se asusta... los demás lo van a consolar?","*¿Sabías que*|cuando *un elefante*|*se asusta…*|los demás|*lo van a consolar?*"),
+("b","Se le acercan, y le tocan la cara con la trompa.","*Se le acercan,*|y le tocan *la cara*|con *la trompa.*"),
+("c","A veces se la ponen en la boca. Es como darle la mano.","A veces se la ponen|*en la boca.*|Es como *darle la mano.*"),
+("d","Y le hacen un sonidito... que no hacen cuando están solos.","Y le hacen|*un sonidito…*|que no hacen|cuando *están solos.*"),
+("e","Tú también has tenido días así. Y dijiste: estoy bien.","*Tú también*|has tenido *días así.*|Y dijiste:|*estoy bien.*"),
+("f","No siempre hay que decir algo... a veces basta con acercarse.","No siempre hay que|*decir algo…*|a veces basta|con *acercarse.*"),
+("g","Envíaselo a ese amigo... que se acercó cuando nadie más vino.","*Envíaselo*|a *ese amigo…*|que *se acercó*|cuando *nadie más vino.*")],
+'otono':[
+("a","¿Sabías que el amarillo de las hojas en otoño... siempre estuvo ahí?","*¿Sabías que*|*el amarillo*|de las hojas *en otoño…*|*siempre estuvo ahí?*"),
+("b","Todo el año. Lo que pasa es que el verde lo tapaba.","*Todo el año.*|Lo que pasa es que|*el verde lo tapaba.*"),
+("c","Cuando llega el frío, el verde se va.","Cuando *llega el frío,*|*el verde se va.*"),
+("d","Y el amarillo no aparece... solo deja de esconderse.","Y *el amarillo*|*no aparece…*|solo *deja de esconderse.*"),
+("e","Tú también llevas años tapado. Con lo que esperan de ti. Con el qué dirán.","Tú también|*llevas años tapado.*|Con *lo que esperan de ti.*|Con *el qué dirán.*"),
+("f","No estás cambiando... estás saliendo tú.","*No estás cambiando…*|*estás saliendo tú.*"),
+("g","Envíaselo a esa persona... que por fin se está mostrando como es.","*Envíaselo*|a *esa persona…*|que *por fin*|se está mostrando|*como es.*")],
+'beeth':[
+("a","¿Sabías que a Beethoven tuvieron que darle la vuelta... para que viera los aplausos?","*¿Sabías que*|a *Beethoven*|tuvieron que|*darle la vuelta…*|para que viera|*los aplausos?*"),
+("b","Estaba sordo. Y acababan de tocar su Novena Sinfonía.","*Estaba sordo.*|Y acababan de tocar|*su Novena Sinfonía.*"),
+("c","La gente aplaudía... y él seguía de espaldas, sin saberlo.","*La gente aplaudía…*|y él seguía *de espaldas,*|*sin saberlo.*"),
+("d","Cuentan que una cantante lo tomó del brazo, y lo volteó.","Cuentan que|*una cantante*|lo tomó *del brazo,*|y *lo volteó.*"),
+("e","A ti también te están aplaudiendo. Tu mamá. Un amigo. Alguien que no te lo dice.","A ti también|*te están aplaudiendo.*|*Tu mamá.*|*Un amigo.*|*Alguien* que no te lo dice."),
+("f","No es que nadie te vea... es que estás de espaldas.","No es que|*nadie te vea…*|es que *estás de espaldas.*"),
+("g","Envíaselo a esa persona... que no sabe cuánto la admiran.","*Envíaselo*|a *esa persona…*|que *no sabe*|*cuánto la admiran.*")],
+'redmon':[
+("a","¿Sabías que en unas Olimpiadas, un papá se metió a la pista... para ayudar a su hijo?","*¿Sabías que*|en *unas Olimpiadas,*|*un papá*|se metió *a la pista…*|para *ayudar a su hijo?*"),
+("b","Era Derek Redmond. Se lastimó la pierna, y se cayó.","Era *Derek Redmond.*|*Se lastimó la pierna,*|y *se cayó.*"),
+("c","Los demás siguieron. Él se levantó, y siguió en un pie.","Los demás *siguieron.*|Él *se levantó,*|y siguió *en un pie.*"),
+("d","Su papá bajó de las gradas, y lo abrazó. Y llegaron juntos.","Su papá *bajó*|*de las gradas,*|y *lo abrazó.*|Y *llegaron juntos.*"),
+("e","Tú también te has caído a medio camino. En la escuela. En el trabajo. En la vida.","Tú también te has caído|*a medio camino.*|*En la escuela.*|*En el trabajo.*|*En la vida.*"),
+("f","No importa en qué lugar llegas... importa quién camina contigo.","No importa|*en qué lugar* llegas…|importa|*quién camina contigo.*"),
+("g","Envíaselo a esa persona... que bajó de las gradas por ti.","*Envíaselo*|a *esa persona…*|que *bajó de las gradas*|*por ti.*")],
+'magico':[
+("a","¿Sabías que Mágico González dejó plantado... al París Saint Germain?","*¿Sabías que*|*Mágico González*|*dejó plantado…*|al *Paris Saint-Germain?*"),
+("b","Ya estaba todo hablado. Y el día de la firma... no llegó.","Ya estaba *todo hablado.*|Y *el día de la firma…*|*no llegó.*"),
+("c","Se fue al Cádiz, un equipo chiquito. Y ahí todavía lo adoran.","Se fue *al Cádiz,*|*un equipo chiquito.*|Y ahí *todavía lo adoran.*"),
+("d","Decía que el fútbol no era un trabajo. Que solo jugaba por divertirse.","Decía que el fútbol|*no era un trabajo.*|Que solo jugaba|*por divertirse.*"),
+("e","A ti también te dicen que te conformas. Que te falta ambición.","A ti también te dicen|que *te conformas.*|Que *te falta ambición.*"),
+("f","No todos quieren ser los más grandes... algunos quieren ser felices.","No todos quieren ser|*los más grandes…*|algunos quieren|*ser felices.*"),
+("g","Envíaselo a tu amigo... el que es feliz con poquito.","*Envíaselo*|a *tu amigo…*|el que *es feliz*|*con poquito.*")],
 }
