@@ -30,9 +30,9 @@ corte(S4b,.2,32,-22);e=S4b+.62;[pip(S4b+.02+.31*i,-15,.07,1250,'2, 1' if i==0 el
 corte(S4c,-.2,34,-22);publico(S4c,C('f'),-28,5,'la fiesta, lejos');let(S4c+.35,-15,'enciende el celular');mal(y+.1,-15,'nada nuevo');triste(y+.3,.9,-19)
 # 6 dejaste la puerta abierta; sigues en guerra
 k=pal('por si volvía')-.1;m=pal('sigues en guerra')-.1;corte(C('f'),.2,40,-22);viento10(C('f'),S5b,-16,8,'se mete el frío',300,1900);bisagra(C('f')+.35,.8,-15,-.4,1.1,'la puerta abierta',8);bisagra(C('f')+1.5,.5,-17,-.4,1.15,'',9);tono(C('f')+.9,.3,880,860,-24,.2,'tirita');pop(k,-14,.7,'abierta desde enero')
-corte(S5b,-.2,42,-20);[A(sub(.2,105,58,.03,.07,2.,.5),t,-16,.1*(-1)**i,small=-13,name='tambores otra vez' if i==0 else '') for i,t in enumerate(np.arange(S5b+.1,C('g')-.15,.3))];golpes=sorted(S5b+(((.7-d_)%1)+j)/.72 for d_ in(0,.34,.67) for j in range(4))
-[(metal19(t,-12,-.4,'mensajes contra la tapa' if i==0 else ''),toque(t,-13,-.4,.5,'',i)) for i,t in enumerate(golpes) if S5b+.1<t<C('g')-.1];golpe(m,-9,nombre='EN GUERRA')
+corte(S5b,-.2,42,-20);[A(sub(.2,105,58,.03,.07,2.,.5),t,-20,.1*(-1)**i,small=-17,name='tambores otra vez' if i==0 else '') for i,t in enumerate(np.arange(S5b+.1,C('g')-.15,.3))];golpes=sorted(S5b+(((.7-d_)%1)+j)/.72 for d_ in(0,.34,.67) for j in range(4))
+[(metal19(t,-18,-.4,'mensajes contra la tapa' if i==0 else ''),toque(t,-19,-.4,.5,'',i)) for i,t in enumerate(golpes) if S5b+.1<t<C('g')-.1];golpe(m,-14,nombre='EN GUERRA')
 # 7 a tu amigo, que cierre esa puerta
 u=pal('a tu amigo…');c_=pal('cerrar esa')+.02;z7=c_+.42;corte(C('g'),0,56,-22);envia(C('g')+.35,u+.4);notif(S6b+.1,-15);viento10(S6b,z7,-19,9,'el frío');bisagra(c_-.1,.5,-12,-.2,1.,'la empuja',12);portazo(z7,-8,-.1,1.,'CERRADA',5);aletazo(z7+.12,-15,.4,'la paloma',5);brilla(z7+.15,-16,.3,'sale el sol')
 redoble()
-if __name__=='__main__':mezclar(sube=C('e')-.2)
+if __name__=='__main__':mezclar(sube=C('e')-.2,respiro=[(m,m+1.1,5)])
