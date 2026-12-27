@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra','miel','everest','paleta','arroz','jordan','tibur','lagri','pato','satur','bruno','einst','empera','neptu','curie','yanki','arco','marte','azul','masa','vela','mensa','cohete','segun','broma')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra','miel','everest','paleta','arroz','jordan','tibur','lagri','pato','satur','bruno','einst','empera','neptu','curie','yanki','arco','marte','azul','masa','vela','mensa','cohete','segun','broma','muerd')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -1655,5 +1655,67 @@ G={
 ("a","Hoy te van a hacer una broma... y vas a caer.","*Hoy*|te van a hacer|*una broma…*|y *vas a caer.*"),
 ("b","No es por tonto. En los estudios, la gente nota una mentira... casi como tirando una moneda.","*No es por tonto.*|En los estudios,|la gente *nota una mentira…*|casi como|*tirando una moneda.*"),
 ("c","Creerle no te hizo tonto...","Creerle|no te hizo tonto…"),
-("d","la broma no eras tú.","la broma|no eras tú.")]
+("d","la broma no eras tú.","la broma|no eras tú.")],
+# ---------- tanda de tendencia (27 dic 2026): cada entrada es distinta, ninguna empieza con «¿Sabías que…?» ----------
+'punch':[
+("a","Medio mundo vio a este monito abrazado a un peluche. Casi nadie vio... lo que pasó después.","*Medio mundo* vio|a *este monito*|*abrazado a un peluche.*|*Casi nadie* vio…|*lo que pasó después.*"),
+("b","Se llamaba Panch. Nació en un zoológico de Japón... y su mamá no lo cuidó.","Se llamaba *Punch.*|Nació en un zoológico|*de Japón…*|y *su mamá no lo cuidó.*"),
+("c","Le dieron un peluche. Y cuando los otros monos lo corrían... se iba a abrazarlo.","*Le dieron un peluche.*|Y cuando los otros monos|*lo corrían…*|se iba *a abrazarlo.*"),
+("d","Pero siempre volvía a acercarse. Hasta que un día... uno lo abrazó.","Pero *siempre volvía*|*a acercarse.*|Hasta que un día…|*uno lo abrazó.*"),
+("e","Panch murió este diciembre, muy chiquito. Pero alcanzó a saber... lo que era tener familia.","*Punch murió*|este diciembre,|muy chiquito.|Pero *alcanzó a saber…*|lo que era *tener familia.*"),
+("f","Tú también abrazas lo que puedes... mientras llega alguien que te abrace a ti.","Tú también|*abrazas lo que puedes…*|mientras llega alguien|*que te abrace a ti.*"),
+("g","Envíaselo a esa persona... que te abrazó cuando no tenías a nadie.","*Envíaselo*|*a esa persona…*|que *te abrazó*|*cuando no tenías a nadie.*")],
+'yamal':[
+("a","Messi bañó a este bebé en dos mil siete. Diecinueve años después... ese bebé le ganó la final del mundo.","*Messi* bañó|*a este bebé*|en *2007.*|*19 años* después…|*ese bebé*|*le ganó la final del mundo.*"),
+("b","La foto era para un calendario de caridad. Y a la familia... le tocó por sorteo.","La foto era|para un calendario *de caridad.*|Y a la familia…|*le tocó por sorteo.*"),
+("c","Messi tenía veinte años. Y el bebé... apenas cinco meses.","Messi tenía *20 años.*|Y el bebé…|*apenas cinco meses.*"),
+("d","El niño creció y se hizo futbolista. En el mismo equipo... de esa foto.","El niño *creció*|y se hizo *futbolista.*|En *el mismo equipo…*|*de esa foto.*"),
+("e","Ese día, nadie en el cuarto se imaginó... a quién estaban bañando.","Ese día,|*nadie en el cuarto*|se imaginó…|*a quién estaban bañando.*"),
+("f","Tú tampoco sabes en quién se va a convertir... la persona que hoy estás cuidando.","Tú *tampoco sabes*|*en quién se va a convertir…*|la persona|*que hoy estás cuidando.*"),
+("g","Envíaselo a esa persona... que te cuidó cuando todavía no eras nadie.","*Envíaselo*|*a esa persona…*|que *te cuidó*|*cuando todavía no eras nadie.*")],
+'tilca':[
+("a","Una familia recogió un gatito en la carretera. Y resultó... que la ciencia no lo conocía.","Una familia|*recogió un gatito*|en la carretera.|Y resultó…|que *la ciencia no lo conocía.*"),
+("b","Fue en Bolivia. Lo criaron como un gato más... pero él perseguía a las gallinas.","Fue *en Bolivia.*|Lo criaron|*como un gato más…*|pero él *perseguía*|*a las gallinas.*"),
+("c","No se portaba como los demás. Y terminó... en un refugio.","*No se portaba*|*como los demás.*|Y terminó…|*en un refugio.*"),
+("d","Ahí pasó casi diez años... con el nombre equivocado.","Ahí pasó|*casi diez años…*|con *el nombre equivocado.*"),
+("e","Hasta que estudiaron su ADN. Era una especie nueva... la primera de un gato en más de un siglo.","Hasta que *estudiaron*|*su ADN.*|Era *una especie nueva…*|la primera de un gato|*en más de un siglo.*"),
+("f","A lo mejor no eres raro. Solo estás... donde nadie sabe lo que eres.","A lo mejor|*no eres raro.*|Solo estás…|*donde nadie sabe lo que eres.*"),
+("g","Envíaselo a tu amigo... el que nunca encajó en ningún lado.","*Envíaselo*|*a tu amigo…*|el que *nunca encajó*|*en ningún lado.*")],
+'vozi':[
+("a","Antes de este partido tenía cincuenta mil seguidores. Después... quince millones.","*Antes de este partido*|tenía *50 mil*|*seguidores.*|Después…|*¡15 millones!*"),
+("b","Le dicen Vosiña. Lo criaron sus abuelos... en una isla de Cabo Verde.","Le dicen *Vozinha.*|Lo criaron *sus abuelos…*|en una isla|*de Cabo Verde.*"),
+("c","Se hizo profesional a los veinticinco. Tarde... para casi todos.","Se hizo *profesional*|*a los veinticinco.*|*Tarde…*|para casi todos."),
+("d","Y a los cuarenta jugó su primer Mundial. Contra España... y no le metieron ni uno.","Y *a los cuarenta*|jugó *su primer Mundial.*|Contra España…|y *no le metieron ni uno.*"),
+("e","Al final, lloró. Por sus abuelos... que ya no estaban para verlo.","*Al final, lloró.*|Por *sus abuelos…*|que ya no estaban|*para verlo.*"),
+("f","No vas tarde. Es que todavía no llega... tu partido.","*No vas tarde.*|Es que todavía|no llega…|*tu partido.*"),
+("g","Envíaselo a tu amigo... que cree que ya se le pasó el tiempo.","*Envíaselo*|*a tu amigo…*|que cree|que *ya se le pasó el tiempo.*")],
+'raulj':[
+("a","Esta banda no la usa por moda. Debajo... se le rompió el cráneo.","*Esta banda*|no la usa *por moda.*|Debajo…|*se le rompió el cráneo.*"),
+("b","Es Raúl Jiménez. En un partido, él y otro jugador... chocaron cabeza con cabeza.","Es *Raúl Jiménez.*|En un partido,|él y otro jugador…|chocaron *cabeza con cabeza.*"),
+("c","Lo operaron de emergencia. Y pasó ocho meses... sin poder jugar.","Lo operaron|*de emergencia.*|Y pasó *ocho meses…*|*sin poder jugar.*"),
+("d","Pero volvió. Con una banda acolchada... justo donde se rompió.","*Pero volvió.*|Con *una banda acolchada…*|justo *donde se rompió.*"),
+("e","Y años después, metió su primer gol en un Mundial. ¿Con qué?... Con la cabeza.","Y años después,|metió *su primer gol*|*en un Mundial.*|*¿Con qué?…*|*Con la cabeza.*"),
+("f","Donde más te rompieron... también puedes volver a ganar.","Donde *más*|*te rompieron…*|también puedes|*volver a ganar.*"),
+("g","Envíaselo a esa persona... que le tiene miedo a volver a intentarlo.","*Envíaselo*|*a esa persona…*|que *le tiene miedo*|*a volver a intentarlo.*")],
+'carro':[
+("a","Cuatro astronautas se abrazaron en silencio... del otro lado de la luna.","*Cuatro astronautas*|*se abrazaron*|*en silencio…*|del *otro lado de la luna.*"),
+("b","Era la misión Artemis dos. Y vieron un cráter... que no tenía nombre.","Era la misión|*Artemis dos.*|Y vieron *un cráter…*|que *no tenía nombre.*"),
+("c","Pidieron llamarlo Cárol. Como la esposa del comandante... que había muerto de cáncer.","Pidieron llamarlo|*Carroll.*|Como *la esposa*|*del comandante…*|que había muerto *de cáncer.*"),
+("d","Dijeron que era un punto brillante. Y que a veces... se puede ver desde la Tierra.","Dijeron que era|*un punto brillante.*|Y que *a veces…*|se puede ver *desde la Tierra.*"),
+("e","Sus dos hijas ya saben... para dónde mirar.","*Sus dos hijas*|ya saben…|*para dónde mirar.*"),
+("f","A la gente que quisiste no la pierdes del todo. Solo cambia... el lugar donde la buscas.","A la gente|*que quisiste*|*no la pierdes del todo.*|Solo cambia…|*el lugar donde la buscas.*"),
+("g","Envíaselo a esa persona... que todavía le habla al cielo.","*Envíaselo*|*a esa persona…*|que *todavía*|*le habla al cielo.*")],
+'bushb':[
+("a","Este señor dijo que volvía a su casa caminando. Tardó... veintiocho años.","Este señor|dijo que *volvía a su casa*|*caminando.*|Tardó…|*¡28 años!*"),
+("b","Se llama Carl Bushbi. Salió de la punta de Chile... y su casa estaba en Inglaterra.","Se llama *Karl Bushby.*|Salió de|*la punta de Chile…*|y su casa estaba|*en Inglaterra.*"),
+("c","Su regla era no subirse a nada. Hasta cruzó un mar... nadando.","Su regla era|*no subirse a nada.*|Hasta *cruzó un mar…*|*nadando.*"),
+("d","Lo metieron preso. Se quedó sin dinero. Y siempre volvía... al punto donde se quedó.","*Lo metieron preso.*|Se quedó *sin dinero.*|Y siempre volvía…|*al punto donde se quedó.*"),
+("e","Este noviembre tocó la puerta. Y su mamá le preguntó... ¿dónde has estado?","Este noviembre|*tocó la puerta.*|Y su mamá|le preguntó…|*¿dónde has estado?*"),
+("f","No importa cuánto te tardes. Hay una puerta... que te sigue esperando.","No importa|*cuánto te tardes.*|Hay *una puerta…*|que *te sigue esperando.*"),
+("g","Envíaselo a esa persona... que lleva mucho tiempo sin volver.","*Envíaselo*|*a esa persona…*|que lleva *mucho tiempo*|*sin volver.*")],
+'muerd':[
+("a","Si alguien te muerde de cariño... no es que esté loco.","Si alguien|*te muerde de cariño…*|*no es que esté loco.*"),
+("b","La ciencia le dice agresión tierna. Es tanto cariño junto... que tiene que salir por algún lado.","La ciencia le dice|*agresión tierna.*|Es *tanto cariño junto…*|que *tiene que salir*|*por algún lado.*"),
+("c","Hay quien no sabe decir te quiero...","Hay quien no sabe|decir te quiero…"),
+("d","y te muerde el cachete.","y te muerde|el cachete.")]
 }

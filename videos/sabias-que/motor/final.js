@@ -182,7 +182,7 @@ const HER={
   winton:GENTE(typeof WINV=='undefined'?{}:WINV),
   mane:GENTE(typeof MANU=='undefined'?{}:MANU)
 };
-HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
+HE=typeof HEROE!='undefined'?(HEROE.gente?{...GENTE(HEROE.gente),...HEROE}:HEROE):typeof v=='string'&&HER[v]||null;   // HEROE: lo define pz_<video>.jsif(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------
 let REG=[];
 // ---------- color del rayo: rojo si el video no pide otro ----------
