@@ -1,3 +1,3 @@
-// falsa
-const SUB=[[0.2, 1.55, "Hubo *un Año Nuevo…*"], [1.55, 2.3, "que llegó"], [2.3, 3.58, "*un segundo tarde.*"], [4.13, 5.88, "El último minuto *de 2016*"], [5.88, 7.16, "duró *61 segundos.*"], [7.16, 9.23, "Era para *esperar a la Tierra…*"], [9.23, 10.71, "que venía *más lenta.*"], [11.26, 12.61, "Si el mundo entero"], [12.61, 13.56, "pudo esperar"], [13.56, 14.71, "un segundo más…"], [15.26, 15.56, "tú"], [15.56, 16.57, "no vas tarde."]].map(([a,b,txt])=>({a,b,txt}));
-const FR={"a": [0.2, 3.58], "b": [4.13, 10.71], "c": [11.26, 14.71], "d": [15.26, 16.57]};
+// lo escribe audio/arma_brian.py
+const SUB=[[0.2, 1.66, "Hubo *un Año Nuevo…*"], [1.66, 2.17, "que llegó"], [2.17, 3.5, "*un segundo tarde.*"], [3.85, 6.13, "El último minuto *de 2016*"], [6.13, 7.83, "duró *61 segundos.*"], [7.83, 9.48, "Era para *esperar a la Tierra…*"], [9.48, 11.14, "que venía *más lenta.*"], [11.5, 12.44, "Si el mundo entero"], [12.44, 13.24, "pudo esperar"], [13.24, 14.34, "un segundo más…"], [14.69, 14.84, "tú"], [14.84, 16.01, "no vas tarde."]].map(([a,b,txt])=>({a,b,txt}));
+const FR={"a": [0.2, 3.18], "b": [3.85, 10.82], "c": [11.49, 14.02], "d": [14.69, 15.69]};
