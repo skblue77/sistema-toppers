@@ -161,6 +161,9 @@ una copia de Brian ni usa audio suyo: se eligió, entre varias, la de tono y tim
 2. `audio/voz_libre.py <video>:1` graba un guion; `audio/frase.py <video> a 1,2` repite solo una frase.
 3. `audio/arma_brian.py` usa `libre/<video>.wav` si existe y saca de ahí las horas de `motor/voz_<video>.js`.
 
+pipo pidió el 26 de diciembre de 2026 que todos los videos en español del proyecto usen esta misma voz. El instalador y el
+lector de cualquier guion (`instalar.sh`, `di.py`) están con la muestra en la carpeta compartida `material-serie/voz-gratis/`.
+
 En procesador tarda unas tres veces lo que dura el audio, y mucho más si a la vez corre ffmpeg o Chromium: conviene turnarlos.
 
 La cuarta tanda (datos, fuentes y cuidados) está en `PROPUESTA_4.md`.
