@@ -182,7 +182,7 @@ const HER={
   winton:GENTE(typeof WINV=='undefined'?{}:WINV),
   mane:GENTE(typeof MANU=='undefined'?{}:MANU)
 };
-HE=typeof v=='string'&&HER[v]||null;if(!HE)return;
+HE=typeof v=='string'&&(HER[v]||(typeof HEROE22!='undefined'&&HEROE22[v])||(typeof HEROE!='undefined'&&(HEROE.gente?GENTE(HEROE.gente):HEROE)))||null;if(!HE)return;
 // ---------- donde estan los ojos: se anota al dibujar ----------
 let REG=[];
 // ---------- color del rayo: rojo si el video no pide otro ----------

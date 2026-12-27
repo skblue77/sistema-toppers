@@ -1652,7 +1652,7 @@ G={
 ("f","Le prestaste el corazón a alguien. Y ni inocente palomita... te dijo.","Le prestaste *el corazón*|*a alguien.*|Y ni *inocente palomita…*|*te dijo.*"),
 ("g","Envíaselo a tu amigo... el más inocente de todos.","*Envíaselo*|*a tu amigo…*|*el más inocente*|de todos.")],
 'broma':[
-("a","Hoy te van a hacer una broma... y vas a caer.","*Hoy*|te van a hacer|*una broma…*|y *vas a caer.*"),
+("a","Hoy te van a hacer una broma... y vas a caer.","*Hoy* te van a hacer|*una broma…*|y *vas a caer.*"),
 ("b","No es por tonto. En los estudios, la gente nota una mentira... casi como tirando una moneda.","*No es por tonto.*|En los estudios,|la gente *nota una mentira…*|casi como|*tirando una moneda.*"),
 ("c","Creerle no te hizo tonto...","Creerle|no te hizo tonto…"),
 ("d","la broma no eras tú.","la broma|no eras tú.")]

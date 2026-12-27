@@ -1,0 +1,13 @@
+// fin_mensa.js: el final propio de mensa (ver final2.js): noche con chats flotando; rompe el telefono que dice EN VISTO; el que estaba solo queda abrazado por los suyos
+const chatsF=(t,a=1)=>{for(let i=0;i<8;i++){const q=t*.075+i/8,u=q%1,m=Math.floor(q),e=i%2;globoT((e?905:172)+20*Math.sin(t*1.1+i),1010-1180*u,MSJ[(i*5+m*7)%12],.66,{col:CHC[(i+m)%4][0],ct:CHC[(i+m)%4][1],px:46,cola:[e?-60:60,54],rot:.05*Math.sin(t*1.6+i),a:a*ss(0,.12,u)*(1-ss(.9,1,u))})}};
+// los tres que miran; de cerca se juntan para que nadie quede cortado
+const genteF=(t,z,Q,y=1410)=>{for(const[i,x,q,s]of[[0,610,520,.84],[2,965,872,.84],[1,790,697,.94]])chibi(z?q:x,y-sube12(z,t,i),s,{...Q[i],mx:-.4,my:-.8,boca:z?1.7:.3,cejas:.2,...(z?{manoI:[-84,-362],manoD:[84,-362]}:{})})};
+const F22M=[{...familia[1],deco:gorroF('#3ac88a')},{...familia[0],deco:gorroF('#ff5a7a')},{...familia[2],deco:gorroF('#ff9a3a')}];
+FIN2.mensa={K:'#5affa0',mov:'salta',gy:1450,h:560,sinloma:1,
+  mundo:(t,n)=>{fondo([[0,'#04102e'],[.6,'#123a5a'],[1,'#2a6a72']]);estrellas(80,6,t,1100,1);ciudN(t,{y:1340,suelo:'#12244a'});chatsF(t,.8)},
+  cx:785,cy:880,R:300,
+  cosa:t=>{G(0,0,.04*Math.sin(t*3),1,()=>{luz(0,0,480,'150,210,255',.5);RR(-214,-316,428,632,64,'#100c22');RR(-190,-290,380,580,42,'#ece4da');c.save();c.beginPath();c.roundRect(-190,-290,380,580,42);c.clip();RR(-190,-290,380,110,0,'#2a8a64');RR(-190,150,380,140,0,'#dcd2c6');c.restore();RR(-56,-280,112,22,11,'#100c22');RR(-160,-226,150,24,12,'rgba(255,255,255,.85)');plan18('EN',-46,120,'#17122b');plan18('VISTO',70,100,'#17122b');for(const d of[-34,38])T(`M${d-42},212 l24,26 l52,-60`,'#2a9ae0',15)})},
+  testigos:(t,z)=>genteF(t,z,F22M),
+  meta:(t,k)=>{const q=sal(li(.25,.85,k)),j=ss(.55,1,k);chibi(lp(-420,-176,q),238,1.12,{...F22M[0],mx:.6,my:-.1,cejas:.1,boca:1.7,manoD:[lp(90,136,j),-250],rot:.1*j,paso:t*9,anda:q<.98?.7:0});chibi(lp(520,196,q),238,1.12,{...F22M[2],mx:-.6,my:-.1,cejas:.1,boca:1.7,manoI:[lp(-90,-136,j),-250],rot:-.1*j,paso:t*9,anda:q<.98?.7:0});
+    chibi(0,262,1.5,{...CH15,deco:gorroF('#5a7ae8'),mx:lp(0,.2,k),my:lp(.9,-.3,k),cejas:lp(1,.1,k),boca:lp(-.8,1.8,k),rot:.04*Math.sin(t*4)*j,manoI:[lp(-60,-118,j),lp(-150,-232,j)],manoD:[lp(60,118,j),lp(-150,-232,j)]});if(j<.5)tel(0,60,.44*(1-j*2),0,()=>{c.fillStyle='#24305e';c.fillRect(-110,-200,220,400)},{luzp:.5*(1-j*2)});for(let i=0;i<5;i++){const v=(t*.6+i/5)%1;G(-200+i*100+14*Math.sin(t*3+i),-300-190*v,.2*Math.sin(t*3+i),1,()=>corazon(0,0,.6),{a:j*Math.sin(Math.PI*v)})}},my_:1180,mx_:735,ap:[-60,-60],nE:.4,
+  simb:t=>{RR(-270,-200,540,350,92,'#ffffff');F('M70,130 L196,250 L214,110Z','#ffffff');corazon(0,-10,2.3*(1+.05*Math.sin(t*6)))}};
