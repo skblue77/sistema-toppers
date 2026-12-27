@@ -1,3 +1,3 @@
-// falsa
-const SUB=[[0.2, 1.15, "*¿Te fijaste?*"], [1.15, 2.3, "En *los cohetes,*"], [2.3, 3.72, "primero *ves la luz…*"], [3.72, 5.39, "y *el ruido* llega *tarde.*"], [5.94, 6.83, "Si revienta"], [6.83, 7.98, "a *un kilómetro…*"], [7.98, 9.79, "el golpe *tarda 3 segundos*"], [9.79, 10.87, "en *alcanzarte.*"], [11.42, 12.97, "Cuando alguien se va,"], [12.97, 13.72, "es igual."], [13.72, 14.87, "Primero lo ves…"], [15.42, 16.11, "el golpe"], [16.11, 17.2, "llega después."]].map(([a,b,txt])=>({a,b,txt}));
-const FR={"a": [0.2, 5.39], "b": [5.94, 10.87], "c": [11.42, 14.87], "d": [15.42, 17.2]};
+// lo escribe audio/arma_brian.py
+const SUB=[[0.2, 1.1, "*¿Te fijaste?*"], [1.1, 2.1, "En *los cohetes,*"], [2.1, 3.46, "primero *ves la luz…*"], [3.46, 5.27, "y *el ruido* llega *tarde.*"], [5.62, 6.17, "Si revienta"], [6.17, 7.21, "a *un kilómetro…*"], [7.21, 8.93, "el golpe *tarda 3 segundos*"], [8.93, 10.04, "en *alcanzarte.*"], [10.39, 11.7, "Cuando alguien se va,"], [11.7, 12.57, "es igual."], [12.57, 13.94, "Primero lo ves…"], [14.29, 14.81, "el golpe"], [14.81, 15.92, "llega después."]].map(([a,b,txt])=>({a,b,txt}));
+const FR={"a": [0.2, 4.95], "b": [5.62, 9.72], "c": [10.39, 13.62], "d": [14.29, 15.6]};

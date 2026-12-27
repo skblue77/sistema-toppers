@@ -1,1 +1,11 @@
-// fin_broma.js: el final propio de broma (ver final2.js)
+// fin_broma.js: el final propio de broma (ver final2.js): calle de noche con guirnaldas de monigotes; rompe el letrero TONTO; los amigos aplauden y el se levanta sin nada en la espalda
+const genteB=(t,z,Q,y=1410)=>{for(const[i,x,q,s]of[[0,610,520,.84],[2,965,872,.84],[1,790,697,.94]]){const a=Math.abs(Math.sin(t*11+i*1.3))*34;chibi(z?q:x,y-sube12(z,t,i),s,{...Q[i],mx:-.4,my:-.8,boca:z?1.8:.6,cejas:.2,manoI:[-16,z?-206:-168],manoD:[16,z?-206:-168]});
+  const o=Q[i],pi=o.piel||(o.ella?'#f6bf98':'#efb48c'),Y=y-sube12(z,t,i),h=z?-214:-176;G(z?q:x,Y,0,s,()=>{for(const e of[-1,1]){T(`M${e*54},-222 Q${e*108},${h+66} ${e*(16+a)},${h}`,e<0?o.ro2:o.ro,33)}for(const e of[-1,1]){O(e*(17+a),h-6,17,25,mz(pi,'#5a1c10',.22),e*.25);O(e*(18+a),h-7,14,22,pi,e*.25)}if(z&&a<9)for(const q of[-2.2,-1.57,-.94])T(`M${40*Math.cos(q)},${h-8+44*Math.sin(q)} L${62*Math.cos(q)},${h-8+68*Math.sin(q)}`,'#ffffff',6)})}};
+const F22B=[AMB1,AMB2,AMB3];
+FIN2.broma={K:'#ffe14f',mov:'gira',gy:1450,h:600,sinloma:1,
+  mundo:(t,n)=>calleB(t),
+  cx:748,cy:880,R:290,
+  cosa:t=>{G(0,0,.04*Math.sin(t*3),1,()=>{luz(0,0,520,'255,90,110',.5);F('M-120,150 H120 V230 H190 L0,372 L-190,230 H-120Z','#fffaf0');F('M-96,150 H96 V254 H132 L0,342 L-132,254 H-96Z','#e8284e');RR(-272,-202,544,374,46,'#fffaf0');RR(-250,-180,500,330,34,'#c8143a');RR(-210,-138,420,246,20,'#8a0c2a');for(let i=0;i<26;i++){const q=i/26*1492,[x,y]=q<460?[-230+q,-159]:q<746?[230,-159+q-460]:q<1206?[230-(q-746),128]:[-230,128-(q-1206)];O(x,y,13,13,(i+Math.floor(t*5))%2?'#fff6c0':'#ffb03a')}c.font=MON(140,900);const k=396/c.measureText('TONTO').width;G(0,-15,0,[1,1.5],()=>texto('TONTO',0,140*k*.355,140*k,'#ffffff'))})},
+  testigos:(t,z)=>genteB(t,z,F22B),
+  meta:(t,k)=>{const j=ss(.3,.75,k);if(k<.42)chibi(0,250,1.5,{...CH15,sent:1,mx:0,my:.7,cejas:1,boca:-.8,manoI:[-70,-110],manoD:[70,-110]});else G(0,250,0,[1+.06*Math.sin((k-.42)*20)*(1-k),1],()=>chibi(0,0,1.5,{...CH15,mx:0,my:-.2,cejas:.1,boca:1.8,manoI:[lp(-88,-104,j),lp(-128,-350,j)],manoD:[lp(88,104,j),lp(-128,-350,j)],rot:.04*Math.sin(t*5)}));for(let i=0;i<5;i++){const v=(t*.7+i/5)%1;bolBR(-260+i*130,-120+430*v*v,.42,t*4+i)}},my_:1200,mx_:745,ap:[-60,-120],nE:.35,
+  simb:t=>{const b=1+.03*Math.sin(t*6);G(0,0,0,b,()=>{c.beginPath();c.arc(0,0,250,0,TAU);T2('#ffffff',34);for(const e of[-1,1])O(e*88,-58,34,48,'#ffffff');T('M-130,54 Q0,196 130,54','#ffffff',34)})}};

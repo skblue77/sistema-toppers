@@ -1,1 +1,13 @@
-// fin_presta.js: el final propio de presta (ver final2.js)
+// fin_presta.js: el final propio de HOY NO PRESTES NADA (ver final2.js): la plaza de noche con papel picado y monigotes colgando; se rompe el recibo del corazon prestado y el corazon vuelve volando a su pecho
+FIN2.presta={K:'#b06cff',mov:'vuela',gy:1450,h:560,sinloma:1,
+  mundo:(t,n)=>{const m=(a,b)=>mz(a,b,Math.max(n,.35));fondo([[0,m('#6a4ad0','#120a3a')],[.6,m('#ff9ac0','#4a1f74')],[1,m('#ffd8a8','#9a3f86')]]);lejos(.7,()=>{estrellas(90,8,t,900,n);O(890,470,56,56,'#fff6d8');luz(890,470,300,'255,240,200',.45)});
+    lejos(.4,()=>{[[70,1.25,'#e8785a','#a8384a'],[330,1.05,'#4aa8b8','#2a5a8a'],[760,1.05,'#e8b04a','#b0602a'],[1010,1.25,'#c87ad8','#6a3aa0']].forEach(([x,s,a,b])=>casa6(x,1392,s,m(a,mz(a,'#1a1048',.45)),m(b,mz(b,'#1a1048',.45)),{luzv:1}));
+      G(545,1400,0,1,()=>{const p=m('#fff0dc','#b89ad0'),q=m('#e8386a','#8a2a6a');RR(-180,-40,360,60,8,p);for(const e of[-150,-54,54,150])RR(e-9,-260,18,226,4,p);F('M-206,-256 C-130,-300 -60,-330 0,-392 C60,-330 130,-300 206,-256Z',q);O(0,-398,15,15,'#ffd34f');luz(0,-150,260,'255,220,150',.6)})});
+    RR(-W,1396,W*3,1400,0,m('#c8886a','#3a2468'));RR(-W,1396,W*3,14,0,m('#ffe0b0','#7a55b0'));for(let j=0;j<4;j++)for(let i=0;i<8;i++)RR(-60+i*160+(j%2)*80,1436+j*104,130,14,7,m('#a86a50','#4c3282'));for(let i=0;i<14;i++)G(az(i,1)*1080,1470+az(i,2)*380,az(i,3)*6,1,()=>RR(-8,-12,16,24,4,CF[i%6]),{a:.8});
+    papPr(t,350,{n:8,s:.72,sd:2,mon:1,com:70});papPr(t+1,170,{n:7,s:.8,sd:0,com:60});for(let i=0;i<9;i++)luz(60+i*122,392+60*Math.sin(Math.PI*i/8),66,'255,226,150',.45+.2*Math.sin(t*3+i*2))},
+  cx:762,cy:890,R:290,
+  cosa:t=>G(0,0,.05*Math.sin(t*3),1.02,()=>{recPr(0,0,1,0,[['TE LO',-84,124,'#d8203a'],['DEVUELVO',14,70,'#d8203a']]);G(0,112,0,1,()=>corazon(0,8,1.0,{gris:1,roto:.6}))}),
+  testigos:(t,z)=>gente15(t,z,[{...AM2,deco:gorroF('#5ae0ff')},{...AMIB},{...AM3,deco:gorroF('#ffd34f','#e8385a')}]),
+  meta:(t,k)=>{const q=ss(.12,.62,k),d=ss(.6,.8,k),s=1.5,X=0,Y=330,cy=Y-196*s;if(d>0){luz(0,cy,560,'255,200,220',.85*d);haces(0,cy,16,760,.5*d,t,3,'255,240,250')}chibi(X,Y,s,{...CH15,mx:lp(.5,0,d),my:lp(-.6,-.1,d),cejas:lp(.9,-.3,d),boca:lp(-.7,1.8,d),...(d>.5?{manoD:[58,-156]}:{manoI:[-120,-190],manoD:[120,-200]})});hoyoPr(X,cy,.86);
+    const hx=lp(215,X,q)+60*Math.sin(Math.PI*q),hy=lp(-500,cy,q)-60*Math.sin(Math.PI*q),v=.5+.5*Math.sin(t*16);if(q<1)for(const e of[-1,1])G(hx+e*44,hy-24,e*lp(-.5,.5,v),[e*.62,.62],()=>{F('M0,10 C30,-60 110,-84 156,-60 C150,-30 130,-16 112,-14 C104,8 80,14 64,8 C50,24 20,26 0,10Z','#fff')});corazon(hx,hy,lp(1.25,.88,q)*(1+.08*d*Math.max(0,osc(t,2.2))));if(q<1)brillos(hx,hy,110,90,6,t,1,2);if(d>0)for(let i=0;i<4;i++){const w=(t*.6+i/4)%1;G(-150+i*100,cy-150-240*w,.2*Math.sin(t*3+i),1,()=>corazon(0,0,.34),{a:d*Math.sin(Math.PI*w)})}},my_:1120,mx_:735,ap:[0,30],nE:.4,
+  simb:t=>G(0,40,.03*Math.sin(t*3),1,()=>corazon(0,30,3.6))};
