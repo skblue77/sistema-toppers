@@ -30,7 +30,7 @@ def crac(t,g,s=0,nombre=''):   # el corazon que se parte
 def tic(t,g,k=1.,pan=0):A(modal([1850*k,3100*k,5200*k],[.012,.008,.004],[1,.5,.3],.05,.5,int(t*97)),t,g,pan)
 def clip_final():   # solo un refuerzo: en el clip manda la cancion
     A(barrido(.75,[(0,250),(.72,3200),(.75,3200)],1.2,[(0,0),(.70,1),(.75,0)],41),AMOR-.75,-15,name='sale el rayo');A(sub(1.3,120,34,.09,.45,2.2,.4),AMOR,-7,name='AMOR');A(barrido(2.0,[(0,900),(2,200)],1.4,[(0,1),(.4,.5),(2,0)],42),AMOR,-17)
-def mezclar():   # python <video>_efectos.py carpeta_con_musica_y_voz salida
+def mezclar(sube=None):   # python <video>_efectos.py carpeta_con_musica_y_voz salida; sube = segundo en que la cancion deja de ir suave de fondo y llega a su volumen normal (tanda de Ano Nuevo)
     D,out=sys.argv[1:3];os.makedirs(out,exist_ok=True);N=M.N;t=np.arange(N)/SR;E=lambda k,d:float(os.environ.get(k,d))
     def lee(f):
         x,sr=sf.read(D+'/'+f,always_2d=True);x=resample_poly(x,147,160,axis=0) if sr==48000 else x;x=np.repeat(x,2,1) if x.shape[1]==1 else x;return np.pad(x,((0,max(0,N-len(x))),(0,0)))[:N]
@@ -39,7 +39,10 @@ def mezclar():   # python <video>_efectos.py carpeta_con_musica_y_voz salida
     q=h[::441];q=maximum_filter1d(q,31);q=uniform_filter1d(q,21);h=np.interp(np.arange(N),np.arange(len(q))*441,q)     # la musica baja cuando habla y vuelve sola en las pausas
     SUBE=E('SUBE',6);CB=[(0,SUBE),(.1,SUBE),(CORTE,SUBE),(CORTE+.6,SUBE+2)]
     if CORTO:z=float(np.flatnonzero(e>.008)[-1]/SR);CB=[(0,SUBE),(z+.1,SUBE),(z+.8,SUBE+4),(CORTE,SUBE+4),(CORTE+.6,SUBE+4)]     # en los cortos la escena sin voz va llevada por la cancion
-    ta,va=zip(*CB);mus*=db(np.interp(t,[*ta,CORTE+1.5,CORTE+1.62]+([29.5,29.95,30.] if CORTO else [45.0,45.62,45.667]),[*va,SUBE+5,E('CLIP',12.5),E('CLIP',12.5),E('CLIP',12.5)-26,-60]))[:,None]*db(-SUBE*h)[:,None]
+    DU=np.full(N,float(SUBE))
+    if sube is not None:   # suave desde el principio y, cuando empieza a hablar de la persona, sube en segundo y medio y ya no se esconde tanto
+        S0,S1=E('SUAVE',-.5),sube+E('RAMPA',1.5);CB=[(0,S0),(sube,S0),(S1,SUBE)]+[q for q in CB if q[0]>S1];DU=np.interp(t,[0,sube,S1],[E('BAJO0',2.),E('BAJO0',2.),E('BAJO1',3.5)])
+    ta,va=zip(*CB);mus*=db(np.interp(t,[*ta,CORTE+1.5,CORTE+1.62]+([29.5,29.95,30.] if CORTO else [45.0,45.62,45.667]),[*va,SUBE+5,E('CLIP',12.5),E('CLIP',12.5),E('CLIP',12.5)-26,-60]))[:,None]*db(-DU*h)[:,None]
     fx*=db(-E('BAJA',4.5)*h)[:,None]
     hu=(h*E('HUECO',.55))[:,None];mus-=filt(mus,900,5500)*hu;fx-=filt(fx,900,5500)*hu*.6      # en vez de forzar la voz, se le abre sitio donde se entienden las palabras
     sf.write(out+'/p_voz.wav',voz,SR,subtype='FLOAT');sf.write(out+'/p_mus.wav',mus,SR,subtype='FLOAT');sf.write(out+'/p_fx.wav',fx,SR,subtype='FLOAT')

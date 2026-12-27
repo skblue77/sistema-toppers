@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra','miel','everest','paleta','arroz','jordan','tibur','lagri','pato','satur','bruno','einst','empera','neptu','curie','yanki','arco','marte','azul','masa','vela')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra','miel','everest','paleta','arroz','jordan','tibur','lagri','pato','satur','bruno','einst','empera','neptu','curie','yanki','arco','marte','azul','masa','vela','mensa','cohete','segun','broma')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -1570,5 +1570,90 @@ G={
 ("d","Años después, con lo que ganó en el fútbol... él mismo lo pagó.","Años después,|con lo que ganó *en el fútbol…*|*él mismo lo pagó.*"),
 ("e","Le preguntaban por los lujos. Y él decía: ¿para qué quiero diez Ferraris?","Le preguntaban *por los lujos.*|Y él decía:|*¿para qué quiero diez Ferraris?*"),
 ("f","Lo que a ti te faltó... se lo puedes dar a alguien más.","Lo que a ti *te faltó…*|se lo puedes dar|*a alguien más.*"),
-("g","Envíaselo a tu amigo... que nunca se olvida de su gente.","*Envíaselo*|*a tu amigo…*|que *nunca se olvida*|*de su gente.*")]
+("g","Envíaselo a tu amigo... que nunca se olvida de su gente.","*Envíaselo*|*a tu amigo…*|que *nunca se olvida*|*de su gente.*")],
+# ---------- tanda de Ano Nuevo (27 dic 2026): sin «¿Sabías que…?», cada uno entra distinto; la cancion va suave y sube cuando empieza a hablar de la persona (SUBE_EN) ----------
+'confus':[
+("a","Si este año se te hizo eterno... hubo uno que duró cuatrocientos cuarenta y cinco días.","Si *este año*|se te hizo *eterno…*|hubo uno que duró|*445 días.*"),
+("b","Fue en Roma. El calendario iba tan mal... que la fiesta de la cosecha caía sin cosecha.","Fue *en Roma.*|El calendario|*iba tan mal…*|que la fiesta de la cosecha|caía *sin cosecha.*"),
+("c","Julio César no borró el año. Le agregó noventa días... para acomodarlo.","*Julio César*|*no borró* el año.|Le agregó *90 días…*|para *acomodarlo.*"),
+("d","Le dicen: el último año de la confusión. Después de ese... todo quedó en su lugar.","Le dicen: *el último año*|*de la confusión.*|Después de ese…|todo quedó *en su lugar.*"),
+("e","Tú también traes un año así. De esos en que todo te salió... fuera de fecha.","*Tú también*|traes *un año así.*|De esos en que todo te salió…|*fuera de fecha.*"),
+("f","A lo mejor no fue un año perdido. A lo mejor... te estaba acomodando.","A lo mejor|*no fue* un año *perdido.*|A lo mejor…|*te estaba acomodando.*"),
+("g","Envíaselo a esa persona... que tuvo un año larguísimo.","*Envíaselo*|*a esa persona…*|que tuvo un año|*larguísimo.*")],
+'islas':[
+("a","Párate en esta isla, y mira enfrente. Lo que estás viendo... es mañana.","*Párate* en esta isla,|y *mira enfrente.*|Lo que estás viendo…|*es mañana.*"),
+("b","Las separan menos de cuatro kilómetros... y casi un día entero.","Las separan|*menos de 4 kilómetros…*|y casi *un día entero.*"),
+("c","En una todavía es treinta y uno de diciembre. En la otra... ya es Año Nuevo.","En una *todavía es*|*31 de diciembre.*|En la otra…|ya es *Año Nuevo.*"),
+("d","En invierno el mar se hace hielo. Se podría cruzar caminando... pero está prohibido.","En invierno|el mar *se hace hielo.*|Se podría|*cruzar caminando…*|pero *está prohibido.*"),
+("e","Con esa persona te pasa igual. La ves ahí, cerquita... y ya vive en otro año.","Con *esa persona*|te pasa *igual.*|La ves ahí, *cerquita…*|y ya vive *en otro año.*"),
+("f","No está lejos. Está en mañana. Y tú te quedaste... en la isla de ayer.","*No está lejos.*|Está *en mañana.*|Y tú te quedaste…|*en la isla de ayer.*"),
+("g","Envíaselo a tu amigo... que todavía no cruza al año nuevo.","*Envíaselo*|*a tu amigo…*|que *todavía no cruza*|al año nuevo.")],
+'campa':[
+("a","Esta campana va a sonar ciento ocho veces. Y no es para dar la hora.","*Esta campana*|va a sonar *108 veces.*|Y *no es*|para *dar la hora.*"),
+("b","Es la última noche del año, en Japón. Cada golpe... es para soltar algo que te hace daño.","Es *la última noche* del año,|*en Japón.*|Cada golpe…|es para *soltar algo*|que *te hace daño.*"),
+("c","El enojo. El orgullo. La envidia. Una por una... hasta quedar liviano.","*El enojo.*|*El orgullo.*|*La envidia.*|Una por una…|hasta *quedar liviano.*"),
+("d","Hay templos que dan ciento siete en el año viejo. Y guardan una... para el nuevo.","Hay templos que dan *107*|en el *año viejo.*|Y *guardan una…*|para *el nuevo.*"),
+("e","Como si supieran que siempre queda algo... que no pudiste soltar.","Como si supieran|que *siempre queda algo…*|que *no pudiste soltar.*"),
+("f","Tú ya soltaste ciento siete. Y la que te falta... tiene nombre.","Tú ya soltaste *107.*|Y *la que te falta…*|*tiene nombre.*"),
+("g","Envíaselo a tu amigo... el que se quedó en la ciento siete.","*Envíaselo*|*a tu amigo…*|el que se quedó|en *la 107.*")],
+'maleta':[
+("a","Si a medianoche ves a alguien corriendo con una maleta vacía... déjalo. Está viajando.","Si *a medianoche*|ves a alguien *corriendo*|con *una maleta vacía…*|*déjalo.*|*Está viajando.*"),
+("b","A las doce, le das la vuelta a la cuadra con tu maleta... y dicen que ese año viajas.","A las doce,|le das *la vuelta a la cuadra*|con *tu maleta…*|y dicen que *ese año viajas.*"),
+("c","Hay quien da una vuelta. Hay quien da tres, por si acaso. Y hay quien le mete el pasaporte.","Hay quien da *una vuelta.*|Hay quien da *tres,*|por si acaso.|Y hay quien|le mete *el pasaporte.*"),
+("d","Pero la vuelta a la cuadra tiene un problema. Siempre termina... en la misma puerta.","Pero *la vuelta a la cuadra*|tiene *un problema.*|*Siempre termina…*|*en la misma puerta.*"),
+("e","Así anduviste tú este año. Corriendo, corriendo... y siempre volviendo con la misma persona.","*Así anduviste tú*|este año.|*Corriendo, corriendo…*|y *siempre volviendo*|con *la misma persona.*"),
+("f","Este año no des la vuelta. Este año... cruza la calle.","Este año|*no des la vuelta.*|Este año…|*cruza la calle.*"),
+("g","Envíaselo a tu amigo... el que siempre regresa.","*Envíaselo*|*a tu amigo…*|el que *siempre regresa.*")],
+'mensa':[
+("a","Un treinta y uno de diciembre... la gente se mandó cien mil millones de mensajes.","Un *31 de diciembre…*|la gente se mandó|*cien mil millones*|de *mensajes.*"),
+("b","Feliz año, mamá. Feliz año, jefe. Feliz año... hasta al del gas.","Feliz año, *mamá.*|Feliz año, *jefe.*|Feliz año…|*hasta al del gas.*"),
+("c","Cien mil millones de mensajes...","Cien mil millones|de mensajes…"),
+("d","y tú esperando uno.","y tú|esperando uno.")],
+'cohete':[
+("a","¿Te fijaste? En los cohetes, primero ves la luz... y el ruido llega tarde.","*¿Te fijaste?*|En *los cohetes,*|primero *ves la luz…*|y *el ruido* llega *tarde.*"),
+("b","Si revienta a un kilómetro... el golpe tarda tres segundos en alcanzarte.","Si revienta|a *un kilómetro…*|el golpe *tarda 3 segundos*|en *alcanzarte.*"),
+("c","Cuando alguien se va, es igual. Primero lo ves...","Cuando alguien se va,|es igual.|Primero lo ves…"),
+("d","el golpe llega después.","el golpe|llega después.")],
+'vuelta':[
+("a","Este año viajaste novecientos cuarenta millones de kilómetros. Y ni cuenta te diste.","Este año *viajaste*|*940 millones*|*de kilómetros.*|Y *ni cuenta te diste.*"),
+("b","Es lo que recorre la Tierra... para darle una vuelta al sol.","Es lo que recorre *la Tierra…*|para darle *una vuelta*|*al sol.*"),
+("c","En lo que dices: feliz año... ya estás a sesenta kilómetros de donde empezaste.","En lo que dices:|*feliz año…*|ya estás a *60 kilómetros*|de donde *empezaste.*"),
+("d","Y como el sol también se mueve... nunca pasas dos veces por el mismo lugar.","Y como *el sol*|*también se mueve…*|*nunca pasas dos veces*|por *el mismo lugar.*"),
+("e","Tanto viaje... y tú amaneciste en el mismo chat.","*Tanto viaje…*|y tú *amaneciste*|en *el mismo chat.*"),
+("f","Si ni la Tierra regresa a donde estuvo... tú tampoco tienes que regresar.","Si *ni la Tierra* regresa|a *donde estuvo…*|*tú tampoco*|tienes que *regresar.*"),
+("g","Envíaselo a esa persona... que este año sí va a avanzar.","*Envíaselo*|*a esa persona…*|que este año|*sí va a avanzar.*")],
+'jano':[
+("a","Enero tiene dos caras. Y no es un insulto.","*Enero* tiene|*dos caras.*|Y *no es* un insulto."),
+("b","Se llama así por Jano, un dios de Roma. Una cara miraba hacia atrás... y la otra, hacia adelante.","Se llama así *por Jano,*|un *dios de Roma.*|Una cara miraba *hacia atrás…*|y la otra, *hacia adelante.*"),
+("c","Era el dios de las puertas. Y su templo tenía una regla.","Era el dios|de *las puertas.*|Y su templo tenía|*una regla.*"),
+("d","Puertas abiertas: había guerra. Puertas cerradas... había paz.","Puertas *abiertas:*|*había guerra.*|Puertas *cerradas…*|*había paz.*"),
+("e","Tú también entras a enero con dos caras. Una sonríe en la foto... y la otra revisa si ya te escribió.","*Tú también*|entras a enero *con dos caras.*|Una *sonríe en la foto…*|y la otra revisa|*si ya te escribió.*"),
+("f","Dejaste esa puerta abierta, por si volvía. Y por eso... sigues en guerra.","Dejaste *esa puerta abierta,*|*por si volvía.*|Y por eso…|*sigues en guerra.*"),
+("g","Envíaselo a tu amigo... que ya tiene que cerrar esa puerta.","*Envíaselo*|*a tu amigo…*|que ya tiene que|*cerrar esa puerta.*")],
+'segun':[
+("a","Hubo un Año Nuevo... que llegó un segundo tarde.","Hubo *un Año Nuevo…*|que llegó|*un segundo tarde.*"),
+("b","El último minuto de dos mil dieciséis duró sesenta y un segundos. Era para esperar a la Tierra... que venía más lenta.","El último minuto *de 2016*|duró *61 segundos.*|Era para *esperar a la Tierra…*|que venía *más lenta.*"),
+("c","Si el mundo entero pudo esperar un segundo más...","Si el mundo entero|pudo esperar|un segundo más…"),
+("d","tú no vas tarde.","tú|no vas tarde.")],
+'propos':[
+("a","Este año vas a ir al gimnasio, vas a ahorrar, vas a dormir temprano... y al tercer día, vas a ver sus historias.","Este año vas a *ir al gimnasio,*|vas a *ahorrar,*|vas a *dormir temprano…*|y *al tercer día,*|vas a ver *sus historias.*"),
+("b","No es falta de ganas. En Suecia siguieron a más de mil personas con propósitos... un año entero.","*No es falta de ganas.*|En Suecia siguieron|a *más de mil personas*|con *propósitos…*|*un año entero.*"),
+("c","A los que querían dejar algo... les fue peor. A los que querían empezar algo... les fue mejor.","A los que querían *dejar algo…*|*les fue peor.*|A los que querían *empezar algo…*|*les fue mejor.*"),
+("d","No digas: no más dulces. Di: voy a comer fruta.","No digas:|*no más dulces.*|Di: voy a comer *fruta.*"),
+("e","Por eso no te funciona... este año no le escribo.","Por eso|*no te funciona…*|*este año no le escribo.*"),
+("f","Di mejor: a esa hora... le voy a escribir a alguien que sí me contesta.","*Di mejor:*|*a esa hora…*|le voy a escribir|a alguien *que sí me contesta.*"),
+("g","Envíaselo a esa persona... que siempre te contesta.","*Envíaselo*|*a esa persona…*|que *siempre te contesta.*")],
+'presta':[
+("a","Hoy no le prestes nada a nadie. Ni dinero, ni el cargador... ni un lápiz.","*Hoy*|*no le prestes nada*|*a nadie.*|Ni dinero,|ni el cargador…|*ni un lápiz.*"),
+("b","¿Sabes qué día es? Hay lugares donde lo que prestas hoy... ya no te lo devuelven.","*¿Sabes qué día es?*|Hay lugares donde|*lo que prestas hoy…*|*ya no te lo devuelven.*"),
+("c","Y encima te cantan: inocente palomita... que te dejaste engañar.","Y encima *te cantan:*|*inocente palomita…*|que *te dejaste engañar.*"),
+("d","Es veintiocho de diciembre. El día en que todos... te quieren ver la cara.","Es *28 de diciembre.*|El día en que *todos…*|*te quieren ver la cara.*"),
+("e","Pero la broma de hoy dura un día. La tuya... duró meses.","Pero la broma *de hoy*|*dura un día.*|*La tuya…*|*duró meses.*"),
+("f","Le prestaste el corazón a alguien. Y ni inocente palomita... te dijo.","Le prestaste *el corazón*|*a alguien.*|Y ni *inocente palomita…*|*te dijo.*"),
+("g","Envíaselo a tu amigo... el más inocente de todos.","*Envíaselo*|*a tu amigo…*|*el más inocente*|de todos.")],
+'broma':[
+("a","Hoy te van a hacer una broma... y vas a caer.","*Hoy*|te van a hacer|*una broma…*|y *vas a caer.*"),
+("b","No es por tonto. En los estudios, la gente nota una mentira... casi como tirando una moneda.","*No es por tonto.*|En los estudios,|la gente *nota una mentira…*|casi como|*tirando una moneda.*"),
+("c","Creerle no te hizo tonto...","Creerle|no te hizo tonto…"),
+("d","la broma no eras tú.","la broma|no eras tú.")]
 }

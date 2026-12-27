@@ -19,7 +19,11 @@ const rad=(x,y,r,s,r0=0)=>{const g=c.createRadialGradient(x,y,r0,x,y,r);s.forEac
 const luz=(x,y,r,col,a=1,m='screen')=>{c.save();c.globalCompositeOperation=m;c.globalAlpha*=clamp(a);const h=q=>`rgba(${col},${q})`;c.fillStyle=rad(x,y,r,[[0,h(1)],[.12,h(.72)],[.3,h(.36)],[.55,h(.12)],[.8,h(.025)],[1,h(0)]]);c.fillRect(x-r,y-r,2*r,2*r);c.restore()};
 const todo=col=>{c.fillStyle=col;c.fillRect(-W,-H,W*3,H*3)};
 // camara: (x,y) del mundo queda en el centro de la pantalla
-const CAM=(x,y,z,r,f)=>{c.save();c.translate(W/2,H/2);c.rotate(r||0);c.scale(z,z);c.translate(-x,-y);f();c.restore()};
+// VC: camara viva (solo en los videos de VIVA, ver comun.js): la primera CAM de cada cuadro recibe ademas un movimiento que nunca para
+let VC=null;
+const CAM=(x,y,z,r,f)=>{const v=VC&&!VC.puesta?VC:null;if(v){v.puesta=1;x+=v.x;y+=v.y;z*=v.z;r=(r||0)+v.r}c.save();c.translate(W/2,H/2);c.rotate(r||0);c.scale(z,z);c.translate(-x,-y);f();c.restore();if(v)v.puesta=0};
+// lo que esta lejos se mueve menos que la camara (k 0 pegado al mundo .. 1 pegado a la pantalla); con k negativo, algo que pasa por delante
+const lejos=(k,f)=>{if(!VC)return f();c.save();c.translate(VC.x*k,VC.y*k);f();c.restore()};
 // capa aparte para poder iluminar solo lo dibujado
 const _L=[];let _n=0;
 const capa=(f,luces)=>{const cv=_L[_n]||(_L[_n]=new OffscreenCanvas(W,H));_n++;const a=c,m=c.getTransform();c=cv.getContext('2d');c.resetTransform();c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);c.setTransform(m);f();if(luces){c.globalCompositeOperation='source-atop';luces()}c.resetTransform();c.globalAlpha=1;c=a;c.save();c.resetTransform();c.drawImage(cv,0,0);c.restore();_n--};

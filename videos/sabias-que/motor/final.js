@@ -176,6 +176,9 @@ const HER={
   selena:GENTE(typeof SELE=='undefined'?{}:SELE),
   togo:{f:o=>husk(0,0,1,{...o,co:'#7e86a0'}),z:1.0},
   sangre:GENTE(typeof HARR=='undefined'?{}:HARR),
+  confus:GENTE(typeof CESAR=='undefined'?{}:CESAR),
+  islas:{f:o=>isli(0,0,1,{...o,mI:[-250,-250],mD:[250,-250]}),z:.9},
+  campa:{f:o=>G(0,-536,0,1,()=>campB(0,0,1,{...o,cara:1,mI:[-250,190],mD:[250,190]})),z:.9},
   winton:GENTE(typeof WINV=='undefined'?{}:WINV),
   mane:GENTE(typeof MANU=='undefined'?{}:MANU)
 };
