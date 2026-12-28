@@ -53,10 +53,10 @@ corte(S4,-.2,20,-22);noche(S4,S4b,-34,8);pata(S4+.12,-15,-.2,'se acerca a él');
 h=S4b+(S4c-S4b)*.34
 corte(S4b,.2,22,-22);[toque(S4b+.05+i*(h-S4b-.05)/3,-17,.1,.9,'los últimos segundos' if i==0 else '',i) for i in range(3)];campana22(h,-11,0,'la campana: las doce',1.45,3.6);campana22(h+.85,-15,.1,'',1.45,2.6);fiesta22(h+.05,S4c+.1,-19,'¡las doce!',11,3.);[roce(h+.05+.07*i,.07,-20,700,4200,.6*(-1)**i,30+i,'palomas' if i==0 else '') for i in range(7)]
 E=S5-S4c
-olas(S4c-.1,S5+.2,-25,23,'el mar al amanecer');campo(S4c,S5+.1,-26);acorde(S4c+.02,E+.25,-15,(48,55,60,64,67,72,76),44,2800,'sale el sol');acorde(S4c+E*.4,E*.6+.2,-20,(72,76,79,84),45,4200);[pio(S4c+.35+.62*i,-20-i,(-.5,.45,-.2,.6)[i%4],'pájaros' if i==0 else '',1+.08*i,4,i) for i in range(max(1,int((E-.4)/.62)))];gaviota(S4c+E*.55,-26,.4,'',2);brota(S4c+E*.35,6,-19,'florece su caparazón');brilla(S4c+E*.3,-19,.2,'')
+olas(S4c-.1,S5+.2,-25,23,'el mar al amanecer');campo(S4c,S5+.1,-26);acorde(S4c+.02,E+.25,-21,(48,55,60,64,67,72,76),44,2800,'sale el sol');acorde(S4c+E*.4,E*.6+.2,-24,(72,76,79,84),45,4200);[pio(S4c+.35+.62*i,-20-i,(-.5,.45,-.2,.6)[i%4],'pájaros' if i==0 else '',1+.08*i,4,i) for i in range(max(1,int((E-.4)/.62)))];gaviota(S4c+E*.55,-26,.4,'',2);brota(S4c+E*.35,6,-19,'florece su caparazón');brilla(S4c+E*.3,-19,.2,'')
 # 6 yo voy lento: el caballo, el tren, el avion, el carro y el cohete la pasan... y ahi se quedaron
 w=pal('Pero llegué')+.12;D=w-S5
-corte(S5,.2,24,-22);patas(S5+.05,S5b,.58,-14,s=40);campo(S5,S5b,-32);galope(S5,S5+D*.6,-15,-.5,.7,'el caballo',2);avion15(S5,S5+D*.9,-23,-.6,.7,'el avión');tren21(S5+D*.2,S5+D*.95,-19,'el tren',1);auto20(S5+D*.62,D*.45,-20,.2,'el carro');sube_coh(S5+D*.98,-20,.3,5,max(.45,D*.42))
+corte(S5,.2,24,-22);patas(S5+.05,S5b,.58,-18,s=40);campo(S5,S5b,-32);galope(S5,S5+D*.6,-20,-.5,.7,'el caballo',2);avion15(S5,S5+D*.9,-23,-.6,.7,'el avión');tren21(S5+D*.2,S5+D*.95,-22,'el tren',1);auto20(S5+D*.62,D*.45,-20,.2,'el carro');sube_coh(S5+D*.98,-20,.3,5,max(.45,D*.42))
 U=S5b-w;tono(w-.05,.45,420,120,-22,.3,'se quedaron');[metal19(w+U*(.12+.24*i),-20-i,(.4,.1,-.2)[i],'fierros viejos' if i==0 else '') for i in range(3)];viento10(w,S5b,-29,9,'pasan los años',300,1200);grillos(w+U*.2,w+U*.75,[(w+U*.2,0),(w+U*.35,1),(w+U*.6,1),(w+U*.75,0)],-34,12);brota(w+U*.15,5,-19,'le crecen flores');acorde(w+.05,U,-19,(55,60,64,67,72),46,2400)
 pz=S5b+(S5c-S5b)*.62
 corte(S5b,-.2,26,-22);pata(S5b+.08,-13,.5,'ella pisa',60);pata(pz-.01,-11,-.1,'y él pisa donde ella pisó',64);pasito(pz,-13,-.1,3);campo(S5b,S6,-30);camp(pz+.02,72,-19,0,.9)
@@ -68,4 +68,4 @@ corte(S6,.2,50,-21);pop(S6+.12,-15,.9,'compartir');roce(S6+.2,.3,-22,600,3000,.3
 D=CORTE-S6b;lg=S6b+D*.24
 corte(S6b,-.2,52,-23);noche(S6b,S6b+D*.5,-33,9);fiesta22(S6b,S6b+D*.45,-32,'',13,1.);notif(lg-.12,-13,-.1,0,'le llega');acorde(lg+.02,D*.74,-13,(48,55,60,64,67,72,76),48,2800,'se ilumina su cuarto');brilla(lg+D*.1,-18,.2,'la tortuga de luz');respi(lg+D*.12,-20,0,.8,'respira');lat(lg+D*.35,-14,'su corazón');amores(lg+D*.3,3,-21)
 redoble()
-if __name__=='__main__':mezclar(sube=C('d')-.2)
+if __name__=='__main__':mezclar(sube=C('d')-.2,respiro=[(S4c-.05,S4c+1.1,5),(S5-.05,S5b+.1,5),(S6-.05,S6+1.35,5)])

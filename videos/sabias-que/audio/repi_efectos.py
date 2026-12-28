@@ -32,7 +32,7 @@ z=S4b-.72;t0=pal('sin esa persona')-.05;corte(C('d'),-.2,20,-23);viento10(C('d')
 lluvia11(S4b,C('e'),-26,3.);vacio(S4b,C('e'),-29,(38,45,50),'el cuarto');teclas(S4b+.12,max(3,int((t0-S4b-.2)/.12)),-17,.12,'escribe');pop(t0,-14,.7,'sin ti no puedo');toque(t0+.38,-17,.2,1.3,'visto');triste(t0+.45,.9,-19)
 corte(S4c,.2,22,-24);respi(S4c+.12,-16,0,.7,'llora bajito');gotas(S4c+.32,3,-14,.1,.27,'lágrimas');lat(S4c+.15,-14,'su corazón');lat(S4c+.92,-15)
 # 5 la hoja se da la vuelta: pudiste
-y=pal('pudiste')-.08;roce(C('e'),.42,-12,400,5200,0,31,'la hoja se da la vuelta');aletazo(C('e')+.2,-13,0,'',32);golpe(y,-10,nombre='PUDISTE');campo(C('e')+.35,C('f'),-22,1.);pio(y+.3,-17,-.5,'pájaros',1.);pio(y+.62,-19,.5,'',1.15,4,2);acorde(y,C('f')-y-.05,-12,(60,64,67,72,76),23,3000);brilla(y+.06,-15,.2,'entra el sol')
+y=pal('pudiste')-.08;roce(C('e'),.42,-16,400,5200,0,31,'la hoja se da la vuelta');aletazo(C('e')+.2,-18,0,'',32);golpe(y+.02,-17,nombre='PUDISTE');campo(C('e')+.35,C('f'),-27,1.);pio(y+.85,-18,-.5,'pájaros',1.);pio(y+1.15,-20,.5,'',1.15,4,2);acorde(y+.78,1.,-14,(60,64,67,72,76),23,3000);brilla(y+.8,-17,.2,'entra el sol')
 # 6 el calendario se repite; las fechas tambien; pero tu ya no eres la misma persona
 j=pal('Las fechas')-.1;a=pal('ya no eres')-.1;b=pal('la misma persona')-.05;corte(C('f'),.2,40,-22);campo(C('f'),S6b,-25,4.);pop(C('f')+.25,-14,.9,'2021');pop(C('f')+.37,-14,1.05,'2027');roce(j,.45,-16,500,3600,0,41,'se juntan');toque(j+.47,-13,0,1.,'encajan');brilla(j+.52,-16,.1,'iguales')
 corte(S6b,-.2,42,-23);lluvia11(S6b,b,-31,6.);gotas(S6b+.25,2,-17,-.4,.4,'él sigue en 2021');roce(a-.22,.4,-16,500,2900,.2,43,'estira el brazo');abrazo(a+.3,-14,'la mano en el hombro');lat(a+.42,-13,'su corazón');roce(b-.05,.7,-18,700,3300,0,44,'la bufanda los une');acorde(b,C('g')-b-.1,-14,(60,64,67,71,76),42,2700);camp(b+.68,84,-17,-.2,.9,'ya no llora')
@@ -40,4 +40,4 @@ corte(S6b,-.2,42,-23);lluvia11(S6b,b,-31,6.);gotas(S6b+.25,2,-17,-.4,.4,'él sig
 e=pal('Envíaselo')+.32;f=max(S7b,e+.6);k=pal('en 2021',1)-.05;corte(C('g'),0,56,-22);toque(e,-13,.1,1.2,'lo toca');envia(e+.05,f-.08)
 corte(S7b,.2,58,-23);hoja(S7b+.05,-14,0,'la foto de 2021');gotas(S7b+.12,2,-17,-.1,.16,'lloraban');aire(S7b+.62,.5,-17,400,1900,0,59,'se abre');risas(k-.02,-13,'y ahora se ríen',.2);amores(k+.1,4,-18,76,'corazones',.16);acorde(k,max(.5,34-k-.3),-14,(60,64,67,72,76),43,2900)
 redoble()
-if __name__=='__main__':mezclar(sube=C('d')-.2)
+if __name__=='__main__':mezclar(sube=C('d')-.2,respiro=[(y-.35,y+.75,6),(e-.45,k+.15,6)])
