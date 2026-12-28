@@ -1,0 +1,6 @@
+// fin_roble.js: el final propio de EL ARBOL QUE RECIBE CARTAS: el bosque de noche; revienta el letrero BORRADORES y la carta por fin llega
+FIN2.roble={K:'#5aff7a',mov:'salta',gy:1450,h:560,sinloma:1,mundo:(t,n)=>{bosqP(t,{n:Math.max(n,.9)});for(let i=0;i<12;i++){const a=t*.5+i*2.1,x=540+480*Math.sin(a*.7+i),y=950+360*Math.cos(a*.5+i*1.3);O(x,y,6,6,'#f6ffa0');luz(x,y,50,'240,255,150',.6)}},cx:785,cy:890,R:290,
+  cosa:t=>G(0,0,.05*Math.sin(t*3),1,()=>{RR(-290,-230,580,440,40,'#3a2a6a');RR(-264,-204,528,388,28,'#6a4ab0');texto('EN',0,-90,78,'#fff4dc');texto('BORRADORES',0,20,76,'#ffd95a');RR(-190,70,380,30,12,'rgba(255,255,255,.35)');RR(-190,118,260,30,12,'rgba(255,255,255,.25)')}),
+  testigos:(t,z)=>testP(t,z,[NOO,NOA,CART]),
+  meta:(t,k)=>{const q=sal(ss(.15,.75,k));gal(-215,300,1.3,{t,...YO,mx:.6,my:0,cejas:lp(1,-.2,k),boca:lp(-.7,1.7,k),mD:[lp(60,140,q),lp(-190,-320,q)]});gal(215,300,1.3,{t,...EL_,mx:-.6,my:0,cejas:lp(.4,-.2,k),boca:lp(0,1.7,k),mI:q>.8?[-90,-210]:undefined,mD:q>.8?[50,-200]:undefined});cartaP(lp(-120,205,q),lp(50,30,q)-260*Math.sin(Math.PI*q),.85,6.28*q);if(k>.6)brillos(0,-160,320,300,10,t,1,3,1.7)},mx_:735,my_:1140,ap:[-60,-60],nE:.4,
+  simb:t=>G(0,0,.04*Math.sin(t*3),1,()=>cartaP(0,0,2.1))};

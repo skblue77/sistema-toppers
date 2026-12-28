@@ -1,0 +1,6 @@
+// fin_brasa.js: el final propio de EL PUEBLO QUE SE QUEMA POR DEBAJO: la carretera rajada de noche; revienta YA LO SUPERE y por fin se apaga
+FIN2.brasa={K:'#ff5a1e',mov:'vibra',gy:1450,h:560,sinloma:1,mundo:(t,n)=>{carrP(t,{n:Math.max(n,.9),gr:1});for(let i=0;i<5;i++)humP(120+i*220,1500+(i%2)*170,t+i*.6,{n:6,s:.9,a:.28,al:460})},cx:785,cy:890,R:290,
+  cosa:t=>G(0,0,.05*Math.sin(t*3),1,()=>{RR(-16,120,32,230,8,'#5a3418');RR(-280,-180,560,330,30,'#1f4a5a');RR(-256,-156,512,282,22,'#2a6a7a');texto('YA LO',0,-40,92,'#fff4dc');texto('SUPERÉ',0,72,104,'#ffc85a')}),
+  testigos:(t,z)=>testP(t,z,[ABO,BOM(),ELA]),
+  meta:(t,k)=>{const q=ss(.15,.7,k);for(let i=0;i<3;i++)humP(-60+i*60,-330,t*1.5+i*.5,{n:6,s:.8*(1-q),a:.7*(1-q),al:340});gal(0,300,1.55,{t,...YO,pi:mz('#d8553a','#c98a5c',q),mx:0,my:-.05,cejas:lp(-1,-.2,k),boca:lp(-.8,1.7,k),mI:[-120,lp(-190,-330,q)],mD:[120,lp(-190,-330,q)]});for(let i=0;i<7;i++)G(-330+i*110,310+(i%2)*20,.1*Math.sin(t*2+i),.75*sal(li(.3+i*.05,.7+i*.05,k)),()=>{T('M0,0 V-90','#5aa84a',12);for(let j=0;j<5;j++)O(34*Math.cos(j*TAU/5),-110+34*Math.sin(j*TAU/5),24,24,['#fff','#ffc0d0','#ffe27a'][i%3]);O(0,-110,20,20,'#f0a030')});if(k>.6)brillos(0,-160,320,300,10,t,1,3,1.7)},mx_:735,my_:1140,ap:[-60,-60],nE:.4,
+  simb:t=>G(0,20,.03*Math.sin(t*3),1,()=>{corazon(0,10,3.4)})};
