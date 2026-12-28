@@ -7,7 +7,7 @@ w=pal('pagas dos')-.1;golpe(0,-15,nombre='arranque');toque(w,-13,-.2,1.,'un pan'
 corte(S1b,.2,3);hoja(S1b+.2,-15,0,'la bolsa');pop(pal('solo uno')-.1,-13,.9,'SOLO UNO')
 w=pal('colgado')-.12;corte(C('b'),-.2,8);metal19(w+.05,-14,-.3,'queda en el gancho');brilla(w+.15,-17,-.3,'')
 corte(S1c,.2,10);pop(pal('no conoces')-.1,-14,.8,'PARA TI')
-corte(C('c'),.2,14);pasos(C('c')+.1,C('c')+.9,.3,-19,-.6,-.2,'entra',3);pop(pal('hay pan')-.1,-13,.8,'¿hay pan colgado?')
+corte(C('c'),.2,14);pasos(C('c')+.1,C('c')+.9,.3,-19,-.6,-.2,'entra',3);pop(pal('hay pan colgado')-.1,-13,.8,'¿hay pan colgado?')
 w=pal('sin pagar')-.12;corte(S2b,.2,16);hoja(S2b+.3,-14,.2,'le da la bolsa');acorde(w,max(.5,C('d')-w-.1),-15,(60,64,67,72),42,2600)
 corte(C('d'),-.2,22);madera(pal('se lo dejó')-.1,-15,-.3,.9,'¿quién fue?',3)
 w=pal('a quién ayudó')-.1;corte(S3b,.2,24);lat(w,-12,'ayudó')
