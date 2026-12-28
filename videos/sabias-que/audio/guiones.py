@@ -1655,5 +1655,29 @@ G={
 ("a","Hoy te van a hacer una broma... y vas a caer.","*Hoy* te van a hacer|*una broma…*|y *vas a caer.*"),
 ("b","No es por tonto. En los estudios, la gente nota una mentira... casi como tirando una moneda.","*No es por tonto.*|En los estudios,|la gente *nota una mentira…*|casi como|*tirando una moneda.*"),
 ("c","Creerle no te hizo tonto...","Creerle|no te hizo tonto…"),
-("d","la broma no eras tú.","la broma|no eras tú.")]
+("d","la broma no eras tú.","la broma|no eras tú.")],
+'ardi':[
+("a","Espera... hoy no te vengo a proyectar. Hoy guardo los lentes.","*Espera…*|hoy *no te vengo*|*a proyectar.*|Hoy *guardo los lentes.*"),
+("b","Mira, yo soy una ardilla. Cada año entierro miles de semillas... y muchas se me olvidan.","Mira, yo soy|*una ardilla.*|Cada año entierro|*miles de semillas…*|y muchas *se me olvidan.*"),
+("c","¿Y sabes qué pasa con las que olvido? Algunas... se vuelven árboles.","¿Y sabes qué pasa|con *las que olvido?*|*Algunas…*|se vuelven *árboles.*"),
+("d","Tú también sembraste este año. Ayudaste, aguantaste, quisiste... y nadie te dio las gracias.","*Tú también*|sembraste *este año.*|*Ayudaste,*|*aguantaste,*|*quisiste…*|y nadie *te dio las gracias.*"),
+("e","Que todavía no lo veas... no significa que no esté creciendo.","Que todavía *no lo veas…*|no significa|que *no esté creciendo.*"),
+("f","Yo sí te vi. Llegaste hasta aquí... ven, dame un abrazo.","*Yo sí te vi.*|Llegaste *hasta aquí…*|ven, *dame un abrazo.*"),
+("g","Y envíaselo a esa persona... que hoy también necesita uno.","Y *envíaselo*|*a esa persona…*|que hoy también|*necesita uno.*")],
+'jona':[
+("a","He visto más de ciento noventa Años Nuevos... y te quiero contar algo.","He visto más de|*190 Años Nuevos…*|y te quiero *contar algo.*"),
+("b","Soy Jonathan, la tortuga. Dicen que nací por mil ochocientos treinta y dos... cuando no había ni focos.","Soy *Jonathan,*|*la tortuga.*|Dicen que nací *por 1832…*|cuando no había *ni focos.*"),
+("c","Vi llegar el teléfono. Y luego vi a la gente... llorar frente a él.","Vi llegar *el teléfono.*|Y luego vi *a la gente…*|*llorar frente a él.*"),
+("d","Cada año, alguien jura que es el final. Que sin esa persona... se acabó todo.","Cada año, alguien jura|que *es el final.*|Que *sin esa persona…*|*se acabó todo.*"),
+("e","¿Y sabes qué he visto siempre? Dan las doce... y amanece igual.","¿Y sabes *qué he visto siempre?*|Dan *las doce…*|y *amanece igual.*"),
+("f","Yo voy lento. Pero llegué más lejos que todos. Así se supera... despacito.","*Yo voy lento.*|Pero llegué|*más lejos que todos.*|Así *se supera…*|*despacito.*"),
+("g","Envíaselo a ese amigo... que la está pasando mal.","*Envíaselo*|*a ese amigo…*|que *la está pasando mal.*")],
+'repi':[
+("a","No compres calendario nuevo. El de dos mil veintiuno... te sirve igualito.","*No compres*|calendario *nuevo.*|El de *2021…*|te sirve *igualito.*"),
+("b","El primero de enero cae en viernes. Navidad, en sábado. Tu cumpleaños... el mismo día que aquella vez.","El 1 de enero|cae en *viernes.*|Navidad, en *sábado.*|*Tu cumpleaños…*|el mismo día|*que aquella vez.*"),
+("c","Todas las fechas son iguales. Y eso no vuelve a pasar... hasta dos mil treinta y ocho.","Todas las fechas|*son iguales.*|Y eso *no vuelve a pasar…*|hasta *2038.*"),
+("d","¿Te acuerdas de ti en dos mil veintiuno? Jurabas que sin esa persona... no ibas a poder.","¿Te acuerdas *de ti*|en *2021?*|Jurabas que|*sin esa persona…*|*no ibas a poder.*"),
+("e","Mírate... pudiste.","*Mírate…*|*pudiste.*"),
+("f","El calendario se repite. Las fechas también. Pero tú... ya no eres la misma persona.","El calendario *se repite.*|Las fechas *también.*|*Pero tú…*|ya no eres|*la misma persona.*"),
+("g","Envíaselo a quien lloró contigo... en dos mil veintiuno.","*Envíaselo*|a quien *lloró contigo…*|en *2021.*")]
 }
