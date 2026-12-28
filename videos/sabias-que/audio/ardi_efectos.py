@@ -45,11 +45,11 @@ corte(C('e'),-.2,30,-21);nieve(C('e'),C('f'),-28,9);pasos(C('e')+.1,C('e')+F_*.5
 [camp(C('e')+F_*(.22+.055*i),(60,64,67,71,72,76,79,83)[i%8],-19,.5*(-1)**i,1.1,'raíces de luz' if i==0 else '') for i in range(8)];crece(C('e')+F_*.3,F_*.45,-20,0,'las raíces crujen',5);lat(k-.25,-14,'late');lat(k+.55,-15);acorde(k,max(.8,C('f')-k-.05),-19,(55,60,64,67,71,76),45,2800,'todo está creciendo');brota(k+.45,6,-19,'sale un brotecito');brilla(k+.95,-19,-.4)
 # 6 f: yo si te vi; el abrazo
 f1=S('Llegaste')-.1;f2=S('dame un abrazo')-.12
-nieve(C('f'),C('g'),-30,10,'');lejos_(C('f'),C('g'),-25,'cohetes cálidos a lo lejos');brilla(C('f')+.08,-17,0,'yo sí te vi');colita(C('f')+.5,-20,.4,'la cola',16);colita(f1+.1,-18,.2,'te saluda',17)
+nieve(C('f'),C('g'),-30,10,'');lejos_(C('f'),C('g'),-25,'cohetes cálidos a lo lejos');brilla(C('f')+.08,-22,0,'yo sí te vi');colita(C('f')+.5,-20,.4,'la cola',16);colita(f1+.1,-18,.2,'te saluda',17)
 roce(f2,.26,-14,350,2600,0,18,'abre los brazos');pop(f2+.02,-15,.9);roce(f2+.62,.42,-12,200,1500,0,19,'abrazo de peluche');acorde(f2+.5,max(.9,C('g')-f2-.55),-15,(48,55,60,64,69,72),46,2300,'calor');[lat(f2+.85+.82*i,-9,'su corazón' if i==0 else '') for i in range(max(1,int((C('g')-f2-.85)/.82)))]
 # 7 g: envíaselo; los dos en la banca
 g1=S('a esa persona…')-.08;g2=S('que hoy también')-.14;g3=S('necesita uno')-.1
 corte(C('g'),.2,40,-21);nieve(C('g'),CORTE,-29,11,'');lejos_(C('g'),CORTE,-24,'');patitas(C('g')+.04,C('g')+.3,.1,-19,-.2,.2,'');toque(g1+.28,-12,.1,1.1,'enviar');envia(g1+.32,min(g2,g1+.75));notif(g1+.42,-15,.3,2,'enviado');amores(g1+.5,3,-20)
 corte(g2,-.2,42,-22);cohete22(g2+.49,-19,0,'cohete dorado',3,.8);colita(g2+.12,-17,-.1,'lo tapa con la cola',21);brota(g2+.4,6,-15,'el brote se asoma');cohete22(g3+.12,-17,.1,'corazón en el cielo',5,.8);lat(g3+.3,-11,'juntos');lat(g3+1.05,-12)
 redoble()
-if __name__=='__main__':mezclar(sube=C('d')-.2)
+if __name__=='__main__':mezclar(sube=C('d')-.2,respiro=[(C('f')-.05,C('f')+1.0,5)])
