@@ -19,8 +19,8 @@ w=pal('tan chiquito')-.1;corte(S3b,-.2,26,-21);tono(S3b+.1,max(.4,w-S3b),880,150
 w=pal('estás bien')-.12;corte(C('e'),.2,30,-21);lat(C('e')+.1,-12,'tu corazón');let(w,-14,'«estoy bien»');mal(w+.55,-17,'mentira')
 w=pal('nadie')-.1;corte(S4b,-.2,32,-22);gente22(S4b,S4c,-25,'los demás, juntos',6);pop(w,-14,.7,'')
 w=pal('con el teléfono')-.12;corte(S4c,.2,34,-22);loza(S4c+.2,-14,-.2,'un solo plato',3);notif(S4c+.7,-16,.2);triste(w,.9,-18)
-w=pal('no es debilidad')-.1;corte(C('f'),.2,40,-21);acorde(C('f')+.2,S5b-C('f')-.3,-14,(60,64,67,72),42,2600);golpe(w,-12,nombre='NO ES DEBILIDAD')
-w=pal('por ley')-.12;corte(S5b,-.2,42,-21);roce(S5b+.1,max(.3,w-S5b-.1),-14,600,3600,0,7,'baja la ley');golpe(w,-9,nombre='POR LEY');cui(w+.2,-14,-.2,1.1,'');cui(w+.35,-15,.3,1.3,'');acorde(w,C('g')-w-.1,-15,(60,64,67,72,76),29,2900)
+w=pal('no es debilidad')-.1;corte(C('f'),.2,40,-21);acorde(C('f')+.2,S5b-C('f')-.3,-14,(60,64,67,72),42,2600);golpe(w,-16,nombre='NO ES DEBILIDAD')
+w=pal('por ley')-.12;corte(S5b,-.2,42,-21);roce(S5b+.1,max(.3,w-S5b-.1),-14,600,3600,0,7,'baja la ley');golpe(w,-15,nombre='POR LEY');cui(w+.62,-19,.2,1.2,'');acorde(w,C('g')-w-.1,-15,(60,64,67,72,76),29,2900);w_ley=w
 corte(C('g'),0,56,-22);envia(C('g')+.3,pal('a ese amigo')+.5);notif(S6b+.1,-14);pop(pal('bien solo'),-14,.8,'¿SEGURO?')
 redoble()
-if __name__=='__main__':mezclar(sube=C('e')-.2)
+if __name__=='__main__':mezclar(sube=C('e')-.2,respiro=[(C('f')-.1,C('f')+2.2,3),(S5b,w_ley+.9,4)])

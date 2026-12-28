@@ -23,4 +23,4 @@ w=pal('de ganar')-.12;corte(C('f'),.2,40,-21);brilla(C('f')+.1,-15,0,'el trofeo'
 w=pal('es partir')-.1;corte(S5b,-.2,42,-21);acorde(S5b+.2,C('g')-S5b-.3,-13,(60,64,67,72,76),29,2700);crac13(w,-14,0,'a la mitad',5);amores(w+.45,4,-17)
 corte(C('g'),0,56,-22);envia(C('g')+.3,pal('a esa persona')+.5);notif(S6b+.1,-14);pop(pal('perder')-.4,-14,.8,'¿MITAD Y MITAD?')
 redoble()
-if __name__=='__main__':mezclar(sube=C('e')-.2)
+if __name__=='__main__':mezclar(sube=C('e')-.2,respiro=[(S3b,C('e')-.2,2),(C('f'),C('g')-.2,3.5)])
