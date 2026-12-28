@@ -1,5 +1,6 @@
 """Efectos y mezcla de EL PUEBLO DE UNA SOLA PERSONA (Monowi).  python faroles_efectos.py carpeta_con_musica_y_voz salida"""
 from tanda22 import *
+from pocos import *
 C=lambda k:cor(k)
 def bien(t,g=-14):camp(t,79,g,.1,.35,"¡bien!");camp(t+.11,84,g,.1,.7)
 def cui(t,g=-15,p=0,k=1.,n="",s=0):

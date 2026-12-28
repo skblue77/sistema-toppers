@@ -39,7 +39,7 @@ const VIVA='confus islas campa maleta mensa cohete vuelta jano segun propos pres
 const viva=(t,i,u)=>{const w=u*2-1,M=[[14*w,0,lp(1.03,1.13,u),.004*w],[-50*w,8*w,1.075,.006*w],[34*w,0,1.085,-.022*w],[-10*w,10*w,lp(1.14,1.035,u),-.006*w],[48*w,-26*w,1.08,.008*w],[-12*w,-46*w,lp(1.06,1.1,u),.012*w]][i%6];
   return{x:M[0]+7*Math.sin(t*1.3+i),y:M[1]+6*Math.sin(t*1.7+i*2),z:M[2]+.006*Math.sin(t*.9+i),r:M[3]+.0035*Math.sin(t*1.1+i),puesta:0}};
 let TF=null;   // tiempo del cuadro: decide la escena, para que el desenfoque nunca mezcle dos escenas en un corte
-function escena(t){const f=TF==null?t:TF;if(f>=CORTE-1e-6){negro(Math.max(t,CORTE));return}const e=ESC.find(q=>f>=q[0]-1e-6&&f<q[1]-1e-6);t=clamp(t,e[0],e[1]-1e-4);if(VIVA)VC=viva(t,ESC.indexOf(e),li(e[0],e[1],t));let dx=0;for(const [z,s] of BARR)if(s){if(t<z&&t>z-.13)dx=-W*.55*Math.pow((t-z+.13)/.13,3);if(t>=z&&t<z+.2)dx=W*.5*Math.pow(1-(t-z)/.2,3)}
+function escena(t){const f=TF==null?t:TF;if(f>=CORTE-1e-6){negro(Math.max(t,CORTE));return}const e=ESC.find(q=>f>=q[0]-1e-6&&f<q[1]-1e-6);t=clamp(t,e[0],e[1]-1e-4);if(VIVA)VC=viva(t,ESC.indexOf(e),li(e[0],e[1],t));if(typeof camPan!='undefined'&&VC)camPan(VC,t,t-e[0],ESC.indexOf(e));let dx=0;for(const [z,s] of BARR)if(s){if(t<z&&t>z-.13)dx=-W*.55*Math.pow((t-z+.13)/.13,3);if(t>=z&&t<z+.2)dx=W*.5*Math.pow(1-(t-z)/.2,3)}
   if(dx){todo('#120c30')}c.save();if(dx)c.translate(dx,0);e[2](t);if(dx){c.restore();c.save()}c.restore();VC=null}
 function textos(t){if(typeof SINSUB!='undefined'&&SINSUB(t))return;const s=SUB.find(q=>t>=q.a&&t<q.b);if(s&&t<CORTE)subtitulo(s,t)}
 // ---------- persona de cuerpo entero (los pies en y=0); tras/deco dibujan detras y encima de la cabeza (pelo, bigote, ropa) ----------

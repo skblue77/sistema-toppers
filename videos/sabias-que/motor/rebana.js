@@ -1,7 +1,7 @@
 // LA REBANADA QUE GUARDAS (la vasilopita griega: moneda escondida, rebanada para la casa y para el que esta lejos). Las horas salen de la voz
 const S1b=pal('Es un pastel')-.14,S1=cor('b'),S1c=pal('Y al que')-.14,S2=cor('c'),S2b=pal('es para la')-.5,S3=cor('d'),S3b=pal('el que está lejos')-.3,S4=cor('e'),S4b=pal('Por alguien')-.14,S4c=pal('dejas de')-.14,S5=cor('f'),S5b=pal('Pero este')-.14,S6=cor('g'),S6b=pal('y todavía')-.12;
 const rebS=(x,y,s,f)=>plato(x,y,s,()=>G(0,-2,0,.62,f||rebF));
-const LEJ={ro:'#3a8ab8',pelo:'#2a1a18',est:'corto',deco:()=>{RR(-76,92,152,38,18,'#b5243f');RR(22,108,40,104,14,'#b5243f');RR(22,190,40,12,4,'#fff4dc')}};
+const LEJ={pi:'#b8774c',pelo:'#1f1614',est:'corto',ro:'#e07a3a',in_:'#fff2d8',pa:'#4a4a58'};
 // ---------- 1. el cuchillo cae y parte el 2027 / la moneda escondida ----------
 function e1(t){const w=pal('se parte')-.1,k=ent(li(w,w+.22,t)),z=t>w+.22?12*Math.exp(-(t-w-.22)*7)*Math.sin(t*80):0;ES(()=>{greciaP(t);G(0,z,0,1,()=>{mesaV(1420,'#2a6ab8');pasV(540,1420,1.3,{t,n:t>w+.2?1:0});const ky=lp(560,840,k)-24*Math.sin(t*4)*(1-k);G(620,ky,Math.PI-.12*(1-k),1.35,()=>cuchi(0,-20,1))})});if(t>w+.22)brillos(560,1150,260,120,8,t,2,2,2);letrero('AÑO NUEVO EN GRECIA',540,400,-.03,.98*pop(.15,t),0,'#1f5aa8')}
 function e1b(t){const w=pal('una moneda')-.12,k=ss(w-.1,w+.35,t);ES(()=>{cie(t,'#2a6ab8','#fff0c0',.45);mesaV(1450,'#2a6ab8');pasV(540,1450,1.35,{t,n:0});if(k>0){O(540,1310,150*k,110*k,'#8a4a1c');O(540,1312,136*k,98*k,'#f8d890');luz(540,1310,320*k,'255,230,120',.7);moneP(540,1310,1.15*k,.7*Math.sin(t*3),0)}});letrero('UNA MONEDA ADENTRO',540,470,-.03,1.02*pop(w,t),0,'#b5243f')}
@@ -17,15 +17,15 @@ function e4b(t){const w=pal('está lejos')-.1;ES(()=>{fondo([[0,'#0f1440'],[1,'#
 // ---------- 5. tu tambien guardas una / ya no viene / no te comes la tuya ----------
 function e5(t){ES(()=>{casaP(t);gal(390,1540,1.8,{t,...YA,mx:.7,my:.3,cejas:.6,boca:-.2,mD:[160,-170]});mesaV(1290,'#7a3a8a');rebS(760,1355,1.1);corazon(760,1010+14*Math.sin(t*3),.8)});letrero('TÚ',300,500,-.05,1.9*pop(S4+.05,t),0,'#1f7a8a')}
 function e5b(t){const w=pal('ya no viene')-.12,u=li(S4b,S4c,t);ES(()=>{fondo([[0,'#1c1c50'],[1,'#8a4a7a']]);RR(640,520,350,960,20,'#22183c');RR(664,544,302,936,14,'#3a3a78');c.save();c.beginPath();c.rect(664,544,302,936);c.clip();estrellas(20,4,t,1000);c.restore();piso('#5a3460',1480);reloj16(270,680,115,11,lp(20,58,u));sillaP(790,1700,1.4);gal(300,1700,1.7,{t,...YA,mx:.8,my:-.1,cejas:1,boca:-.6,rot:.05,mI:[-40,-190],mD:[60,-190]})});letrero('YA NO VIENE',540,400,-.03,1.3*pop(w,t),0,'#6a2a6a')}
-function e5c(t){const w=pal('la tuya')-.12;ES(()=>{cie(t,'#4a5ab0','#e8a8b8',.3);gal(540,1420,1.75,{t,...YA,mx:.4*Math.sin(t*1.8),my:.55,cejas:1,boca:-.7,mI:[-70,-300],mD:[70,-300]});mesaV(1260,'#7a3a8a');rebi(540,1385,1.1,{t,mx:0,my:-.6,cejas:.9,boca:-.6,brz:1,pies:0});for(let i=0;i<4;i++){const v_=(t*.4+i/4)%1;O(300+i*160,1250-300*v_,10,10,'rgba(255,255,255,.35)')}});letrero('¿Y LA TUYA?',540,420,-.03,1.4*pop(w,t),0,'#b5243f')}
+function e5c(t){const w=pal('la tuya')-.12;ES(()=>{cie(t,'#4a5ab0','#e8a8b8',.3);gal(540,1420,1.75,{t,...YA,mx:.4*Math.sin(t*1.8),my:.55,cejas:1,boca:-.7,mI:[-70,-300],mD:[70,-300]});mesaV(1260,'#7a3a8a');rebS(540,1370,1.15);for(let i=0;i<4;i++){const v_=(t*.4+i/4)%1;O(300+i*160,1250-300*v_,10,10,'rgba(255,255,255,.35)')}});letrero('¿Y LA TUYA?',540,420,-.03,1.4*pop(w,t),0,'#b5243f')}
 // ---------- 6. guardale su lugar / la moneda puede estar en tu plato ----------
 function e6(t){const k=ss(S5+.2,S5+.9,t);ES(()=>{casaP(t);gal(lp(380,340,k),1540,1.75,{t,...YA,mx:.7,my:.2,cejas:.1,boca:.7,mD:[lp(120,170,k),-190]});mesaV(1270,'#3f8f8a');rebS(lp(600,860,k),1340,.85);rebS(320,1365,.95)});letrero('SU LUGAR, SÍ',540,430,-.03,1.25*pop(pal('su lugar')-.1,t),0,'#1f7a6a')}
 function e6b(t){const w=pal('puede estar')-.1,v_=pal('en tu plato')-.12,k=ss(w,v_,t);ES(()=>{cie(t,'#ff9a3a','#fff2b8',.6);luz(540,1100,700,'255,230,130',.5);gal(540,1440,1.7,{t,...YA,mx:0,my:lp(.6,.35,k),cejas:-.3,boca:lp(.5,1.8,k),mI:k>.6?[-130,-330]:[-120,-180],mD:k>.6?[130,-330]:[120,-180],ab:k>.6?1.1:1});mesaV(1240,'#e2577a');rebS(540,1360,1.25);moneP(690,lp(1300,1140,sal(k)),lp(.2,1.15,k),.5*Math.sin(t*3),.1);if(k>.5)brillos(690,1140,220,190,12,t,4,2,2)});letrero('EN TU PLATO',540,400,-.03,1.4*pop(v_,t),0,'#c8203a')}
 // ---------- 7. a quien esta lejos ----------
-const miR=t=>rebi(0,74,.34,{t,mx:.2,brz:1});
+const miR=t=>monH(0,72,.36,{t,mx:.2,brz:1});
 function e7(t){envP(t,pal('a quien está lejos…')+.1,()=>miR(t),'Tan lejos',{...LEJ},['#3a7ac8','#ffe8c0'],'otro año sin ir')}
 function e7b(t){const q=pal('en tu mesa');lleP(t,S6b,ss(q-.7,q,t),()=>miR(t),{...LEJ},['#28407a','#f0a070']);letrero('TU REBANADA SIGUE AQUÍ',600,420,-.04,.9*pop(q-.45,t),0,'#b5243f')}
-const HEROE={f:o=>rebi(0,0,1,o),z:.95};
+const HEROE={f:o=>monH(0,0,1,o),z:.95};
 const ESC=[[0,S1b,e1],[S1b,S1,e1b],[S1,S1c,e2],[S1c,S2,e2b],[S2,S2b,e3],[S2b,S3,e3b],[S3,S3b,e4],[S3b,S4,e4b],[S4,S4b,e5],[S4b,S4c,e5b],[S4c,S5,e5c],[S5,S5b,e6],[S5b,S6,e6b],[S6,S6b,e7],[S6b,CORTE,e7b]];
 const RAP=[];
 const BARR=[[S1b,1],[S1,1],[S2,-1],[S3,1],[S4,-1],[S5,1],[S6,-1]];

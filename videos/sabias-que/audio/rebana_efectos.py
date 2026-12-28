@@ -1,5 +1,6 @@
 """Efectos y mezcla de LA REBANADA QUE GUARDAS (la vasilopita).  python rebana_efectos.py carpeta_con_musica_y_voz salida"""
 from tanda22 import *
+from pocos import *
 C=lambda k:cor(k)
 S1b=pal('Es un pastel')-.14;S1c=pal('Y al que')-.14;S2b=pal('es para la')-.5;S3b=pal('el que está lejos')-.3;S4b=pal('Por alguien')-.14;S4c=pal('dejas de')-.14;S5b=pal('Pero este')-.14;S6b=pal('y todavía')-.12
 # 1 cohetes; el cuchillo parte el 2027; la moneda

@@ -1,5 +1,6 @@
 """Efectos y mezcla de LA FLOR DE UN SOLO DIA (la vainilla).  python vaini_efectos.py carpeta_con_musica_y_voz salida"""
 from tanda22 import *
+from pocos import *
 C=lambda k:cor(k)
 S1b=pal('Y si nadie')-.14;S1c=pal('Y casi')-.14;S2b=pal('Hasta que')-.14;S3b=pal('Tocó')-.14;S3c=pal('y así')-.14;S4b=pal('Y tú dijiste')-.14;S5b=pal('Si todavía')-.14;S6b=pal('el que siempre')-.12
 def gri(a,b,g,s=0,n=''):grillos(a,b,[(a,0),(a+.2,1),(b-.2,1),(b,0)],g,s,n)
