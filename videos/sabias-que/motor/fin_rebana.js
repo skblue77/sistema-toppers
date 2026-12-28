@@ -1,0 +1,6 @@
+// fin_rebana.js: el final propio de LA REBANADA QUE GUARDAS: ano nuevo en el puerto griego; revienta el letrero GUARDAR LA TUYA y la moneda sale en su plato
+FIN2.rebana={K:'#ff9a2e',mov:'gira',gy:1450,h:560,sinloma:1,mundo:(t,n)=>{greciaP(t,{n:Math.max(n,.9)});lejos(.8,()=>{c.fillStyle='#24346e';c.fillRect(-W,1440,W*3,900);for(let i=0;i<40;i++)RR(-100+az(i,1)*1280,1460+az(i,2)*420,60+80*az(i,3),7,4,'rgba(255,220,150,.28)')});for(let i=0;i<9;i++){const x=i*135,y=250+44*Math.sin(Math.PI*(i%3)/2);O(x,y,16,20,CF[i%6])}},cx:785,cy:890,R:290,
+  cosa:t=>G(0,0,.05*Math.sin(t*3),1,()=>{sillaP(0,330,1.05);RR(-270,-250,540,240,30,'#6a2a6a');RR(-248,-228,496,196,22,'#8a4a8a');texto('LA SILLA',0,-135,82,'#fff4dc');texto('VACÍA',0,-52,86,'#ffc85a')}),
+  testigos:(t,z)=>testP(t,z,[NIN,ABUP,LEJ]),
+  meta:(t,k)=>{gal(0,300,1.45,{t,...YA,mx:-.3,my:lp(.6,-.1,k),cejas:lp(1,-.2,k),boca:lp(-.7,1.8,k),mI:k>.5?[-130,-330]:[-100,-190],mD:k>.5?[130,-330]:[100,-190]});rebS(0,190,1.0);moneP(40,lp(130,-60,sal(ss(.2,.7,k))),lp(.1,1.05,ss(.2,.7,k)),.5*Math.sin(t*3),0);if(k>.6)brillos(40,-60,240,220,10,t,1,3,1.7)},mx_:735,my_:1140,ap:[-60,-60],nE:.4,
+  simb:t=>G(0,30,0,1,()=>moneP(0,0,4.2,.35*Math.sin(t*3),0))};

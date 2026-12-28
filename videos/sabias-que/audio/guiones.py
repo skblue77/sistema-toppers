@@ -1,5 +1,5 @@
 """Guiones de la serie. Cada frase: letra, lo que dice la voz, y los subtitulos separados por | (en rojo lo que va entre *)."""
-CORTOS=('flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra','miel','everest','paleta','arroz','jordan','tibur','lagri','pato','satur','bruno','einst','empera','neptu','curie','yanki','arco','marte','azul','masa','vela','mensa','cohete','segun','broma')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
+CORTOS=('recalen','flor','foco','carta','casa','concierto','estrella','orca','puno','huella','servilleta','titanic','ventana','bumeran','monalisa','coro','bolsas','semilla','copas','bosque','king','penal','rayo','tardi','osopo','urraca','tubo','cebolla','eiffel','cuarenta','gaga','nivel','maripo','descal','feo','moai','venus','dueno','guerra','miel','everest','paleta','arroz','jordan','tibur','lagri','pato','satur','bruno','einst','empera','neptu','curie','yanki','arco','marte','azul','masa','vela','mensa','cohete','segun','broma')   # videos de 30 s: dato, frase en negro, escena sin voz y rayo (misma lista en motor/comun.js)
 G={
 'polilla':[
 ("a","¿Sabías que las polillas... no aman la luz?","*¿Sabías que*|las *polillas*|*no aman* la luz?"),
@@ -1655,5 +1655,66 @@ G={
 ("a","Hoy te van a hacer una broma... y vas a caer.","*Hoy* te van a hacer|*una broma…*|y *vas a caer.*"),
 ("b","No es por tonto. En los estudios, la gente nota una mentira... casi como tirando una moneda.","*No es por tonto.*|En los estudios,|la gente *nota una mentira…*|casi como|*tirando una moneda.*"),
 ("c","Creerle no te hizo tonto...","Creerle|no te hizo tonto…"),
-("d","la broma no eras tú.","la broma|no eras tú.")]
+("d","la broma no eras tú.","la broma|no eras tú.")],
+'recalen':[
+("a","Un pan duro, de ayer... puede volver a estar suavecito.","Un pan *duro,*|*de ayer…*|puede volver a estar|*suavecito.*"),
+("b","Solo tienes que calentarlo. Pero apenas se enfría... se pone duro otra vez.","Solo tienes que|*calentarlo.*|Pero apenas *se enfría…*|*se pone duro* otra vez."),
+("c","Volver con esa persona es igual...","Volver con esa persona|es igual…"),
+("d","suave, solo mientras está caliente.","suave, solo mientras|está caliente.")],
+'levad':[
+("a","Dentro de esta masa hay millones de seres vivos. Y todos trabajan... para que otro crezca.","Dentro de *esta masa*|hay *millones*|de *seres vivos.*|Y todos trabajan…|*para que otro crezca.*"),
+("b","Es la levadura. Un hongo tan chiquito... que en una cucharadita caben miles de millones.","Es *la levadura.*|Un hongo *tan chiquito…*|que en *una cucharadita*|caben *miles de millones.*"),
+("c","Come, respira... y llena la masa de burbujas. Por eso el pan sube.","*Come,* respira…|y llena la masa|de *burbujas.*|Por eso *el pan sube.*"),
+("d","Y en el horno hace su último esfuerzo. El pan da el estirón... y ella se muere.","Y *en el horno*|hace su *último esfuerzo.*|El pan *da el estirón…*|y ella *se muere.*"),
+("e","Así quisiste tú. Le diste tu tiempo, tu calma... y la que creció fue esa persona.","*Así quisiste tú.*|Le diste *tu tiempo,*|*tu calma…*|y la que creció|fue *esa persona.*"),
+("f","Pero tú no eres levadura. No naciste... para acabarte por nadie.","Pero tú|*no eres levadura.*|No naciste…|para *acabarte por nadie.*"),
+("g","Envíaselo a esa amiga... la que siempre da de más.","*Envíaselo*|*a esa amiga…*|la que *siempre*|*da de más.*")],
+'docena':[
+("a","En Inglaterra pedías doce panes... y te daban trece. Y no era un regalo.","En Inglaterra|pedías *doce panes…*|y te daban *trece.*|Y *no era* un regalo."),
+("b","Era miedo. La ley castigaba al panadero... si el pan pesaba de menos.","*Era miedo.*|La ley *castigaba*|*al panadero…*|si el pan|*pesaba de menos.*"),
+("c","A algunos los paseaban por la calle... con el pan colgado del cuello.","A algunos|*los paseaban*|*por la calle…*|con *el pan colgado*|*del cuello.*"),
+("d","Por eso, dicen, ponían uno de más. Por si acaso... no alcanzaba.","Por eso, *dicen,*|ponían *uno de más.*|*Por si acaso…*|*no alcanzaba.*"),
+("e","Tú también das trece. Perdonas de más, escribes de más... por miedo a que se vaya.","Tú también *das trece.*|*Perdonas* de más,|*escribes* de más…|por *miedo*|a que *se vaya.*"),
+("f","Pero a quien te quiere de verdad... con tus doce le alcanza.","Pero a quien|*te quiere de verdad…*|*con tus doce*|*le alcanza.*"),
+("g","Envíaselo a esa persona... que siempre da el pan número trece.","*Envíaselo*|*a esa persona…*|que *siempre da*|el pan *número trece.*")],
+'rebana':[
+("a","En Grecia, el año nuevo se parte con cuchillo. Es un pastel... con una moneda escondida.","En Grecia, *el año nuevo*|se parte *con cuchillo.*|Es *un pastel…*|con *una moneda escondida.*"),
+("b","Una rebanada para cada quien. Y al que le sale la moneda... le toca la suerte del año.","Una rebanada|*para cada quien.*|Y al que *le sale la moneda…*|le toca *la suerte*|*del año.*"),
+("c","Pero también cortan para quien no está en la mesa. Una... es para la casa.","Pero también cortan|para *quien no está*|*en la mesa.*|*Una…*|es *para la casa.*"),
+("d","Y hay familias que guardan otra... para el que está lejos.","Y hay familias|que *guardan otra…*|para *el que está lejos.*"),
+("e","Tú también guardas una. Por alguien que ya no viene... dejas de comerte la tuya.","*Tú también* guardas una.|Por alguien|que *ya no viene…*|dejas de comerte|*la tuya.*"),
+("f","Guárdale su lugar, si quieres. Pero este año... la moneda puede estar en tu plato.","Guárdale *su lugar,*|si quieres.|Pero *este año…*|la moneda puede estar|*en tu plato.*"),
+("g","Envíaselo a quien está lejos... y todavía tiene su rebanada en tu mesa.","*Envíaselo*|a quien *está lejos…*|y todavía tiene|*su rebanada*|*en tu mesa.*")],
+'vaini':[
+("a","La flor de la vainilla se abre un solo día. Y si nadie llega... se cae.","La flor *de la vainilla*|se abre *un solo día.*|Y si *nadie llega…*|*se cae.*"),
+("b","Abre en la mañana. En la tarde ya se cerró. Y casi nunca... llegan a tiempo.","Abre *en la mañana.*|En la tarde|*ya se cerró.*|Y *casi nunca…*|*llegan a tiempo.*"),
+("c","La llevaron a una isla, y ahí nunca daba vainilla. Hasta que un niño de doce años... llevó un palito.","La llevaron *a una isla,*|y ahí *nunca daba vainilla.*|Hasta que *un niño*|de *doce años…*|llevó *un palito.*"),
+("d","Se llamaba Edmond, y nació esclavo. Tocó la flor con cuidado... y así se sigue haciendo hoy.","Se llamaba *Edmond,*|y *nació esclavo.*|Tocó la flor *con cuidado…*|y así *se sigue haciendo hoy.*"),
+("e","Esa persona también se abrió contigo. Un día. Y tú dijiste... mañana le digo.","*Esa persona*|también *se abrió contigo.*|*Un día.*|Y tú dijiste…|*mañana le digo.*"),
+("f","Hay flores que no esperan. Si todavía está abierta... ve hoy.","Hay flores|que *no esperan.*|Si *todavía está abierta…*|*ve hoy.*"),
+("g","Envíaselo a tu amigo... el que siempre dice: mañana.","*Envíaselo*|*a tu amigo…*|el que siempre dice:|*mañana.*")],
+'cuyito':[
+("a","En Suiza es ilegal tener un solo conejillo de Indias. Tienen que ser dos.","En Suiza *es ilegal*|tener *un solo*|*conejillo de Indias.*|*Tienen que ser dos.*"),
+("b","Porque necesita compañía. Y si vive solo... la ley lo toma como maltrato.","Porque *necesita*|*compañía.*|Y si *vive solo…*|la ley lo toma|como *maltrato.*"),
+("c","¿Y si uno se muere? Una señora empezó a prestar otro... para que el que queda no esté solo.","¿Y si *uno se muere?*|Una señora empezó|a *prestar otro…*|para que *el que queda*|*no esté solo.*"),
+("d","O sea, un país entero se puso de acuerdo... para cuidar a alguien tan chiquito.","O sea, *un país entero*|*se puso de acuerdo…*|para *cuidar*|a alguien *tan chiquito.*"),
+("e","Y tú dices que estás bien. Que no te hace falta nadie... y cenas con el teléfono.","Y *tú dices*|que *estás bien.*|Que no te hace falta|*nadie…*|y cenas *con el teléfono.*"),
+("f","Necesitar compañía no es debilidad. Hasta un animalito... la tiene por ley.","*Necesitar compañía*|*no es debilidad.*|Hasta *un animalito…*|la tiene *por ley.*"),
+("g","Envíaselo a ese amigo que siempre dice... estoy bien solo.","*Envíaselo*|*a ese amigo*|que siempre dice…|*estoy bien solo.*")],
+'faroles':[
+("a","Hay un pueblo con un solo habitante. Es una señora... y ella misma es la alcaldesa.","Hay *un pueblo*|con *un solo habitante.*|Es *una señora…*|y ella misma|es *la alcaldesa.*"),
+("b","Ella pide los permisos, y ella se los firma. Cobra los impuestos... y también los paga.","Ella *pide* los permisos,|y ella *se los firma.*|*Cobra* los impuestos…|y también *los paga.*"),
+("c","Antes vivían más de cien personas. Se fueron yendo... hasta que solo quedó ella.","Antes vivían|*más de cien* personas.|*Se fueron yendo…*|hasta que|*solo quedó ella.*"),
+("d","Y cada año llena los papeles... para que no le apaguen los faroles al pueblo.","Y *cada año*|llena *los papeles…*|para que *no le apaguen*|*los faroles* al pueblo."),
+("e","Así estás tú en esa relación. Tú escribes, tú perdonas, tú arreglas... y nadie más.","*Así estás tú*|en *esa relación.*|Tú *escribes,*|tú *perdonas,*|tú *arreglas…*|y *nadie más.*"),
+("f","Tienes la luz encendida, en un lugar... donde esa persona ya no vive.","Tienes *la luz*|*encendida,*|en un lugar…|donde esa persona|*ya no vive.*"),
+("g","Envíaselo a esa amiga... que vive sola, en una relación de dos.","*Envíaselo*|*a esa amiga…*|que *vive sola,*|en una relación|*de dos.*")],
+'botellas':[
+("a","Dos países pelearon casi cincuenta años por una isla. Y sus armas... eran botellas.","*Dos países* pelearon|casi *cincuenta años*|por *una isla.*|Y *sus armas…*|*eran botellas.*"),
+("b","Canadá puso su bandera, y dejó una botella de whisky. Luego llegó Dinamarca.","*Canadá*|puso *su bandera,*|y dejó *una botella*|*de whisky.*|Luego llegó *Dinamarca.*"),
+("c","Puso la suya, dejó otra botella... y una nota: bienvenidos a la isla danesa.","Puso *la suya,*|dejó *otra botella…*|y *una nota:*|*bienvenidos*|*a la isla danesa.*"),
+("d","Y así siguieron, por años. Hasta que un día... partieron la isla a la mitad.","Y *así siguieron,*|*por años.*|Hasta que un día…|*partieron la isla*|*a la mitad.*"),
+("e","Tú y esa persona también pelean. Pero ahí se dicen cosas... que ya no se borran.","*Tú y esa persona*|*también pelean.*|Pero ahí|se dicen *cosas…*|que *ya no se borran.*"),
+("f","No se trata de ganar. A veces querer a alguien... es partir la isla a la mitad.","No se trata *de ganar.*|A veces *querer*|*a alguien…*|es *partir la isla*|*a la mitad.*"),
+("g","Envíaselo a esa persona con la que peleas... y no quieres perder.","*Envíaselo*|a *esa persona*|con la que *peleas…*|y *no quieres perder.*")]
 }
