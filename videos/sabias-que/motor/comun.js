@@ -35,7 +35,7 @@ function clip(t,img){c.fillStyle='#000';c.fillRect(0,0,W,H);const g=Math.max(...
     else{c.translate(540,962);c.scale(k,k);c.font='78px LB';c.textAlign='center';c.textBaseline='middle';const w=c.measureText(s).width,q=Math.min(1,1030/w);c.scale(q,q);c.fillStyle='rgba(0,0,0,.85)';c.fillText(s,4,5);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=14;c.fillStyle='#fff';c.fillText(s,0,0)}
     c.restore()}}
 // videos donde la camara no se queda quieta nunca (lo pidio pipo el 27 dic): cada escena se mueve distinto y encima respira
-const VIVA='confus islas campa maleta mensa cohete vuelta jano segun propos presta broma ardi jona repi'.split(' ').includes(new URLSearchParams(location.search).get('v'));
+const VIVA='confus islas campa maleta mensa cohete vuelta jano segun propos presta broma ardi jona repi ladron babosa libel tilon ardid garras topi toxo limpia drongo'.split(' ').includes(new URLSearchParams(location.search).get('v'));
 const viva=(t,i,u)=>{const w=u*2-1,M=[[14*w,0,lp(1.03,1.13,u),.004*w],[-50*w,8*w,1.075,.006*w],[34*w,0,1.085,-.022*w],[-10*w,10*w,lp(1.14,1.035,u),-.006*w],[48*w,-26*w,1.08,.008*w],[-12*w,-46*w,lp(1.06,1.1,u),.012*w]][i%6];
   return{x:M[0]+7*Math.sin(t*1.3+i),y:M[1]+6*Math.sin(t*1.7+i*2),z:M[2]+.006*Math.sin(t*.9+i),r:M[3]+.0035*Math.sin(t*1.1+i),puesta:0}};
 let TF=null;   // tiempo del cuadro: decide la escena, para que el desenfoque nunca mezcle dos escenas en un corte
