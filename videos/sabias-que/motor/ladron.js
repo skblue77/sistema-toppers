@@ -10,7 +10,7 @@ function antLa(t,{h='dia',y=1330,sd=0,sol=1,nv=26,des=0}={}){const q=PLa[h];cons
   des?borrLa(des,f):f();
   c.beginPath();c.moveTo(-W,2900);for(let x=-W;x<=2*W;x+=30)c.lineTo(x,y-34+18*Math.sin(x*.0052+sd)+8*Math.sin(x*.013+sd*2));c.lineTo(2*W,2900);c.closePath();c.fillStyle=grad(0,y-50,0,y+640,[[0,q.n[0]],[.35,q.n[1]],[1,q.n[2]]]);c.fill();
   for(let i=0;i<9;i++)O(az(i,sd+11)*1400-160,y+90+az(i,sd+12)*560,90+150*az(i,sd+13),13+10*az(i,sd+14),`rgba(255,255,255,${h=='noche'?.12:.5})`);for(let i=0;i<12;i++)G(az(i,sd+21)*1400-160,y+70+az(i,sd+22)*560,az(i,sd+23)-.5,.26+.22*az(i,sd+24),()=>pieLa(0,0,1,i+3));if(nv)nevar(t,nv,sd+2,h=='noche'?.6:.85,95)}
-const borrLa=(r,f)=>{c.save();c.filter=`blur(${r}px)`;f();c.restore()};
+let _cborrLa;const borrLa=(r,f)=>{const k=1/(1+r*.8),w=Math.ceil(W*k),h=Math.ceil(H*k),g=c,m=c.getTransform();if(!_cborrLa||_cborrLa.width!=w)_cborrLa=new OffscreenCanvas(w,h);const cv=_cborrLa;c=cv.getContext('2d');c.setTransform(m.a*k,m.b*k,m.c*k,m.d*k,m.e*k,m.f*k);c.globalAlpha=1;f();c=g;c.save();c.resetTransform();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(cv,0,0,w,h,0,0,w/k,h/k);c.restore()};   // el fondo se pinta chico y se agranda: sale desenfocado y rapido
 // ---------- piedras ----------
 const CLa=['#8b95ad','#a79d97','#6f7f9e','#b9aba0','#7b8d95','#9aa7bd'];
 function pieLa(x,y,s,i=0,{co,ro=(az(i,801)-.5)*.5}={}){const q=co||CLa[i%6];G(x,y,ro,s,()=>{const p='M-48,8 C-54,-22 -30,-42 2,-40 C36,-40 54,-16 49,9 C44,33 -43,33 -48,8Z';F(p,grad(-30,-40,30,34,[[0,mz(q,'#ffffff',.42)],[.45,q],[1,mz(q,'#141a44',.42)]]));O(-16,-20,15,7,'rgba(255,255,255,.55)',-.35);for(let k=0;k<4;k++)O((az(i,k+31)-.5)*66,(az(i,k+35)-.35)*34,3,2.4,'rgba(20,24,60,.28)')})}
@@ -91,4 +91,4 @@ function e7b(t){const w=pal('repetida')-.12,k=ss(w-.1,w+.4,t);ES(()=>{fondo([[0,
     if(k>0)G(560,500,-.03,pop(w,t),()=>{RR(-330,-78,660,156,78,'#ffffff');G(-236,0,-(t-w)*5,1,()=>{c.beginPath();c.arc(0,0,40,.5,TAU-.5);T2('#e2283f',15);F('M16,-52 L62,-22 L16,6Z','#e2283f')});texto('REPETIDA',56,26,76,'#17193c')})})}
 const HEROE={f:o=>pinLa(0,0,1,{...o,buf:1,som:0,ha:0}),z:.95};
 const ESC=[[0,S0b,e1],[S0b,S1,e1b],[S1,S1b,e2],[S1b,S2,e2b],[S2,S2b,e3],[S2b,S2c,e3b],[S2c,S2d,e3c],[S2d,S2e,e3d],[S2e,S3,e3e],[S3,S3b,e4],[S3b,S3c,e4b],[S3c,S4,e4c],[S4,S4b,e5],[S4b,S4e,e5b],[S4e,S5,e5c],[S5,S5b,e6],[S5b,S6,e6b],[S6,S6b,e7],[S6b,CORTE,e7b]];
-const RAP=[],BARR=[[S1,1],[S2,1],[S4,1],[S6,1]];
+const RAP=[[S3,S3b]],BARR=[[S1,1],[S2,1],[S4,1],[S6,1]];
