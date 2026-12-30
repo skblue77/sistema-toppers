@@ -71,8 +71,8 @@ def frente(x,z,k=1.0):   # y de la cara en (x,z)
     zz=(z-HC[2])/(.80 if z<HC[2] else .70)/k;a=1-.34*S(0,1,-zz);w=.66*a*(1+.04*S(-.2,.5,zz))*k;q=1-zz*zz-(x/w)**2
     return -.60*(1-.16*S(0,1,-zz))*k*math.sqrt(max(0,q))
 GESTO={'triste':dict(ce=.34,bo=-.05,pa=.18),'serio':dict(ce=-.12,bo=0,pa=.08),'feliz':dict(ce=.08,bo=.09,pa=0),'enojo':dict(ce=-.42,bo=-.03,pa=.16),'susto':dict(ce=.22,bo=-.02,pa=-.05)}
-def muchacho(gesto='serio',disfraz=None,mira=(0,0),brazos=None,pos=(0,0,0),giro=0,n='m',mascara_puesta=True,pelo='#2b1826',sueter=('#2f6fc0','#2459a4'),inclina=0,bufanda=True,rodillas=False,ladea=0):
-    g=GESTO[gesto];R=bpy.data.objects.new(n,None);col(R);R.location=pos;R.rotation_euler=(0,0,giro)
+def muchacho(gesto='serio',disfraz=None,mira=(0,0),brazos=None,pos=(0,0,0),giro=0,n='m',mascara_puesta=True,pelo='#2b1826',sueter=('#2f6fc0','#2459a4'),inclina=0,bufanda=True,rodillas=False,ladea=0,t=0,cierra=0,baja=None):
+    g=dict(GESTO[gesto]);g['pa']=max(g['pa'],cierra*.98);R=bpy.data.objects.new(n,None);col(R);R.location=pos;R.rotation_euler=(0,0,giro)
     K=bpy.data.objects.new(n+'_cab',None);col(K,R);K.location=(0,0,0);piv=Vector((0,0,1.86));K.rotation_euler=(inclina,ladea,0);K.location=piv-Euler((inclina,ladea,0)).to_matrix()@piv
     piel=mat('piel','#f0b48a',.42,sss=.25,coat=.12);pe=mat('pelo'+pelo,pelo,.36,coat=.3,bump=(6,.12,'ruido'));osc=mat('oscuro','#1a1020',.35);bl=mat('blanco','#fbf8f4',.12,coat=.8)
     esfera(n+'_cara',cab(),piel,K,64,48)
@@ -138,7 +138,7 @@ def muchacho(gesto='serio',disfraz=None,mira=(0,0),brazos=None,pos=(0,0,0),giro=
         F=[(i*n2+j,(i+1)*n2+j,(i+1)*n2+(j+1)%n2,i*n2+(j+1)%n2) for i in range(n1) for j in range(n2)]+[tuple(n1*n2+j for j in range(n2))]
         o=malla(n+'_buf2',V,F,ro,R);o.data.materials.append(cr)
         for q,p in enumerate(o.data.polygons):p.material_index=1 if (q//n2)%8 in(5,6,7) else 0
-    if disfraz=='mascara':capa(R,K,n);
+    if disfraz=='mascara':capa(R,K,n,t=t);
     if disfraz=='mascara' and mascara_puesta:mascara(K,n)
     return R
 def mascara(padre,n='m',k=1.075):
@@ -162,7 +162,8 @@ def mascara(padre,n='m',k=1.075):
     tubo(n+'_mn',[(0,frente(0,2.62,k)-.045,2.62),(0,frente(0,2.46,k)-.085,2.44),(0,frente(0,2.33,k)-.05,2.33)],.045,me,padre,R=[.6,1.1,.7])
     for e in(-1,1):tubo(n+'_mc',[(e*.05,frente(.05,2.66,k)-.05,2.655),(e*.24,frente(.24,2.73,k)-.055,2.725),(e*.45,frente(.45,2.72,k)-.045,2.72)],.030,me,padre,R=[.9,1,.6])
     return o
-def capa(R,K,n='m',c='#1f8f4d',viento=.35):
+def capa(R,K,n='m',c='#1f8f4d',viento=.35,t=0):
+    T0=t
     te=mat('capa'+c,c,.78,sheen=.7,bump=(34,.35,'tejido'))
     V=[];F=[];nu,nv=96,36
     for i in range(nu+1):
@@ -177,7 +178,7 @@ def capa(R,K,n='m',c='#1f8f4d',viento=.35):
     for j in range(nv+1):
         t=j/nv
         for i in range(nu+1):
-            a=math.pi*(-.10-.06*(1-t)+(1.20+.12*(1-t))*i/nu);r=.50+.34*t+.07*math.sin(a*9+t*2)*S(.05,.7,t);V.append((r*math.cos(a)*(1.05-.10*S(.0,.2,1-abs(2*i/nu-1))*0),r*math.sin(a)*.86+viento*t*t*(1+.2*math.sin(a*4+t*5)),1.93-1.80*t+.05*math.sin(a*5+t*6)*t))
+            a=math.pi*(-.10-.06*(1-t)+(1.20+.12*(1-t))*i/nu);r=.50+.34*t+.07*math.sin(a*9+t*2-T0*2.6)*S(.05,.7,t);V.append((r*math.cos(a)*(1.05-.10*S(.0,.2,1-abs(2*i/nu-1))*0),r*math.sin(a)*.86+viento*t*t*(1+.28*math.sin(a*4+t*5-T0*3.4)),1.93-1.80*t+.05*math.sin(a*5+t*6-T0*3)*t))
     F=[(j*(nu+1)+i,(j+1)*(nu+1)+i,(j+1)*(nu+1)+i+1,j*(nu+1)+i+1) for j in range(nv) for i in range(nu)]
     malla(n+'_capa',V,F,te,R,sol=.03,sub=1)
     dor=mat('dorado','#d9a13a',.25,metal=1)
@@ -254,9 +255,9 @@ def rayo(K,c='#ff1a24',largo=60,g=1.):
         for o in bpy.data.objects:
             if o.name.startswith('ry'):o.visible_shadow=False
         bola('ryO',(e*.235,-.60,2.56),(.17,.05,.18),nu,K)
-def chispas(n,caja,cuantas=250,c='#ff8a3a',tam=.02,sem=1,emi=20):
+def chispas(n,caja,cuantas=250,c='#ff8a3a',tam=.02,sem=1,emi=20,t=0,vel=.5):
     ra=random.Random(sem);V=[];F=[]
     for i in range(cuantas):
-        p=[ra.uniform(*caja[q]) for q in(0,1,2)];h=tam*ra.uniform(.4,1.6);l=h*ra.uniform(1,4);k=len(V);d=ra.uniform(-1,1)
+        p=[ra.uniform(*caja[q]) for q in(0,1,2)];p[0]+=.25*math.sin(t*1.3+i);p[2]=caja[2][0]+(p[2]-caja[2][0]+t*vel*(.5+(i%7)/7))%(caja[2][1]-caja[2][0]);h=tam*ra.uniform(.4,1.6);l=h*ra.uniform(1,4);k=len(V);d=ra.uniform(-1,1)
         V+=[(p[0]-h,p[1],p[2]),(p[0]+h,p[1],p[2]),(p[0]+d*l,p[1],p[2]+l),(p[0],p[1]-h,p[2]+h*.3)];F+=[(k,k+1,k+2),(k,k+3,k+2),(k+1,k+3,k+2)]
     return malla(n,V,F,mat('chispa'+c,c,emi=emi),suave=False)

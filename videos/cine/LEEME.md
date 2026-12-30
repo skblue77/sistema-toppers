@@ -9,3 +9,7 @@ En la PC (con tarjeta de video):
 `blender -b --python muestras.py -- trono_mar C:\ruta\trono_mar.png 1080 192 gpu`
 
 En la nube (sin tarjeta): `python muestras.py trono_mar salida.png 540 24`, con `pip install "bpy>=4.5,<4.6"` y Python 3.11.
+
+Video de prueba (un tramo de cuadros a 24 por segundo; si se corta, sigue donde iba):
+`blender -b --python muestras.py -- trono_mar C:\ruta\cuadros 1080 96 gpu 0-95`
+`ffmpeg -framerate 24 -i C:\ruta\cuadros\%04d.png -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p -movflags +faststart C:\ruta\prueba.mp4`
