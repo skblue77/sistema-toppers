@@ -138,7 +138,7 @@ horizontal entra en 33.9 con la letra y AMOR cae en 34.93.
 - `clip/`: endereza la pantalla filmada, quita los cuadritos de compresión, corrige el tinte violeta.
 
 ## La voz de la serie: Brian (ElevenLabs)
-Todos los videos de esta serie llevan la voz "Brian - Warm, Smooth, Confident" de ElevenLabs (modelo `eleven_v4`, español).
+Todos los videos de esta serie llevan la voz "Brian - Warm, Smooth, Confident" de ElevenLabs (ID `jBlmi27XRORxjPquUeCh`, modelo `eleven_v4`, español).
 1. El guion está en `audio/guiones.py`. Se pide una sola toma por video, con las frases separadas por una línea en blanco.
 2. `baja_brian.py respuesta.json` guarda cada toma en `brian/<video>.mp3`, elegida porque su texto es igual al guion.
 3. `arma_brian.py <video>` comprueba la toma contra el guion, la corta en frases, elige una sola velocidad y escribe
