@@ -224,8 +224,8 @@ def roca(n,p,r,sem=0,c='#4a4458',al=.6):
     return esfera(n,f,m,None,64,48)
 def neblina(d=.02,c='#ffc9a0',tam=60,g=.6,z=0,alto=16):
     b=bpy.data.meshes.new('neb');h=tam/2;V=[(x*h,y*h,z+q*alto) for x in(-1,1) for y in(-1,1) for q in(0,1)];b.from_pydata(V,[],[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]);o=bpy.data.objects.new('neb',b);col(o);m=bpy.data.materials.new('neb');m.use_nodes=True;t=m.node_tree;t.nodes.remove(t.nodes['Principled BSDF']);v=t.nodes.new('ShaderNodeVolumeScatter');v.inputs['Density'].default_value=d;v.inputs['Color'].default_value=C(c);v.inputs['Anisotropy'].default_value=g;t.links.new(v.outputs[0],t.nodes['Material Output'].inputs['Volume']);b.materials.append(m);return o
-def saca(f,ancho=1080,muestras=128,gpu=True,motor='CYCLES',brillo=.35,contraste='AgX - Medium High Contrast',expo=0):
-    s=bpy.context.scene;s.render.engine=motor;s.render.resolution_x=ancho;s.render.resolution_y=ancho*16//9;s.render.resolution_percentage=100;s.render.filepath=f;s.view_settings.view_transform='AgX';s.view_settings.look=contraste;s.view_settings.exposure=expo;s.render.image_settings.file_format='PNG'
+def saca(f,ancho=1080,muestras=128,gpu=True,motor='CYCLES',brillo=.35,contraste='AgX - Medium High Contrast',expo=0,alto=None):
+    s=bpy.context.scene;s.render.engine=motor;s.render.resolution_x=ancho;s.render.resolution_y=alto or ancho*16//9;s.render.resolution_percentage=100;s.render.filepath=f;s.view_settings.view_transform='AgX';s.view_settings.look=contraste;s.view_settings.exposure=expo;s.render.image_settings.file_format='PNG'
     if motor=='CYCLES':
         s.cycles.samples=muestras;s.cycles.use_denoising=True;s.cycles.max_bounces=6;s.cycles.volume_bounces=0;s.cycles.use_adaptive_sampling=True;s.cycles.device='CPU'
         if gpu:
