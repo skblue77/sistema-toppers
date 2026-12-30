@@ -141,10 +141,10 @@ def muchacho(gesto='serio',disfraz=None,mira=(0,0),brazos=None,pos=(0,0,0),giro=
     if disfraz=='mascara':capa(R,K,n,t=t);
     if disfraz=='mascara' and mascara_puesta:mascara(K,n)
     return R
-def mascara(padre,n='m',k=1.075):
+def mascara(padre,n='m',k=1.075,mitad=0):
     """mascara de metal hecha a la medida de su cara: se le siguen viendo los ojos"""
     me=mat('metal','#b9bec6',.30,metal=1,bump=(14,.10,'rayones'));f=cab(k)
-    o=esfera(n+'_masc',f,me,padre,128,96,quita=lambda x,y,z:y>-.05 or z>2.98,sol=.035)
+    o=esfera(n+'_masc',f,me,padre,128,96,quita=lambda x,y,z:y>-.05 or z>2.98 or (mitad and (x-.05*math.sin(z*21)-.03*math.sin(z*47))*mitad<0),sol=.035)
     def corta(nn,V,F):
         c=malla(nn,V,F,None,padre,suave=False);bm=bmesh.new();bm.from_mesh(c.data);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(c.data);bm.free();c.hide_render=True;c.display_type='WIRE';b=o.modifiers.new('c','BOOLEAN');b.object=c;b.operation='DIFFERENCE';b.solver='EXACT'
     def prisma(P):
@@ -157,12 +157,14 @@ def mascara(padre,n='m',k=1.075):
         x=q*.075;h=.085-.012*abs(q);corta(n+'_r%d'%q,*prisma([(x-.018,2.165-h),(x+.018,2.165-h),(x+.018,2.165+h),(x-.018,2.165+h)]))
     b=o.modifiers.new('bi','BEVEL');b.width=.010;b.segments=2;b.limit_method='ANGLE';b.angle_limit=.6
     dor=mat('remache','#8d939c',.25,metal=1)
-    for x,z in[(-.50,2.78),(.50,2.78),(-.52,2.42),(.52,2.42),(-.36,2.10),(.36,2.10),(-.2,1.93),(.2,1.93),(-.25,2.86),(.25,2.86)]:bola(n+'_rem',(x,frente(x,z,k)-.040,z),(.026,.018,.026),dor,padre,nu=16,nv=10)
+    for x,z in[(-.50,2.78),(.50,2.78),(-.52,2.42),(.52,2.42),(-.36,2.10),(.36,2.10),(-.2,1.93),(.2,1.93),(-.25,2.86),(.25,2.86)]:
+        if mitad and x*mitad<0:continue
+        bola(n+'_rem',(x,frente(x,z,k)-.040,z),(.026,.018,.026),dor,padre,nu=16,nv=10)
     # nariz y pliegue de la frente en relieve
-    tubo(n+'_mn',[(0,frente(0,2.62,k)-.045,2.62),(0,frente(0,2.46,k)-.085,2.44),(0,frente(0,2.33,k)-.05,2.33)],.045,me,padre,R=[.6,1.1,.7])
-    for e in(-1,1):tubo(n+'_mc',[(e*.05,frente(.05,2.66,k)-.05,2.655),(e*.24,frente(.24,2.73,k)-.055,2.725),(e*.45,frente(.45,2.72,k)-.045,2.72)],.030,me,padre,R=[.9,1,.6])
+    if mitad<=0:tubo(n+'_mn',[(0,frente(0,2.62,k)-.045,2.62),(0,frente(0,2.46,k)-.085,2.44),(0,frente(0,2.33,k)-.05,2.33)],.045,me,padre,R=[.6,1.1,.7])
+    for e in((-1,1) if not mitad else (mitad,)):tubo(n+'_mc',[(e*.05,frente(.05,2.66,k)-.05,2.655),(e*.24,frente(.24,2.73,k)-.055,2.725),(e*.45,frente(.45,2.72,k)-.045,2.72)],.030,me,padre,R=[.9,1,.6])
     return o
-def capa(R,K,n='m',c='#1f8f4d',viento=.35,t=0):
+def capa(R,K,n='m',c='#1f8f4d',viento=.35,t=0,capucha=True):
     T0=t
     te=mat('capa'+c,c,.78,sheen=.7,bump=(34,.35,'tejido'))
     V=[];F=[];nu,nv=96,36
@@ -173,7 +175,7 @@ def capa(R,K,n='m',c='#1f8f4d',viento=.35,t=0):
             x=.735*cx*kk*gr*(1+.05*S(-.2,.6,cz));z=.80*cz*kk*gr+.10*S(.5,1,cz)*(1-v);y=-.44-.05*S(.4,1,cz)+1.18*math.sin(fi)+.012*math.sin(v*22+cx*3)
             V.append((x,y,2.60+z+.05*v))
     F=[(i*(nv+1)+j,(i+1)*(nv+1)+j,(i+1)*(nv+1)+j+1,i*(nv+1)+j+1) for i in range(nu) for j in range(nv)]
-    malla(n+'_capucha',V,F,te,K,sol=.05,sub=1)
+    if capucha:malla(n+'_capucha',V,F,te,K,sol=.05,sub=1)
     V=[];F=[];nu,nv=72,40
     for j in range(nv+1):
         t=j/nv
