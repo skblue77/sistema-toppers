@@ -1,0 +1,11 @@
+# cine: nuestro muchacho en 3D (Blender 4.5)
+
+Mismo personaje de los videos (cabeza grande, ojos grandes, suéter azul de dos tonos, bufanda roja), con luz, reflejos, niebla y cámara de cine. Todo con código, para cambiar una escena sin rehacer las demás.
+
+- `muneco.py`: el personaje, la máscara, la capa, el rayo, el mar, el cielo, las rocas, la niebla y la salida.
+- `muestras.py`: dos escenas de prueba (`trono_mar`, `rayo`).
+
+En la PC (con tarjeta de video):
+`blender -b --python muestras.py -- trono_mar C:\ruta\trono_mar.png 1080 192 gpu`
+
+En la nube (sin tarjeta): `python muestras.py trono_mar salida.png 540 24`, con `pip install "bpy>=4.5,<4.6"` y Python 3.11.
