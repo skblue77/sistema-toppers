@@ -5,7 +5,7 @@ A=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 e,f,w,n=A[0],A[1],int(A[2]),int(A[3]);gpu='gpu' in A;t0=time.time();m.limpia()
 PARP=lambda t:max(0,1-abs(t-1.35)/.11,1-abs(t-3.0)/.11)
 def trono_mar(t=None):      # el muchacho con la mascara, en una roca frente al mar, al atardecer
-    T=t or 0;k=m.S(0,4,T) if t is not None else .5;R=m.muchacho('serio','mascara',pos=(0,0,.115+.012*math.sin(T*2.2)),giro=.30,inclina=.05-.03*k+.012*math.sin(T*2.2),mira=(-.15-.35*m.S(1.9,2.2,T),.1),t=T,cierra=PARP(T));m.roca('r',(0,.1,-.20),1.5,3,'#3c3550')
+    T=t or 0;k=m.S(0,4,T) if t is not None else .5;R=m.muchacho('serio','mascara',pos=(0,0,.105),giro=.30,inclina=.05-.03*k+.012*math.sin(T*2.2),mira=(-.15-.35*m.S(1.9,2.2,T),.1),t=T,cierra=PARP(T));m.roca('r',(0,.1,-.20),1.5,3,'#3c3550')
     for i,(x,y,r) in enumerate([(-3.4,3,.9),(3.6,5,1.3),(2.6,-1.6,.42),(-2.3,-1.2,.34)]):m.roca('r%d'%i,(x,y,-.25),r,i+7,'#3c3550')
     m.mar(3.2+T*1.1,'#0d3550',.55,-.15,rep=6 if gpu else 5,res=14 if gpu else 9,tam=26)
     m.cielo([(-1,'#241a44'),(-.02,'#ff8a5a'),(.06,'#ff9f6a'),(.22,'#c95a8a'),(.55,'#4a3a8a'),(1,'#17143a')],.75,sol=((.38,1,.085),'#ffd9a0',.05,30))

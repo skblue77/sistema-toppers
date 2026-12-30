@@ -180,7 +180,7 @@ def capa(R,K,n='m',c='#1f8f4d',viento=.35,t=0,capucha=True):
     for j in range(nv+1):
         t=j/nv
         for i in range(nu+1):
-            a=math.pi*(-.10-.06*(1-t)+(1.20+.12*(1-t))*i/nu);r=.50+.34*t+.07*math.sin(a*9+t*2-T0*2.6)*S(.05,.7,t);V.append((r*math.cos(a)*(1.05-.10*S(.0,.2,1-abs(2*i/nu-1))*0),r*math.sin(a)*.86+viento*t*t*(1+.28*math.sin(a*4+t*5-T0*3.4)),1.93-1.80*t+.05*math.sin(a*5+t*6-T0*3)*t))
+            ab=-.16+.25*S(.04,.26,t);a=math.pi*(ab+(1-2*ab)*i/nu);r=.50+.34*t+.07*math.sin(a*9+t*2-T0*2.6)*S(.05,.7,t);V.append((r*math.cos(a)*(1.05-.10*S(.0,.2,1-abs(2*i/nu-1))*0),r*math.sin(a)*.86+viento*t*t*(1+.28*math.sin(a*4+t*5-T0*3.4)),1.93-1.80*t+.05*math.sin(a*5+t*6-T0*3)*t))
     F=[(j*(nu+1)+i,(j+1)*(nu+1)+i,(j+1)*(nu+1)+i+1,j*(nu+1)+i+1) for j in range(nv) for i in range(nu)]
     malla(n+'_capa',V,F,te,R,sol=.03,sub=1)
     dor=mat('dorado','#d9a13a',.25,metal=1)
@@ -237,7 +237,7 @@ def saca(f,ancho=1080,muestras=128,gpu=True,motor='CYCLES',brillo=.35,contraste=
                     p.compute_device_type=k;p.get_devices()
                     if any(d.type==k for d in p.devices):
                         for d in p.devices:d.use=d.type==k
-                        s.cycles.device='GPU';break
+                        s.cycles.device='GPU';s.cycles.denoising_use_gpu=True;break
                 except Exception:pass
     s.use_nodes=True;t=s.node_tree;t.nodes.clear();a=t.nodes.new('CompositorNodeRLayers');b=t.nodes.new('CompositorNodeComposite');g=t.nodes.new('CompositorNodeGlare')
     g.glare_type='BLOOM'
