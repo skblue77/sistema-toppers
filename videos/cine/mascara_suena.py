@@ -47,9 +47,11 @@ for t,k in((58.95,1.),(59.5,1.15),(60.05,1.3),(60.55,1.45)):pop(t,-17,k,'comenta
 N=M.N;t=np.arange(N)/SR
 def lee(f,des=0.):
     x,sr=sf.read(f,always_2d=True);from math import gcd;g=gcd(sr,SR);x=resample_poly(x,SR//g,sr//g,axis=0) if sr!=SR else x;x=np.repeat(x,2,1) if x.shape[1]==1 else x;k=n_(abs(des));x=np.vstack([np.zeros((k,2)),x]) if des>0 else x[k:] if des<0 else x;return np.pad(x,((0,max(0,N-len(x))),(0,0)))[:N]
-voz=filt(lee(AR[1]),70);voz=voz/np.abs(voz).max()*.86;ini=lee(AR[2]);mus=lee(AR[3],RA-33.9);mus/=np.sqrt((mus[n_(RA+.3):n_(RA+4.5)]**2).mean())/.13;fx=filt(M.out(),35)+ini
+voz=filt(lee(AR[1]),70);voz=voz/np.abs(voz).max()*.86;ini=lee(AR[2]);RA,ANC=float(os.environ.get('RA',RA)),float(os.environ.get('ANC',33.9));mus=lee(AR[3],RA-ANC);mus/=np.sqrt((mus[n_(RA+.3):n_(RA+4.5)]**2).mean())/.13;fx=filt(M.out(),35)+ini
 from scipy.ndimage import maximum_filter1d,uniform_filter1d
 e=np.sqrt(media((voz**2).mean(1),.05));h=np.clip(e/.03,0,1);q=uniform_filter1d(maximum_filter1d(h[::441],31),21);h=np.interp(np.arange(N),np.arange(len(q))*441,q)
-mus*=db(np.interp(t,[0,48.2,49.6,55.4,57.0,60.6,61.0,62.3,63.15],[-90,-60,-11,-9,-5,-4,0,-1,-60]))[:,None]*db(-3.5*h)[:,None];fx*=db(-4.0*h)[:,None]
+CUR=[(0,-90),(48.2,-60),(49.6,-11),(55.4,-9),(57.0,-5),(60.6,-4),(61.0,0),(62.3,-1),(63.15,-60)]
+if os.environ.get('CUR'):CUR=eval(os.environ['CUR'])   # otra cancion: curva propia de volumen (segundo, dB)
+mus*=db(np.interp(t,*zip(*CUR)))[:,None]*db(-3.5*h)[:,None];fx*=db(-4.0*h)[:,None]
 hu=(.5*h)[:,None];mus-=filt(mus,900,5500)*hu;fx-=filt(fx,900,5500)*hu*.6
 y=voz+fx+(0 if len(AR)>5 else mus);y*=float(os.environ.get('GAN','1'));k=n_(.3);y[-k:]*=np.linspace(1,0,k)[:,None];sf.write(AR[4],limitar(y),SR,subtype='PCM_24');print(len(M.log),'sonidos con nombre');[print(f'{a:6.2f} {n}') for a,n,_ in sorted(M.log)]
