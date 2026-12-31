@@ -1,0 +1,5 @@
+// node filma2.cjs carpeta desde hasta [paso]  : cuadros del video (30 por segundo)
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');(async()=>{const [,,dir,A,B,P=1]=process.argv;fs.mkdirSync(dir,{recursive:true});
+const s=http.createServer((q,r)=>fs.readFile(path.join(__dirname,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{r.writeHead(e?404:200,{'content-type':q.url.endsWith('.html')?'text/html':q.url.endsWith('.js')?'text/javascript':'font/woff2'});r.end(d)})).listen(0);
+const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.error('ERROR',e.message);process.exitCode=1});await p.goto(`http://127.0.0.1:${s.address().port}/pagina.html`);await p.evaluate(()=>listo());
+for(let n=+A;n<+B;n+=+P){const f=path.join(dir,String(n).padStart(4,'0')+'.jpg');if(fs.existsSync(f))continue;const d=await p.evaluate(n=>video(n),n);fs.writeFileSync(f+'.t',Buffer.from(d.split(',')[1],'base64'));fs.renameSync(f+'.t',f)}await b.close();s.close()})()
