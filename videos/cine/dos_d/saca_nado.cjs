@@ -1,0 +1,5 @@
+// node saca2.cjs carpeta "escena:segundo,escena:segundo,..."
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');(async()=>{const [,,dir,L]=process.argv;fs.mkdirSync(dir,{recursive:true});
+const s=http.createServer((q,r)=>fs.readFile(path.join(__dirname,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{r.writeHead(e?404:200,{'content-type':q.url.endsWith('.html')?'text/html':q.url.endsWith('.js')?'text/javascript':'font/woff2'});r.end(d)})).listen(0);
+const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.error('ERROR',e.message);process.exitCode=1});await p.goto(`http://127.0.0.1:${s.address().port}/nado.html`);await p.evaluate(()=>listo());
+for(const x of L.split(',')){const [i,t]=x.split(':').map(Number),t0=Date.now(),d=await p.evaluate(([i,t])=>videoN(Math.round(t*30)),[i,t]);fs.writeFileSync(path.join(dir,`${String(i).padStart(2,'0')}.jpg`),Buffer.from(d.split(',')[1],'base64'));console.log(x,Date.now()-t0,'ms')}await b.close();s.close()})()
