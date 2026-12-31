@@ -5,7 +5,7 @@ let c=null,TT=0;                                   // c = contexto en el que se 
 const lp=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const rn=s=>{let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const osc=(t,f=1,p=0)=>Math.sin(t*f*TAU+p);
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mz=(a,b,k)=>{a=hex(a);b=hex(b);return'#'+a.map((v,i)=>Math.round(lp(v,b[i],k)).toString(16).padStart(2,'0')).join('')};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mz=(a,b,k)=>{a=hex(a);b=hex(b);return'#'+a.map((v,i)=>Math.round(cl(lp(v,b[i],k),0,255)).toString(16).padStart(2,'0')).join('')};
 const F=(p,f)=>{c.fillStyle=f;c.fill(new Path2D(p))},T=(p,f,w=6)=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.stroke(new Path2D(p))};
 const O=(x,y,a,b,f,r=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,Math.max(0,a),Math.max(0,b),r,0,TAU);c.fill()};
 const R=(x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};

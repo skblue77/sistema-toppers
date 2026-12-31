@@ -18,7 +18,7 @@ const q0={linea:'#241833',iris:'#4a3340',piel:'#fff',som:'#ccc'};
 const ojos=(sep,y,o,ir='#4a3340',k=1)=>{for(const e of[-1,1])G(e*sep,y,0,k,()=>ojo(e*.01,0,o,{...q0,iris:ir}))};
 // ------------- la lagartija y su cola
 const colaF=(t,v,a=1,L=330)=>u=>[u*L,a*(Math.sin(u*5.2-t*v)*46*u**.7+Math.sin(u*9-t*v*1.7)*16*u)];
-const colita=(x,y,s,t,v,a=1,r=0)=>G(x,y,r,s,()=>{const f=colaF(t,v,a);sombra(150,58,190,16,'rgba(10,8,20,.35)');cinta(f,30,66,5,'#3f7a48',.8);cinta(u=>{const p=f(u);return[p[0],p[1]-6*(1-u)]},30,44,3,'#6cb866',.8);for(let i=1;i<9;i++){const [px,py]=f(i/9.5);O(px,py-4*(1-i/9),13*(1-i/11),8*(1-i/12),'#3f8a56')}O(0,0,17,31,'#b5484a');O(-2,0,10,20,'#e88a80');O(-3,0,4,8,'#fff0e0')});
+let SINS=0;const colita=(x,y,s,t,v,a=1,r=0)=>G(x,y,r,s,()=>{const f=colaF(t,v,a);if(!SINS)sombra(150,58,190,16,'rgba(10,8,20,.35)');cinta(f,30,66,5,'#3f7a48',.8);cinta(u=>{const p=f(u);return[p[0],p[1]-6*(1-u)]},30,44,3,'#6cb866',.8);for(let i=1;i<9;i++){const [px,py]=f(i/9.5);O(px,py-4*(1-i/9),13*(1-i/11),8*(1-i/12),'#3f8a56')}O(0,0,17,31,'#b5484a');O(-2,0,10,20,'#e88a80');O(-3,0,4,8,'#fff0e0')});
 const lagartija=(x,y,s,t,o={})=>G(x,y,o.r||0,[s*(o.dir||1),s],()=>{const p=t*(o.v||0)*TAU,b=6*Math.sin(p);sombra(0,74,210,18,'rgba(10,8,20,.30)');
  if(o.cola!==0){const k=o.cola??1;cinta(u=>[-120-u*270*k,20-16*Math.sin(u*4+t*2)*u-30*u*k],24,62,5,'#4a9152',.8);cinta(u=>[-120-u*270*k,14-16*Math.sin(u*4+t*2)*u-30*u*k],24,40,3,'#6cb866',.8)}else{O(-128,18,14,27,'#b5484a');O(-131,18,8,17,'#e88a80')}
  for(const [px,e] of[[-84,1],[70,-1]]){T(`M${px},34 Q${px-26*e},58 ${px-22+e*b*2},74`,'#3f7a48',22);T(`M${px},34 Q${px-26*e},58 ${px-22+e*b*2},74 l20,3`,'#4a9152',12)}
