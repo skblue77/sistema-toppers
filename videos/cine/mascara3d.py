@@ -267,7 +267,7 @@ def e_abre(t,d):   # abre la puerta: entra la luz y llegan los comentarios
     caja('jamba2',(0,2.08,4.72),(2.36,.16,.16),bl);B=vacio('bis',None,(-1.02,2.2,0),(0,0,lp(.10,1.75,a)));caja('hoja',(1.0,0,2.42),(2.0,.12,4.36),ma,B,bis=.03);m.bola('perilla',(1.84,-.13,2.30),.085,m.mat('oro','#e0a030',.22,metal=1),B)
     m.muchacho('feliz',pos=(.30,.35,0),giro=.0,mira=(0,.05),ladea=.05*math.sin(t*1.6),t=t,cierra=max(0,1-abs(t-1.5)/.10),brazos={-1:[(-.44,0,1.58),(-.62,-.04,1.28),(-.60,-.16,.98)],1:[(.44,0,1.58),(.76,-.2,1.36),(.62,-.52,1.62)]})
     m.cielo([(-1,'#ffb070'),(.0,'#ffd9a0'),(.2,'#ff9f7a'),(1,'#7a7ad0')],.8);caja('pasto',(0,14,-.2),(40,22,.1),m.mat('pasto_','#7a9a5a',.9));m.bola('sol_',(.2,60,9),6,m.mat('sol__','#fff0c8',emi=6));m.luz('SUN',(.6,14,4.2),(0,0,1.4),lp(1.,5.,a),'#ffc880',ang=.05);m.luz('AREA',(-2.8,-5.2,3.8),(0,0,2.),170,'#ffd0a0',2.4);m.luz('AREA',(3.4,-3.2,3.),(0,0,2.),80,'#a8b8ff',2.)
-    cs=(('#ffffff',-.86,3.78,.9),('#ff5a4a',1.02,3.98,1.4),('#ffffff',1.16,1.02,1.9),('#ffd15a',-1.0,1.05,2.3))
+    cs=(('#ffffff',-.86,3.78,1.9),('#ff5a4a',1.02,3.98,2.45),('#ffffff',1.16,1.02,3.0),('#ffd15a',-1.0,1.05,3.5))
     for i,(c,x,z,q) in enumerate(cs):
         g=S(q,q+.35,t)
         if g>0:
@@ -276,18 +276,8 @@ def e_abre(t,d):   # abre la puerta: entra la luz y llegan los comentarios
             else:
                 for w in(-.26,0,.26):m.bola('cp',(w,-.09,0),(.075,.03,.075),m.mat('puntos','#3a4a86',.4),V,nu=20,nv=14)
     cam((lp(-.65,.35,e),lp(-7.4,-6.4,k),lp(1.65,2.05,e)),(.06,0,lp(2.15,2.25,e)),(.3,0,2.4),2.8,45,lp(.014,-.01,k));return .45,.25
-def e_rayo(t,d):   # el rayo final de siempre
-    k=t/d;on=S(.55,.75,t);tq=.03*math.sin(t*43)*on;R=m.muchacho('enojo',pos=(-.75,0,-.40),giro=.98,inclina=lp(.22,-.30,S(.1,.6,t)),rodillas=True,cierra=1-S(.35,.55,t),t=t,brazos={-1:[(-.44,0,1.58),(-.80,.16,1.34),(-.98,-.06,1.10)],1:[(.44,0,1.58),(.80,.16,1.34),(.98,-.06,1.10)]})
-    if on>0:m.rayo(MB(),g=on*(1+.10*math.sin(t*31)))
-    m.roca('piso',(0,1,-.42),3.2,2,'#5a2030')
-    for i,(x,y,r) in enumerate([(-4.2,6,2.4),(5.2,9,3.4),(-7,14,5),(9,18,6),(-2.9,-1.6,.5),(2.7,-1.1,.36)]):m.roca('r%d'%i,(x,y,-.6),r,i+20,'#4a1626',1.25)
-    m.cielo([(-1,'#1a0410'),(-.05,'#ff5a3a'),(.10,'#ff3a35'),(.35,'#a8152e'),(.7,'#3a0a24'),(1,'#12040f')],.5,sol=((.30,1,.06),'#ffd0b0',.05,9));m.luz('SUN',(-2,14,4),(0,0,1),3.5,'#ff8a60',ang=.05);m.luz('AREA',(4,-4,4.5),(-.6,0,1.6),lp(120,620,on),'#ff3a3a',1.6);m.luz('AREA',(-4,-5,3),(-.6,0,1.4),260,'#7a8cff',3);m.neblina(.006,'#ff7a70',60,.5,-.6,14);m.chispas('ch',((-4,4),(-3,6),(-.3,6)),380,'#ff9a4a',.0075,5,18,t=t,vel=1.4)
-    if t<2.15:cam((lp(.70,.35,t/2.15)+tq,lp(-5.2,-6.6,S(.4,1.5,t)),lp(1.35,1.0,t/2.15)+tq),(lp(-.15,.05,S(.4,1.5,t)),0,lp(1.85,1.75,t/2.15)),(-.5,-.3,2),2.8,42,lp(-.02,.02,t/2.15)+tq*.4)
-    elif t<3.75:u=(t-2.15)/1.6;cam((lp(1.55,1.05,u)+tq,lp(-3.3,-2.75,u),lp(1.55,1.85,u)+tq),(lp(-.30,-.38,u),-.25,lp(2.12,2.16,u)),(-.35,-.4,2.1),2.2,45,lp(.05,-.02,u)+tq*.5)
-    else:u=(t-3.75)/(d-3.75);cam((lp(1.9,1.2,u)+tq,lp(-9.0,-11.0,u),lp(.55,.9,u)+tq),(lp(.75,.95,u),0,lp(2.35,2.75,u)),(-.5,-.3,2),3.2,42,lp(-.03,.02,u)+tq*.3)
-    return .55,.0
 A0=13.7083;FPS=24
-ESC=[(e_tunel,13.7083),(e_osito,16.45),(e_corazones,18.85),(lambda t,d:e_corazones(t,d,True),21.12),(e_doom,24.05),(e_familia,25.55),(e_cometas,28.25),(e_golpe,32.35),(e_solo,34.25),(e_pone,36.2),(e_sombra,38.1),(e_lagrima,39.8),(e_tuya,42.35),(e_bien,44.2),(e_puerta,48.45),(e_rompe,52.4),(e_cara,55.45),(e_rayo,57.05),(e_abre,63.05)];FINV=67.0   # el rayo entra en la pausa de 57.05; la invitacion de la voz se corre 6 segundos
+ESC=[(e_tunel,13.7083),(e_osito,16.45),(e_corazones,18.85),(lambda t,d:e_corazones(t,d,True),21.12),(e_doom,24.05),(e_familia,25.55),(e_cometas,28.25),(e_golpe,32.35),(e_solo,34.25),(e_pone,36.2),(e_sombra,38.1),(e_lagrima,39.8),(e_tuya,42.35),(e_bien,44.2),(e_puerta,48.45),(e_rompe,52.4),(e_cara,55.45),(e_abre,57.05)];FINV=63.2083   # sin rayo (pipo, 30 dic, 8:54 p. m.); despues de la voz (60.76) quedan 2.4 s de cancion
 def cuadro(q,f,w,n,gpu):
     s=A0+q/FPS;i=max(j for j,(_,a) in enumerate(ESC) if s>=a-1e-6);fn,a=ESC[i];b=ESC[i+1][1] if i+1<len(ESC) else FINV;m.limpia();br,ex=fn(s-a,b-a);disco();m.saca(f,w,n,gpu,brillo=br,contraste='AgX - Medium High Contrast',expo=ex)
 f,w,n=A[0],int(A[1]),int(A[2]);gpu='gpu' in A;t0=time.time();u=A[-1]

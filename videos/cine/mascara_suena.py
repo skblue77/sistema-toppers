@@ -2,8 +2,8 @@
 (entra suave en 48.4, cuando se habla de esa persona, y su mejor parte cae con el rayo)"""
 import sys,os
 A0='/home/user/sistema-toppers/videos/sabias-que/audio';sys.path.insert(0,A0);AR=sys.argv[:];sys.argv=['mascara_suena.py','x','x']
-exec(open(A0+'/efectos.py').read().replace("__file__","'"+A0+"/efectos.py'").replace("FIN=30. if CORTO else 45.667","FIN=67.0"))
-RA=57.05+.60   # sale el rayo
+exec(open(A0+'/efectos.py').read().replace("__file__","'"+A0+"/efectos.py'").replace("FIN=30. if CORTO else 45.667","FIN=63.2083"))
+RA=57.05   # la cancion llega a su mejor parte con la invitacion; su silencio cae en 56.45, con «y nadie te pregunto»
 rng=np.random.default_rng(12);ru=lambda d:rng.standard_normal(n_(d))
 def puerta(t,g=-17,k=1.,nombre=''):   # rechina bajito y cierra
     d=.9;q=tt(d);f=(210+60*np.sin(q*9)+40*q)*k;x=filt(np.sign(np.sin(TAU*np.cumsum(f)/SR))*(.6+.4*np.sin(TAU*31*q)),350,1900)*env(d,[(0,0),(.15,.7),(.6,.5),(d,0)]);A(x,t,g-7,.2,name=nombre)
@@ -41,17 +41,15 @@ for i in range(3):A(sub(.14,110,70,.02,.04,1.5,.3),51.0+i*.42,-22-2*i,.3+.2*i,na
 # 16 la mascara se rompe y se llena de oro
 A(sub(.6,130,48,.05,.18,2.,.4),52.90,-10,name='cae la mascara');crac(52.92,-14,3,'se quiebra');A(brillo(1.9,[(0,14),(1.9,3)],9),53.05,-22,name='oro')
 # 18 el rayo
-A(barrido(.62,[(0,220),(.59,3000),(.62,3000)],1.2,[(0,0),(.58,1),(.62,0)],41),RA-.62,-14,name='carga del rayo');A(sub(1.4,120,34,.09,.5,2.2,.4),RA,-7,name='sale el rayo')
-A(filt(ru(4.9),500,2600)*env(4.9,[(0,.9),(.5,.45),(4.2,.35),(4.9,0)])*(1+.3*np.sin(TAU*23*tt(4.9))),RA,-27,name='rayo encendido')
 # 19 abre la puerta y llegan los comentarios
-puerta(63.2,-17,1.12,'abre la puerta')
-for t,k in((63.95,1.),(64.45,1.15),(64.95,1.3),(65.35,1.45)):pop(t,-17,k,'comentario')
+puerta(57.2,-17,1.12,'abre la puerta')
+for t,k in((58.95,1.),(59.5,1.15),(60.05,1.3),(60.55,1.45)):pop(t,-17,k,'comentario')
 N=M.N;t=np.arange(N)/SR
 def lee(f,des=0.):
     x,sr=sf.read(f,always_2d=True);from math import gcd;g=gcd(sr,SR);x=resample_poly(x,SR//g,sr//g,axis=0) if sr!=SR else x;x=np.repeat(x,2,1) if x.shape[1]==1 else x;k=n_(abs(des));x=np.vstack([np.zeros((k,2)),x]) if des>0 else x[k:] if des<0 else x;return np.pad(x,((0,max(0,N-len(x))),(0,0)))[:N]
-voz=filt(lee(AR[1]),70);voz=voz/np.abs(voz).max()*.86;ini=lee(AR[2]);mus=lee(AR[3],RA-33.3);mus/=np.sqrt((mus[n_(RA+.3):n_(RA+4.5)]**2).mean())/.13;fx=filt(M.out(),35)+ini
+voz=filt(lee(AR[1]),70);voz=voz/np.abs(voz).max()*.86;ini=lee(AR[2]);mus=lee(AR[3],RA-33.9);mus/=np.sqrt((mus[n_(RA+.3):n_(RA+4.5)]**2).mean())/.13;fx=filt(M.out(),35)+ini
 from scipy.ndimage import maximum_filter1d,uniform_filter1d
 e=np.sqrt(media((voz**2).mean(1),.05));h=np.clip(e/.03,0,1);q=uniform_filter1d(maximum_filter1d(h[::441],31),21);h=np.interp(np.arange(N),np.arange(len(q))*441,q)
-mus*=db(np.interp(t,[0,48.2,49.6,55.4,57.0,RA,62.6,63.3,66.0,66.95],[-90,-60,-11,-9,-6,1.5,1.5,-6,-7,-60]))[:,None]*db(-3.5*h)[:,None];fx*=db(-4.0*h)[:,None]
+mus*=db(np.interp(t,[0,48.2,49.6,55.4,57.0,60.6,61.0,62.3,63.15],[-90,-60,-11,-9,-5,-4,0,-1,-60]))[:,None]*db(-3.5*h)[:,None];fx*=db(-4.0*h)[:,None]
 hu=(.5*h)[:,None];mus-=filt(mus,900,5500)*hu;fx-=filt(fx,900,5500)*hu*.6
 y=voz+fx+(0 if len(AR)>5 else mus);y*=float(os.environ.get('GAN','1'));k=n_(.3);y[-k:]*=np.linspace(1,0,k)[:,None];sf.write(AR[4],limitar(y),SR,subtype='PCM_24');print(len(M.log),'sonidos con nombre');[print(f'{a:6.2f} {n}') for a,n,_ in sorted(M.log)]
