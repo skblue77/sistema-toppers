@@ -1,7 +1,16 @@
 """python habitos_suena.py voz.wav salida.wav : voz + efectos, SIN musica. «7 habitos para que 2027 no sea otro 2026» Los tiempos son los de la voz de guia; con otra voz, mover cada bloque."""
 import sys,os
 D=os.path.dirname(os.path.abspath(__file__));T_=open(D+'/largo_suena.py').read();FIN_='347.0'
-exec(T_[:T_.index('# 0 la cola')].replace('FIN=321.0','FIN='+FIN_));U,Z=62.70,172.40   # donde empiezan las otras dos partes de la voz
+RIT=os.environ.get('RIT')   # el mismo habitos_ritmo.js del video: mueve cada sonido a la voz nueva
+if RIT:
+    import json,numpy as _n;_q=_n.array(json.loads(open(RIT).read().split('=')[1].strip().rstrip(';')));FIN_=str(_q[-1][0])
+exec(T_[:T_.index('# 0 la cola')].replace('FIN=321.0','FIN='+FIN_))
+if RIT:
+    _w=lambda t:float(_n.interp(t,_q[:,1],_q[:,0]));_A,_cub,_ya=A,cubre,[0]
+    A=lambda y,t,*a,**k:_A(y,t if _ya[0] else _w(t),*a,**k)
+    def cubre(a,b,p,y,*r,**k):
+        _ya[0]=1;_cub(_w(a),_w(b),[(_w(x),z) for x,z in p],_n.resize(y,(int((_w(b)-_w(a))*SR)+1,)+y.shape[1:]),*r,**k);_ya[0]=0
+U,Z=62.70,172.40   # donde empiezan las otras dos partes de la voz de guia
 def cohete(t,g,s=0,nombre=''):   # estalla lejos y chispea
     A(norm(filt(R(s).standard_normal(n_(1.1)),40,300)*env(1.1,[(0,0),(.008,1),(.12,.45),(1.1,0)])),t,g,.35*(-1)**s,small=-10,big=-6,name=nombre);y=filt(R(s+1).standard_normal(n_(1.2)),2500,8000)*(R(s+2).random(n_(1.2))>.992);A(norm(filt(y,1500,9000)*env(1.2,[(0,0),(.15,1),(1.2,0)])),t+.12,g-9,.3*(-1)**s,small=-10)
 def timbre(a,b,g,nombre=''):   # despertador de campanas
