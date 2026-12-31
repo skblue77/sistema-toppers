@@ -119,7 +119,7 @@ def muchacho(gesto='serio',disfraz=None,mira=(0,0),brazos=None,pos=(0,0,0),giro=
         esfera(n+'_zap',lambda x,y,z,e=e:(e*.21+x*.165,-.07+y*.27,max(.0,.10+z*.115)),za,R)
     br=brazos or {-1:[(-.44,0,1.58),(-.62,-.04,1.28),(-.60,-.16,.98)],1:[(.44,0,1.58),(.62,-.04,1.28),(.60,-.16,.98)]}
     for e in(-1,1):
-        P=br[e];tubo(n+'_brazo',P,.125,s2 if e<0 else s1,R,R=[1.1]+[1]*(len(P)-2)+[.9]);bola(n+'_mano',P[-1],.135,piel,R)
+        P=br[e];tubo(n+'_brazo',P,.125,s2 if e<0 else s1,R,R=[1.1]+[1]*(len(P)-2)+[.9]);bola(n+'_mano',P[-1],.135,piel,R);bola(n+'_hombro',P[0],.137,s2 if e<0 else s1,R)
     if bufanda:
         ro=mat('bufroja','#d3202f',.8,sheen=.6,bump=(30,.4,'tejido'));cr=mat('bufcrema','#ffe9cc',.8,sheen=.6,bump=(30,.4,'tejido'))
         V=[];F=[];Nu,Nv=72,18
