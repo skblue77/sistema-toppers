@@ -157,7 +157,7 @@ def e_tunel(t,d):   # se va solo por el pasillo hacia la luz
         for e in(-1,1):caja('ar',(e*1.93,Y,2.6),(.22,.34,5.2),ab)
         caja('ar2',(0,Y,5.12),(3.9,.34,.24),ab)
     m.bola('luzf',(0,20.5,2.4),(2.6,.2,2.6),m.mat('final','#d8ffe6',emi=9));m.luz('AREA',(0,18.5,2.6),(0,0,1.6),2600,'#b8ffd8',3.4);m.muchacho('triste',pos=(0,y,.03*abs(math.sin(t*6))),giro=math.pi,inclina=.05,t=t,brazos={-1:[(-.44,0,1.58),(-.62,.10*math.sin(t*6),1.28),(-.62,.26*math.sin(t*6)-.02,1.0)],1:[(.44,0,1.58),(.62,-.10*math.sin(t*6),1.28),(.62,-.26*math.sin(t*6)-.02,1.0)]});pasos(t*6)
-    m.cielo([(-1,'#04100e'),(1,'#0a2a26')],.3);m.luz('AREA',(0,-6,4.6),(0,y,1.6),60,'#5fc0a0',2.);[o.__setattr__('hide_render',True) for o in bpy.data.objects if o.name.startswith(('m_bri','m_iris'))];m.neblina(.0016,'#a8ffd8',44,.55,-.2,6)
+    m.cielo([(-1,'#04100e'),(1,'#0a2a26')],.3);m.luz('AREA',(0,-6,4.6),(0,y,1.6),60,'#5fc0a0',2.).visible_glossy=False;[o.__setattr__('hide_render',True) for o in bpy.data.objects if o.name.startswith(('m_bri','m_iris'))];m.neblina(.0016,'#a8ffd8',44,.55,-.2,6)
     cam((lp(.55,.12,k),lp(-7.6,-5.4,k),lp(1.25,1.9,k)),(0,8,lp(2.35,2.3,k)),(0,y,2),2.4,42,lp(.02,-.01,k));return .5,.35
 def e_osito(t,d):   # la puerta se cierra y el osito queda en el pasillo
     k=t/d;c=S(.35,.95,k);pa=m.mat('pared','#3a5a80',.85,bump=(14,.12,'ruido'));pi=m.mat('duela','#5a3a34',.35,coat=.4,bump=(5,.3,'ruido'))
@@ -168,9 +168,9 @@ def e_osito(t,d):   # la puerta se cierra y el osito queda en el pasillo
     caja('jamba2',(0,2.08,4.72),(2.16,.16,.16),bl);B=vacio('bis',None,(-.92,2.2,0),(0,0,lp(1.15,.16,c)));ma=m.mat('madera','#7a4634',.4,coat=.35,bump=(4,.35,'ruido'));caja('hoja',(.92,0,2.42),(1.84,.12,4.36),ma,B,bis=.03);m.bola('perilla',(1.66,-.13,2.30),.085,m.mat('oro','#e0a030',.22,metal=1),B)
     for z,h in((3.42,1.7),(1.36,1.6)):
         for x in(-.44,.44):caja('panel',(.92+x,-.07,z),(.62,.05,h),ma,B,bis=.03)
-    w=.24*math.sin(t*7);m.muchacho('triste',pos=(.34,3.3,0),mira=(-.3,-.75),t=t,brazos={-1:[(-.44,0,1.58),(-.62,-.04,1.28),(-.60,-.16,.98)],1:[(.44,0,1.58),(.80,-.2,1.62),(.86+w*.5,-.34,2.12)]});osito((-.10,-1.75,0),.10,1.0,.03)
+    w=.24*math.sin(t*7);m.muchacho('triste',pos=(.34,3.3,0),mira=(-.3,-.75),t=t,brazos={-1:[(-.44,0,1.58),(-.62,-.04,1.28),(-.60,-.16,.98)],1:[(.44,0,1.58),(.80,-.2,1.62),(.86+w*.5,-.34,2.12)]});osito((-.64,-1.55,0),.20,.90,.03)
     caja('fondo_l',(0,7.5,2.6),(8,.1,7),m.mat('luzfondo','#ffcf8f',emi=2.2));m.luz('AREA',(.2,6.4,3.4),(.0,-1.5,.4),lp(1500,520,c),'#ffbf78',1.3);m.luz('AREA',(1.6,3.0,3.9),(.34,3.3,2.2),70,'#ffd9a8',.8);m.luz('AREA',(-3.2,-5.2,4.2),(0,-1.5,.6),130,'#7fa0ff',2.6);m.cielo([(-1,'#0a0f28'),(1,'#141c44')],.4)
-    cam((lp(-.85,.25,k),lp(-6.6,-5.4,k),lp(.62,.95,k)),(lp(.10,.02,k),0,lp(1.80,1.50,k)),(0,-1.8,.7),2.6,42,lp(-.02,.01,k));return .4,.4
+    cam((lp(-.85,.25,k),lp(-6.6,-5.4,k),lp(.62,.95,k)),(lp(.10,.02,k),0,lp(1.80,1.50,k)),(-.3,-1.7,.7),3.6,42,lp(-.02,.01,k));return .4,.4
 def e_corazones(t,d,apaga=False):   # tres corazones de luz; en la siguiente se apagan
     k=t/d;e=S(0,1,k);cs=('#4fd08a','#4a9cff','#ffab3a');P=((-1.02,-.25,3.62),(0,-.55,4.10),(1.02,-.25,3.62));m.muchacho('susto' if not apaga else 'triste',mira=(.5*math.sin(t*1.6) if not apaga else 0,.85 if not apaga else lp(.8,-.6,S(.55,.9,k))),inclina=-.10 if not apaga else lp(-.10,.12,S(.5,.95,k)),t=t,brazos=AB(-.52,1.36,.34) if apaga else None)
     for i,(p,c) in enumerate(zip(P,cs)):
@@ -198,7 +198,7 @@ def e_cometas(t,d):   # dos luces cruzan juntas el cielo
     k=t/d;e=S(0,1,k);cuarto(t);noche(.85);estrellas(520,8)
     for o in list(bpy.data.objects):
         if o.name.split('.')[0] in('cama','almohada'):bpy.data.objects.remove(o)
-    m.muchacho('serio',pos=(-.20,.60,0),giro=math.pi+lp(.25,-.30,e),inclina=-.10,t=t)
+    m.muchacho('serio',pos=(-.62,.60,0),giro=math.pi+lp(.25,-.45,e),inclina=-.10,t=t)
     for i,c in enumerate(('#ffd27a','#ff8fb0')):
         P=[]
         for q in range(26):
@@ -250,7 +250,7 @@ def e_rompe(t,d):   # la mascara cae, se quiebra y se llena de oro
     pi=m.mat('duela','#5a3a34',.32,coat=.45,bump=(5,.3,'ruido'))
     for i in range(-12,13):caja('duela_',(i*.62,3,-.05),(.60,16,.10),pi,bis=.012)
     za=m.mat('zapato','#f2f4f8',.35,coat=.4);pan=m.mat('pantalon','#232a55',.8,sheen=.3)
-    for x in(-.24,.24):m.esfera('zz',lambda a,b,w,x=x:(x+a*.19,2.0+b*.31,max(0,.12+w*.13)),za);m.tubo('zp',[(x,2.08,.15),(x,2.1,1.2),(x*.9,2.1,2.4)],.16,pan)
+    for x in(-.24,.24):m.esfera('zz',lambda a,b,w,x=x:(x+a*.19,2.0+b*.31,max(0,.12+w*.13)),za);m.tubo('zp',[(x,2.08,.15),(x,2.1,2.2),(x*.9,2.1,5.4)],.16,pan)
     m.cielo([(-1,'#0a0f28'),(1,'#1a2450')],.5);m.luz('AREA',(-2.6,-2.2,3.6),(0,0,.4),170,'#8fa6ff',1.8);m.luz('AREA',(.4,5.6,3.2),(0,0,.2),420,'#ffb565',1.8);m.luz('AREA',(1.6,-2.2,1.6),(0,0,.4),lp(16,70,g),'#ffb45a',1.)
     if t>c:m.chispas('oro_',((-1.1,1.1),(-1.0,.8),(.1,2.4)),60,'#ffc04a',.009,7,9*(1-.5*k),t=t-c,vel=.55)
     cam((lp(-.9,.35,e),lp(-4.6,-3.4,k),lp(1.9,1.55,e)),(lp(.10,.02,e),.2,lp(.78,.56,e)),(0,-.3,.55),2.,45,lp(.03,-.01,k));return .5,.4
@@ -282,17 +282,20 @@ def e_rayo(t,d):   # el rayo final de siempre
     m.roca('piso',(0,1,-.42),3.2,2,'#5a2030')
     for i,(x,y,r) in enumerate([(-4.2,6,2.4),(5.2,9,3.4),(-7,14,5),(9,18,6),(-2.9,-1.6,.5),(2.7,-1.1,.36)]):m.roca('r%d'%i,(x,y,-.6),r,i+20,'#4a1626',1.25)
     m.cielo([(-1,'#1a0410'),(-.05,'#ff5a3a'),(.10,'#ff3a35'),(.35,'#a8152e'),(.7,'#3a0a24'),(1,'#12040f')],.5,sol=((.30,1,.06),'#ffd0b0',.05,9));m.luz('SUN',(-2,14,4),(0,0,1),3.5,'#ff8a60',ang=.05);m.luz('AREA',(4,-4,4.5),(-.6,0,1.6),lp(120,620,on),'#ff3a3a',1.6);m.luz('AREA',(-4,-5,3),(-.6,0,1.4),260,'#7a8cff',3);m.neblina(.006,'#ff7a70',60,.5,-.6,14);m.chispas('ch',((-4,4),(-3,6),(-.3,6)),380,'#ff9a4a',.0075,5,18,t=t,vel=1.4)
-    c=cam((lp(.70,.05,k)+tq,lp(-5.4,-7.0,S(.4,1.6,t)),lp(1.35,.85,k)+tq),(lp(-.1,.30,k),0,lp(1.75,1.62,k)),(-.5,-.3,2),2.8,42,lp(-.02,.03,k)+tq*.4);return .55,.0
+    if t<2.15:cam((lp(.70,.35,t/2.15)+tq,lp(-5.2,-6.6,S(.4,1.5,t)),lp(1.35,1.0,t/2.15)+tq),(lp(-.15,.05,S(.4,1.5,t)),0,lp(1.85,1.75,t/2.15)),(-.5,-.3,2),2.8,42,lp(-.02,.02,t/2.15)+tq*.4)
+    elif t<3.75:u=(t-2.15)/1.6;cam((lp(1.55,1.05,u)+tq,lp(-3.3,-2.75,u),lp(1.55,1.85,u)+tq),(lp(-.30,-.38,u),-.25,lp(2.12,2.16,u)),(-.35,-.4,2.1),2.2,45,lp(.05,-.02,u)+tq*.5)
+    else:u=(t-3.75)/(d-3.75);cam((lp(1.9,1.2,u)+tq,lp(-9.0,-11.0,u),lp(.55,.9,u)+tq),(lp(.75,.95,u),0,lp(2.35,2.75,u)),(-.5,-.3,2),3.2,42,lp(-.03,.02,u)+tq*.3)
+    return .55,.0
 A0=13.7083;FPS=24
-ESC=[(e_tunel,13.7083),(e_osito,16.45),(e_corazones,18.85),(lambda t,d:e_corazones(t,d,True),21.12),(e_doom,24.05),(e_familia,25.55),(e_cometas,28.25),(e_golpe,32.35),(e_solo,34.25),(e_pone,36.2),(e_sombra,38.1),(e_lagrima,39.8),(e_tuya,42.35),(e_bien,44.2),(e_puerta,48.45),(e_rompe,52.4),(e_cara,55.45),(e_abre,57.05),(e_rayo,61.0)];FINV=67.0
+ESC=[(e_tunel,13.7083),(e_osito,16.45),(e_corazones,18.85),(lambda t,d:e_corazones(t,d,True),21.12),(e_doom,24.05),(e_familia,25.55),(e_cometas,28.25),(e_golpe,32.35),(e_solo,34.25),(e_pone,36.2),(e_sombra,38.1),(e_lagrima,39.8),(e_tuya,42.35),(e_bien,44.2),(e_puerta,48.45),(e_rompe,52.4),(e_cara,55.45),(e_rayo,57.05),(e_abre,63.05)];FINV=67.0   # el rayo entra en la pausa de 57.05; la invitacion de la voz se corre 6 segundos
 def cuadro(q,f,w,n,gpu):
     s=A0+q/FPS;i=max(j for j,(_,a) in enumerate(ESC) if s>=a-1e-6);fn,a=ESC[i];b=ESC[i+1][1] if i+1<len(ESC) else FINV;m.limpia();br,ex=fn(s-a,b-a);disco();m.saca(f,w,n,gpu,brillo=br,contraste='AgX - Medium High Contrast',expo=ex)
 f,w,n=A[0],int(A[1]),int(A[2]);gpu='gpu' in A;t0=time.time();u=A[-1]
 if '-' in u and u.replace('-','').isdigit():
     a,b=map(int,u.split('-'));os.makedirs(f,exist_ok=True)
-    for q in range(a,b+1):
+    for q in range(a,b+1,int(os.environ.get('PASO','1'))):
         g=os.path.join(f,'%04d.png'%q)
         if os.path.exists(g):continue
-        cuadro(q,g,w,n,gpu);print('CUADRO',q,round(time.time()-t0,1),flush=True)
+        cuadro(q,g+'.tmp.png',w,n,gpu);os.replace(g+'.tmp.png',g);print('CUADRO',q,round(time.time()-t0,1),flush=True)
 else:
     for x in u.split(','):q=round((float(x)-A0)*FPS);cuadro(q,f.replace('%',x),w,n,gpu);print('SEG',x,round(time.time()-t0,1),flush=True)
