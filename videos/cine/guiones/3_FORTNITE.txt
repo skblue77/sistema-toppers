@@ -1,13 +1,13 @@
-Uno en ciento treinta y siete mil quinientos. Esa era tu probabilidad.
+[dramatically] Uno en ciento treinta y siete mil quinientos. Esa era tu probabilidad.
 
-El token pirata de Fortnite te daba la tienda gratis. Y abriste un cofre. Y otro. Y otro. Toda la noche.
+[excited] El token pirata de Fortnite te daba la tienda gratis. Y abriste un cofre. Y otro. [tired] Y otro. Toda la noche.
 
-El próximo sí, decías.
+[whispers] El próximo sí, decías.
 
-El cinco de diciembre lo quitaron. Y no te tocó.
+[serious] El cinco de diciembre lo quitaron. [sighs] Y no te tocó.
 
-Así te tuvo esa persona. Un buenos días. Una foto. Un te extraño… de vez en cuando. Lo justo para que abrieras otro cofre.
+[pause] [sad] Así te tuvo esa persona. Un buenos días. Una foto. Un te extraño… [softly] de vez en cuando. Lo justo para que abrieras otro cofre.
 
-No tenías mala suerte. Ahí adentro… nunca hubo nada para ti.
+[serious] No tenías mala suerte. [pause] [softly] Ahí adentro… nunca hubo nada para ti.
 
-Etiqueta al que abrió más cofres.
+[warmly] Etiqueta al que abrió más cofres.
