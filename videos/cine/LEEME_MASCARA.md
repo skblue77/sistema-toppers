@@ -4,3 +4,4 @@
 - `mascara_suena.py voz67n.wav inicio.wav musica.wav salida.wav [sin]` con GAN=1.42: sonidos y cancion. Los wav ya hechos estan en material-serie/doom3d/resto/.
 - `mascara_letras.cjs carpeta 0 1516`: letras y marca en PNG transparentes.
 - Los primeros 13.7 segundos salen tal cual de material-serie/doom3d/mudo/DOOM_INICIO_mudo.mp4 (329 cuadros, sin letras).
+- `mascara_arma.sh inicio_mudo.mp4 resto_mudo.mp4 letras con63.wav salida.mp4`: union final (329 + 1188 cuadros). Audios vigentes: con63.wav y sin63.wav en material-serie/doom3d/resto/.
