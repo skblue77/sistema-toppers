@@ -17,7 +17,7 @@ def tormenta(t,c='#243056',f=1,vel=9,cerca=-5):
 def a1(t,d):      # la camara baja del relampago a los dos
     k=S(0,1,t/d);tormenta(t);te=.03*math.sin(t*31)*(1-k);sube=.10*P(t,0,.35)
     p.thor(pos=(-.62,1.0,.42),giro=.50,inclina=.20-.04*k,mira=(.5,-.7),t=t,brazos={-1:[(-.44,0,1.62),(-.82+te,-.05,2.05),(-.92+te,-.10,2.65+sube)],1:[(.44,0,1.58),(.68,-.14,1.28),(.60,-.34,1.02)]})
-    m.roca('alto',(-.62,1.1,-.02),1.35,5,'#2f3650',.9);h=(-.62-.92*math.cos(.50)+.1*math.sin(.50)+te,1.0-.92*math.sin(.50)-.1,3.12+sube);p.martillo((h[0],h[1],h[2]+.36),(0,.10,.55),1.0,brilla=9)
+    m.roca('alto',(-.62,1.1,.105),1.35,5,'#2f3650',.9);h=(-.62-.92*math.cos(.50)+.1*math.sin(.50)+te,1.0-.92*math.sin(.50)-.1,3.12+sube);p.martillo((h[0],h[1],h[2]+.36),(0,.10,.55),1.0,brilla=9)
     fl=max(math.exp(-t*2.2),.85*math.exp(-abs(t-1.15)*7) if t>1.1 else 0);se=int(t*12);p.relampago((-.2,2.2,9),(h[0],h[1],h[2]+1.2),3+se,hijos=7,r=.022+.034*fl,emi=12+26*fl)
     if t<.5 or 1.1<t<1.6:p.relampago((2.6,9,11),(3.0,9,1),8+se//3,hijos=5,r=.04,des=.6)
     p.doom(pos=(.74,-1.15,-.62-.03*math.sin(t*3)),giro=-.80,inclina=-.26,ladea=.14+.02*math.sin(t*2),rodillas=True,mira=(-.5,.7),t=t,cierra=PARP(t,1.0),brazos={-1:[(-.44,0,1.58),(-.74,-.30,1.42),(-.66,-.62,1.60+.06*math.sin(t*2.4))],1:[(.44,0,1.58),(.76,.14,1.20),(.84,.10,.74)]})
