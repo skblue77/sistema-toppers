@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><style>@font-face{font-family:Montserrat;font-weight:800;src:url(fuentes/montserrat-latin-800-normal.woff2)}@font-face{font-family:Montserrat;font-weight:900;src:url(fuentes/montserrat-latin-900-normal.woff2)}</style>
-<script src="motor2d.js"></script><script src="gente.js"></script><script src="historia.js"></script><script>
+<script src="motor2d.js"></script><script src="gente.js"></script><script src="historia.js"></script><script src="cofres.js"></script><script>
 const Q=document.createElement('canvas');Q.width=W;Q.height=H;const K=Q.getContext('2d');
 async function listo(){await Promise.all(['800 40px Montserrat','900 40px Montserrat'].map(f=>document.fonts.load(f,'AÑ¿')))}
 function pinta(fn,t,d,sub,n,o={}){TT=t;c=K;K.setTransform(1,0,0,1,0,0);K.globalAlpha=1;K.globalCompositeOperation='source-over';K.clearRect(0,0,W,H);const a=fn(t,d);acabado(K,n,a);if(sub)letras(K,sub);marca(K);return Q.toDataURL('image/jpeg',.95)}
