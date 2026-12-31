@@ -8,6 +8,6 @@
 - Cada cuadro pesa unos 0.55 MB: hacen falta unos 5.5 GB libres.
 - Sonido: `ESC50=carpeta/audio/ python3 largo_suena.py voz.wav salida.wav` (solo clips CC0). `largo_letras.py` hace los subtítulos con los tiempos de la voz.
 - Miniaturas: `node mini_largo.cjs carpeta 0,1` (este video) y `2,3` (muestras de «7 hábitos»).
-- Unir: ffmpeg con los cuadros a 30, libx264 crf 19, bt709, aac 256k.
+- Unir: ffmpeg con los cuadros a 30, libx264 crf 21 con tope de 9M (300 MB), bt709, aac 256k; copia ligera a 720p, crf 25 (31 MB).
 
 Para un video largo nuevo: copiar `LIN`, las escenas y los subtítulos; el motor y las transiciones sirven igual.
