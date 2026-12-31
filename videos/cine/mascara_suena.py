@@ -52,6 +52,6 @@ from scipy.ndimage import maximum_filter1d,uniform_filter1d
 e=np.sqrt(media((voz**2).mean(1),.05));h=np.clip(e/.03,0,1);q=uniform_filter1d(maximum_filter1d(h[::441],31),21);h=np.interp(np.arange(N),np.arange(len(q))*441,q)
 CUR=[(0,-90),(48.2,-60),(49.6,-11),(55.4,-9),(57.0,-5),(60.6,-4),(61.0,0),(62.3,-1),(63.15,-60)]
 if os.environ.get('CUR'):CUR=eval(os.environ['CUR'])   # otra cancion: curva propia de volumen (segundo, dB)
-mus*=db(np.interp(t,*zip(*CUR)))[:,None]*db(-3.5*h)[:,None];fx*=db(-4.0*h)[:,None]
+mus*=db(np.interp(t,*zip(*CUR)))[:,None]*db(-float(os.environ.get('DUCK',3.5))*h)[:,None];fx*=db(-4.0*h-float(os.environ.get('FXG',0)))[:,None]
 hu=(.5*h)[:,None];mus-=filt(mus,900,5500)*hu;fx-=filt(fx,900,5500)*hu*.6
 y=voz+fx+(0 if len(AR)>5 else mus);y*=float(os.environ.get('GAN','1'));k=n_(.3);y[-k:]*=np.linspace(1,0,k)[:,None];sf.write(AR[4],limitar(y),SR,subtype='PCM_24');print(len(M.log),'sonidos con nombre');[print(f'{a:6.2f} {n}') for a,n,_ in sorted(M.log)]
