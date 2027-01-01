@@ -9,7 +9,7 @@ def rec(x,u=-45,m=.06):
 def activo(x):
     n=2400;e=np.array([(x[i:i+n]**2).mean() for i in range(0,len(x)-n,n)]);e=e[e>e.max()*.003];return 10*np.log10(e.mean())
 def tercio(x,f):p,q=welch(x,SR,nperseg=8192);q=10*np.log10(q+1e-16);return np.array([np.mean(q[(p>=v/2**.25)&(p<=v*2**.25)]) for v in f])
-P=[rec(lee(f'{D}/p2/{i:02d}_{U.get("toma",{}).get(str(i),1)}.wav',f'rubberband=tempo={te}:formant=preserved' if te!=1 else 'anull')) for i in range(len(U['g']))]
+P=[rec(lee(f'{D}/p2/{i:02d}_{U.get("toma",{}).get(str(i),1)}.wav',f'rubberband=tempo={te}:formant=preserved' if te!=1 else 'anull'),m=U.get('m0',.06) if i==0 else .06) for i in range(len(U['g']))]
 f=np.array([80,110,160,220,320,450,640,900,1250,1800,2500,3500,5000,7000,9500,11000]);d=tercio(rec(lee(sys.argv[2])),f)-tercio(np.concatenate(P),f);d-=np.mean(d[2:10]);d=np.clip(d,-6,7)
 h=firwin2(4097,np.r_[0,f/(SR/2),.55,1],10**(np.r_[d[0],d,d[-1]*0,0]/20));P=[fftconvolve(x,h,'same') for x in P];M=np.mean([activo(x) for x in P]);P=[x*10**((-20-(.6*activo(x)+.4*M))/20) for x in P]
 A=[];T=[];t=0
