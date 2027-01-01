@@ -94,11 +94,12 @@ def muchacho(gesto='serio',disfraz=None,mira=(0,0),brazos=None,pos=(0,0,0),giro=
     for e in(-1,1):
         x=e*.235;z=2.56;y=frente(x,z)
         bola(n+'_ojo',(x,y+.012,z),(.158,.062,.168),bl,K,nu=40,nv=28)
-        px=x+mira[0]*.055-e*.012;pz=z+mira[1]*.06;bola(n+'_iris',(px,y-.044,pz),(.094,.022,.104),mat('iris','#1b0f22',.08,coat=1),K)
-        bola(n+'_bri',(px-.034,y-.069,pz+.040),(.028,.01,.030),mat('brillo','#ffffff',.2,emi=1.6),K,nu=16,nv=10);bola(n+'_bri2',(px+.034,y-.066,pz-.040),(.013,.008,.014),mat('brillo','#ffffff',.2,emi=1.6),K,nu=12,nv=8)
+        cr=S(.45,.95,g['pa']);hu=.026*cr   # ojo cerrado: el iris se mete detras del parpado y la pestana baja
+        px=x+mira[0]*.055-e*.012;pz=z+mira[1]*.06;bola(n+'_iris',(px,y-.044+hu,pz),(.094,.022,.104),mat('iris','#1b0f22',.08,coat=1),K)
+        bola(n+'_bri',(px-.034,y-.069+hu*1.5,pz+.040),(.028,.01,.030),mat('brillo','#ffffff',.2,emi=1.6),K,nu=16,nv=10);bola(n+'_bri2',(px+.034,y-.066+hu*1.5,pz-.040),(.013,.008,.014),mat('brillo','#ffffff',.2,emi=1.6),K,nu=12,nv=8)
         if g['pa']>0:   # parpado de arriba
             esfera(n+'_par',lambda a,b,c,x=x,y=y,z=z:(x+a*.166,y+.012+b*.074,z+c*.176),piel,K,40,28,quita=lambda a,b,c,z=z:c<z+.168*(1-2*g['pa'])+.0)
-        tubo(n+'_pest',[(x-.150,y+.0,z+.075),(x-.08,y-.052,z+.150),(x+.08,y-.052,z+.150),(x+.150,y+.0,z+.075)],.014,osc,K)
+        tubo(n+'_pest',[(x-.150,y+.0,z+.075-.085*cr),(x-.08,y-.052-.014*cr,z+.150-.235*cr),(x+.08,y-.052-.014*cr,z+.150-.235*cr),(x+.150,y+.0,z+.075-.085*cr)],.014,osc,K)
         ce=g['ce'];a=(x-.13,z+.27+(-e*ce*-.13 if 0 else 0));P=[]
         for q in(-1,0,1):
             xx=x+q*.135;zz=z+.255+(-q*e)*ce*.13+(.018 if q==0 else 0);P.append((xx,frente(xx,zz)-.022,zz))
