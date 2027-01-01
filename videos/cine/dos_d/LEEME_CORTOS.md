@@ -10,10 +10,11 @@
 - `v2d.sh tema cols "t1,t2" salida.jpg [ancho]`: hoja con los segundos que se pidan, para revisar una escena sin filmarla.
 - `filma2d.sh tema`: filma todo en /tmp/f2_TEMA (4 procesos, unos 5 minutos). Salta los cuadros que ya existen: para corregir una escena, borrar solo sus cuadros y volver a llamarlo.
 - `hoja.sh tema desde hasta salida.jpg`: hoja de movimiento con los cuadros ya filmados.
+- `hojas.sh tema total`: las mismas hojas del video entero, en /tmp/h_TEMA_1.jpg y _2.jpg (usa hoja.sh en /tmp).
 - `arma2d.sh tema carpeta salida.mp4`: une cuadros y sonido y revisa negros, congelados y volumen (las rutas del sonido están arriba del archivo).
 - `oye_mp4.py video.mp4`: pasa el sonido final a texto para comparar con el guion.
 - `entrega.sh video.mp4`: copia a la carpeta de entrega y comprueba que quedó igual.
-- `cola.sh`: filma en orden los temas escritos en /tmp/cola.txt (uno por línea; `fin` la termina). Unir un tema SOLO cuando `/tmp/f2_TEMA.out` ya muestra la cuenta final de cuadros; si se une antes, el video sale con huecos.
+- `cola.sh`: filma en orden los temas escritos en /tmp/cola.txt (uno por línea; `fin` la termina). Unir un tema SOLO cuando `/tmp/f2_TEMA.out` ya muestra la cuenta final de cuadros; si se une antes, el video sale con huecos. Nunca dos `arma2d.sh` del mismo archivo a la vez: queda dañado. Comprobar siempre con `ffmpeg -v error -i video.mp4 -f null -` (no debe decir nada).
 - `junta.py` y `voznueva.sh`: para alargar un short (ver abajo).
 
 ## Alargar un short que ya existe (1 ene: pipo los quiere de más de un minuto)
