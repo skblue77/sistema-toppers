@@ -2,7 +2,7 @@
 - `corto2d.html?t=TEMA` carga motor2d, gente, transiciones, largo_a, hab_a, corto2d, carguito, familia y estadio, y despues `TEMA2d.js` con `tiempos/TEMA.json` (voz, letras y escenas; sale de corto_ritmo.py).
 - Temas: telefono, cargo, silla, efimera, sembro, mensaje y quedo (este ultimo solo desde 22.28 s: antes va el clip ORIGINAL pegado).
 - Cada `TEMA2d.js` define funciones de escena `(t,d)` que devuelven `{brillo,vin,tono}` y `ESCENAS(j)` con `[funcion, segundo, transicion, color]`.
-- Filmar: `node filma_corto.cjs TEMA carpeta desde hasta` (salta los cuadros que ya existen) o `=1.2,3.4` para segundos sueltos. Con 4 procesos tarda de 4 a 7 minutos por short.
+- Filmar: `node filma_corto.cjs TEMA carpeta desde hasta` (salta los cuadros que ya existen) o `=1.2,3.4` para segundos sueltos. Con 4 procesos tarda de 4 a 7 minutos por short (unos 10 los de más de un minuto).
 - Unir: `ffmpeg -framerate 30 -i carpeta/%04d.jpg -i mezcla.wav ...` (libx264, crf 18, bt709, aac 256k).
 - Cuidar: letras en y=1420 (lo importante entre 350 y 1350), marca en y=286; nombres `const` de arriba no se repiten entre archivos (si chocan, el archivo entero no carga); `encima` lleva numeros de brazo (0 o 1); cuerpos sin piernas solo si algo tapa el borde de abajo.
 
@@ -13,5 +13,22 @@
 - `arma2d.sh tema carpeta salida.mp4`: une cuadros y sonido y revisa negros, congelados y volumen (las rutas del sonido están arriba del archivo).
 - `oye_mp4.py video.mp4`: pasa el sonido final a texto para comparar con el guion.
 - `entrega.sh video.mp4`: copia a la carpeta de entrega y comprueba que quedó igual.
+- `cola.sh`: filma en orden los temas escritos en /tmp/cola.txt (uno por línea; `fin` la termina). Unir un tema SOLO cuando `/tmp/f2_TEMA.out` ya muestra la cuenta final de cuadros; si se une antes, el video sale con huecos.
+- `junta.py` y `voznueva.sh`: para alargar un short (ver abajo).
+
+## Alargar un short que ya existe (1 ene: pipo los quiere de más de un minuto)
+Con historia nueva, nunca estirando lo que ya hay. La versión larga termina en `_1MIN` y la corta se guarda.
+1. Grabar solo las frases nuevas con la misma voz. `junta.py vieja nueva destino "0,1,n0,n1,2" "pausas"` mezcla pedazos viejos y nuevos en orden.
+2. Escribir `frases.txt` con bloques `@escena` nuevos y correr `voznueva.sh carpeta tema voz_vieja`: une la voz y deja los tiempos en `tiempos/TEMA.json`.
+3. Dibujar una función por escena nueva y poner `ESCENAS` por NOMBRE (`Object.fromEntries(j.nom.map(...))`), no por número.
+4. Sonidos: en `../TEMA_suena.py`, lo nuevo va dentro de `if 'escena' in E`, así la versión corta sigue saliendo igual. La música entra cuando ya se le habla a la persona. Correr con `ESC50=carpeta_de_ESC-50/audio/`. Volumen final: cerca de -14 LUFS.
+5. Revisar con `v2d.sh`, filmar con la cola, hoja de movimiento, unir, oír y entregar.
+
+## Trucos que costaron tiempo
+- `CEJ=-1;` al inicio de cada TEMA2d.js: cejas negativas son tristes y positivas enojadas. Sin esa línea las caras tristes parecen enojadas.
+- Para desvanecer a un personaje, pasar `a` en la luz (`quien(...,{...LUZ,a:1-o})`); `c.globalAlpha` no le hace nada.
+- Dentro de `ESCENAS(j)` usar `j`, porque `J` todavía no existe.
+- Un personaje cortado en la cintura necesita algo delante (baranda, mesa, loma).
+- En los sonidos, `aire(t,d,...,pico)`: `t` es el segundo del golpe más fuerte, no el inicio.
 
 Revisar siempre: que ninguna mano o brazo salga suelto sin ser de nadie, que nada tape una cara y que el subtítulo no tape lo importante.

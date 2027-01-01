@@ -25,13 +25,29 @@ for i in range(3):tic(a+.20+.6*i,-17,.5)
 a,b=e_['afuera'],e_['cuadras'];amb('crickets',a,b,-25,2200,7000,nombre='la calle de el',fa=.15,fb=.2);amb('wind',a,b,-29,120,1400,1,fa=.3,fb=.3);pasos((a+.10,a+.48),-19,110,12,'llega',.3);golpe(e_['maleta']+.10,-13,-13,'la maleta en el piso',95);madera(e_['maleta']+.11,-19,.6,3)
 a=e_['puerta'];tela(a+.35,-19,13,'levanta la mano');A(sub(.26,78,46,.02,.10,1.4,.3),a+.85,-14,small=-18,name='no toca');A(sub(.26,62,42,.02,.10,1.4,.3),a+1.09,-17,small=-18)
 # diez cuadras
-a,b=e_['cuadras'],e_['creyo'];aire(a-.15,1.3,-15,180,2200,0,14,'desde arriba',.7);amb('wind',a,b,-28,120,1400,fa=.3,fb=.3)
+a,b=e_['cuadras'],e_.get('manda',e_['creyo']);aire(a-.15,1.3,-15,180,2200,0,14,'desde arriba',.7);amb('wind',a,b,-28,120,1400,fa=.3,fb=.3)
 for i in range(4):A(modal(np.array([587,1175])*(1 if i%2==0 else 1.335),[.35,.15],[1,.3],.9,.1,i),a+.25+i*.95,-19,-.4*(-1)**i,small=-7,name='dos luces que no se ven' if i==0 else '')
 for i in range(22):tic(a+.62+i*.105,-27,1.2)
+# lo que paso con el mensaje (version de mas de un minuto)
+if 'manda' in e_:
+    a,b=e_['manda'],e_['apaga'];amb('crickets',a,b,-26,2200,7000,1,'ella le escribe',.15,.15);teclas(a+.06,4,.11,-16,'escribe');pop(a+.55,-12,1.05,'ya estoy afuera');aire(a+.92,1.1,-15,500,4200,.5,50,'sale volando',.7)
+    a,b=e_['apaga'],e_['otro'];fondo(a,b,-25,120,700,[(a,0),(a+.2,1),(b-.1,1),(b,0)],51,'el, en la terminal')
+    for i,(z,f) in enumerate(((.12,740),(.30,587),(.55,740),(.73,587))):A(modal(np.array([f,f*2.01]),[.09,.04],[1,.3],.3,.2,i),a+z,-17,small=-9,name='uno por ciento' if i==0 else '')
+    luz_no(a+.92,.26,-12,'se apaga');aire(a+1.16,.5,-16,500,4200,-.5,52,'llega el mensaje',.7);golpe(a+1.66,-12,-14,'choca con el vidrio',130);A(modal(np.array([1480,2350,3900]),[.12,.07,.04],[1,.5,.3],.4,.3,53),a+1.66,-16,small=-9);pop(a+1.90,-18,.8,'en espera')
+    for i in range(3):tic(a+2.05+.30*i,-19,.5)
+    a,b=e_['otro'],e_['guarda'];amb('chirping_birds',a,b,-29,1500,8000,nombre='al otro dia',fa=.1,fb=.2);fondo(a,b,-27,160,900,[(a,0),(a+.15,1),(b-.15,1),(b,0)],54,'la tienda');golpe(a+.05,-16,-15,'deja el viejo en el mostrador',110);tela(a+1.0,-18,55);brillo(a+1.18,-12,880,56)
+    a,b=e_['guarda'],e_['creyo'];d=b-a;tela(a+.35,-19,57,'lo deja caer');tic(a+d*.50,-13,.6);A(norm(filt(R(58).standard_normal(n_(.48)),120,1600)*env(.48,[(0,.3),(.10,.8),(.40,1),(.48,0)])),a+d*.97-.52,-13,0,small=-12,name='se cierra el cajon');madera(a+d*.97-.02,-9,.62,59,'');golpe(a+d*.97,-12,-11,'',70)
 # cada uno en su mitad
 amb('crickets',e_['creyo'],e_['elcreyo'],-28,2200,7000,1,fa=.1,fb=.1);tela(e_['creyo']+.7,-18,15,'se da la vuelta');a,b=e_['elcreyo'],e_['ninguno'];aire(a-.08,.4,-18,300,2400,.3,16,'',.6);tela(a+.7,-18,17,'el tambien')
 for i in range(4):tic(a+.15+.5*i,-19,.5)
 a=e_['ninguno'];pop(a+.12,-15,1.,'por que');pop(a+.20,-17,1.15);luz_no(a+.88,.35,-18,'y lo borran')
+# y lo que paso despues
+if 'calla' in e_:
+    a,b=e_['calla'],e_['calle'];fondo(a,b,-25,150,900,[(a,0),(a+.15,1),(b-.15,1),(b,0)],60,'un cafe con su amigo');pop(a+.06,-13,.95,'y ella');A(modal(np.array([2100,3350,5200]),[.06,.04,.02],[1,.5,.3],.25,.4,61),a+.30,-21,-.3,small=-12,name='la taza');tela(a+.62,-18,62,'voltea a otro lado');aire(a+1.15,.35,-19,300,2200,.2,63,'se borra',.3)
+    a,b=e_['calle'],e_['cuentan'];amb('rain',a,b,-20,250,7500,nombre='la lluvia',fa=.25,fb=.3)
+    for i in range(16):gota(a+.1+i*(b-a)/17+.03*(i%3),-22-(i%4),1.1+.2*(i%3))
+    pasos((a+.12,a+.44),-19,110,66,'llega',.3);pasos((a+1.05,a+1.40,a+1.75,a+2.1),-18,110,67,'y da la vuelta',-.3)
+    a,b=e_['cuentan'],e_['seis'];tq=W_('me',-1);amb('crickets',a,b,-29,2200,7000,1,'dos ventanas',.2,.2);fondo(a,b,-27,180,800,[(a,0),(a+.2,1),(b-.2,1),(b,0)],68,'platican');aire(a+.98,.5,-17,300,2600,.3,69,'de una ventana a la otra',.5);aire(tq-.42,.62,-17,200,2400,0,70,'las dos juntas',.5);pop(tq-.01,-12,1.0,'me dejo esperando');pop(tq+.03,-13,1.2)
 # seis años
 a,b=e_['seis'],e_['tuyo']
 for i in range(6):piedra(a+.10+i*.235,-10-.4*(i%2),1+.04*i,20+i,'seis años' if i==0 else '')

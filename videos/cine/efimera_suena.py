@@ -23,15 +23,29 @@ a,b=e_['arena'],e_['sale'];fondo(a,b+.5,-16,50,420,[(a,0),(a+.15,1),(b+.3,1),(b+
 b=e_['real'];amb('crickets',e_['sale'],b,-26,2200,7000,1,'de noche',.2,1.2)
 for k,n,nm in((5,'sale','cinco'),(4,'miles','cuatro'),(3,'tres','tres'),(2,'dos','dos'),(1,'uno','uno')):cuenta(e_[n]+.02,k,nm)
 i=0;t=e_['sale']+.5
-while t<e_['uno']+2.2:tic(t,-25-(i%2)*2,.9);t+=.5;i+=1
+while t<e_['uno']+2.2:
+    if not('tarde' in e_ and e_['tarde']<t<e_['tres']):tic(t,-25-(i%2)*2,.9)
+    t+=.5;i+=1
 t=e_['sale']+.62;agua(t-.05,.9,-9,300,3200,2,'sale del agua');agua(t+.55,.7,-17,500,4000,5)
 aleteo(t+.3,e_['miles'],-20,[(t+.3,0),(t+.9,1),(e_['miles'],.8)],s=2,nombre='estrena las alas')
-a,b=e_['miles'],e_['tres'];[aleteo(a,b+.3,-19-i,[(a,.3),(a+.5,1),(b-.1,.9),(b+.3,0)],f,7+i,lo,hi,'miles de alas' if i==0 else '') for i,(f,lo,hi) in enumerate(((19,240,1500),(24,500,3000),(31,900,5000)))]
+a,b=e_['miles'],e_.get('hora',e_['tres']);[aleteo(a,b+.3,-19-i,[(a,.3),(a+.5,1),(b-.1,.9),(b+.3,0)],f,7+i,lo,hi,'miles de alas' if i==0 else '') for i,(f,lo,hi) in enumerate(((19,240,1500),(24,500,3000),(31,900,5000)))]
 a,b=e_['tres'],e_['dos'];aleteo(a,b,-27,[(a,.6),(a+.6,1),(b,1)],s=11);gota(a+1.3,-20,.8,'nadie habla');gota(a+2.9,-21,.9);pop(b-.9,-17,1.2,'se miran')
 a,b=e_['dos'],e_['uno'];aire(a+.1,1.5,-15,300,2600,.2,4,'suben juntos',.5);brillo(a+.25,-17,659,6);aleteo(a,b,-21,[(a,.5),(a+.5,1),(b-.1,.8),(b,0)],s=12)
 a=e_['uno']
 for i in range(11):gota(a+.62+.145*i,-19-.3*(i%4),.85+.07*(i%5),'los huevos en el agua' if i==0 else '')
 luz_no(W_('acabo',0)-.1,1.3,-15,'se acabo')
+# todos a la misma hora, el que llega tarde y lo que no te dio tiempo (version de mas de un minuto)
+if 'hora' in e_:
+    a,b=e_['hora'],e_['tarde'];[tic(a+.155*i,-13+i,1.1) for i in range(4)];A(modal(np.array([392,784,1176,1570]),[.7,.5,.3,.2],[1,.6,.35,.2],.5,.3,3),a+.62,-13,small=-6,name='dan las cinco')
+    agua(a+.58,.9,-10,300,3200,21,'salen todos juntos');agua(a+.68,.7,-14,400,3600,22);agua(a+.80,.7,-16,500,4000,23)
+    for i,(f,lo,hi) in enumerate(((19,240,1500),(24,500,3000),(31,900,5000))):aleteo(a+.7,b+.1,-18-i,[(a+.7,0),(a+1.3,1),(b-.2,.9),(b+.1,0)],f,24+i,lo,hi,'miles de alas' if i==0 else '')
+    a,b=e_['tarde'],e_['tres'];Tn=next(x for x,y in J['pal'] if y=='no' and x>=a+.5);amb('chirping_birds',a,b,-26,1500,8000,2,nombre='ya amanecio',fa=.3,fb=.2);agua(a+.50,.8,-13,300,3000,27,'sale uno solo');aleteo(a+.9,b,-23,[(a+.9,0),(a+1.4,1),(Tn,.6),(b,0)],s=28);pop(a+1.55,-13,.95,'hola');gota(Tn+.35,-15,.7,'nadie');gota(Tn+1.05,-18,.62)
+    a,b=e_['selfie'],e_['pensar'];[A(norm(np.sin(TAU*(1180 if i<2 else 1480)*tt(.10))*env(.10,[(0,0),(.004,1),(.07,.8),(.10,0)])),a+.02+.62*i,-15,small=-12,name='la cuenta de la foto' if i==0 else '') for i in range(3)];r_=R(29)
+    for i in range(18):A(modal(np.array([1318,1568,1760,2093,2637])[[r_.integers(0,5)]],[.09],[1],.35,.2,i),a+1.45+.7*i/18,-24-r_.uniform(0,4),r_.uniform(-.5,.5),small=-8,name='se vuelven luz' if i==0 else '')
+    aire(a+1.45,.8,-20,500,3200,.2,30,'',.5);aleteo(a,a+1.6,-26,[(a,.5),(a+.3,1),(a+1.4,.8),(a+1.6,0)],s=31)
+    a,b=e_['pensar'],e_['ganas'];pop(a+.10,-14,.8,'una duda');pop(a+.78,-15,1.0,'otra duda');golpe(a+1.28,-13,-13,'las revienta',170);pop(a+1.31,-11,1.6);pop(a+1.37,-13,1.9);aire(a+1.42,.8,-13,350,3000,.3,32,'y se lanza',.45);aleteo(a+1.3,b,-20,[(a+1.3,0),(a+1.6,1),(b,.5)],s=33)
+    a,b=e_['ganas'],e_['real'];brillo(a+.35,-15,659,34,'frente a la luna');aleteo(a,b,-23,[(a,.5),(a+.5,1),(b-.2,.8),(b,0)],s=35)
+    for i,q in enumerate((67,71,74,79,83)):A(modal(np.array([1,2.0])*440*2**((q-69)/12),[.30,.12],[1,.25],.6,.3,i),a+.55+.26*i,-19-.4*i,.25*(-1)**i,small=-8)
 # es real
 a,b=e_['real'],e_['alcanza'];amb('chirping_birds',a,b+.1,-22,1500,8000,nombre='amanece en el rio',fa=.3,fb=.2);aleteo(a+.2,b,-29,[(a+.2,0),(a+.8,1),(b,0)],s=14)
 a,b=e_['alcanza'],e_['tu'];fondo(a,b,-20,50,420,[(a,0),(a+.15,1),(b-.1,1),(b,0)],5,'otra vez abajo');burbujas(a+.3,7,2.4,-21,8)

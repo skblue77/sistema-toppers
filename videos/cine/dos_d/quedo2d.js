@@ -1,4 +1,5 @@
 // «El que se quedo» en 2D: nuestra mitad (desde 22.28 s). Los primeros 22.28 s son el clip ORIGINAL pegado: aqui no se dibuja nada de eso.
+CEJ=-1;
 TIPOS.eva={...TIPOS.mama,pelo:'#2f2440',pelo2:'#1c1428',pelo3:'#6a5688',iris:'#4a3a5a',piel:'#f2c09a',som:'#d0906a',ropa:'#3fa08c',ropa2:'#2a7464',pant:'#4a3a58',camisa:'#fff6e6'};PELO.eva=PELO.mama;
 const nada=()=>{CAM={x:540,y:960,z:1,r:0};LL(0,0,0,1920,[[0,'#08080f'],[1,'#08080f']],-900,-900,3000,3800);return{brillo:0,vin:0}};
 const LW=(o={})=>LT({amb:'#ffe8d4',luces:[[260,600,900,'255,210,140',.24]],bordes:[[-9,4,'#ffe6b0',.95,5],[7,-3,'#a890e0',.5,4]],...o});

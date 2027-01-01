@@ -37,9 +37,18 @@ a,b=e_['espacio'],e_['mira'];amb('chirping_birds',a,b,-23,1500,8000,nombre='el c
 # el globo y el corazon
 a,b=e_['mira'],e_['corazon'];amb('wind',a,b,-23,120,1600,nombre='alla arriba',fa=.15,fb=.1);quemador(a+.35,.8,-14,11,'la llama');madera(a+1.5,-21,.6,5,'cruje la canasta');quemador(a+2.35,.45,-18,12)
 a,b=e_['corazon'],e_['punta'];aire(a,1.0,-12,180,2400,0,13,'sube y se ve',.75);golpe(J['cor']+.02,-10,-8,'un corazon',60);brillo(J['cor']+.02,-12,659,3);amb('wind',a,b,-25,120,1400,1,fa=.2,fb=.2)
-a,b=e_['punta'],e_['asiento'];amb('wind',a,b,-27,120,1400,fa=.2,fb=.3);n=13
+a,b=e_['punta'],e_.get('arriba',e_['asiento']);amb('wind',a,b,-27,120,1400,fa=.2,fb=.3);n=13
 for i in range(n):A(modal(np.array([784,1568])*2**(i*1.0/12),[.14,.06],[1,.3],.4,.2,i),a+.42+i*((b-a)*.75-.35)/n,-20,.2*(-1)**i,small=-10,name='el camino a la casa de ella' if i==0 else '')
 luz_si(a+(b-a)*.78,-15,1.1,'su casa')
+# el ya lo habia visto, no lo presumio, y las flores (version de mas de un minuto)
+if 'arriba' in e_:
+    Wd=lambda w,a:next(x for x,y in J['pal'] if y.startswith(w) and x>=e_[a]-.1)
+    a,b=e_['arriba'],e_['presumio'];motor(a-.1,b+.1,-15,46,[(a-.1,.15),(a+.7,1),(b-.5,.9),(b+.1,.1)],21,'su avioneta');amb('wind',a,b,-25,160,2200,2,nombre='viento alto',fa=.1,fb=.15);aire(a-.1,1.0,-16,220,2000,-.4,22,'pasa volando',.5);brillo(Wd('desde','arriba')+.02,-15,659,23,'lo ve desde arriba')
+    a,b=e_['presumio'],e_['flores'];amb('chirping_birds',a,b,-24,1500,8000,2,nombre='de vuelta en tierra',fa=.15,fb=.15);tela(a+.40,-17,24,'dedo en la boca');aire(a+.62,.55,-21,2200,6500,.1,25,'shh',.3);bee(a+1.30,-21,1.,2)
+    a,b=e_['flores'],e_['asiento'];m_=Wd('salen','flores')-.08;amb('wind',a,a+1.5,-25,160,1800,3,nombre='se va el invierno',fa=.1,fb=.8);amb('chirping_birds',a+.5,b,-22,1500,8000,nombre='primavera',fa=.8,fb=.2);r_=R(26)
+    for i in range(30):z=(i/30)**.85*1.25;pop(a+.22+z,-19-r_.uniform(0,5),1.0+.9*r_.random(),'salen las flores' if i==0 else '')
+    aire(m_-.25,1.1,-13,240,2800,0,27,'desde arriba otra vez',.6)
+    for i,q in enumerate((60,64,67,72,76)):A(modal(np.array([1,2.0])*440*2**((q-69+12)/12),[.30,.12],[1,.25],.6,.3,i),m_+.12+.20*i,-17-.5*i,.25*(-1)**i,small=-8,name='el corazon amarillo' if i==0 else '')
 a,b=e_['asiento'],e_['asi'];amb('chirping_birds',a,b,-23,1500,8000,nombre='se sienta a pensar',fa=.3,fb=.3);madera(a+.15,-17,.65,9,'el asiento');hojas(a,b,1.0,-27,s=8)
 # a ti
 a,b=e_['asi'],e_['desde'];amb('crickets',a,b,-28,2200,7000,1,nombre='tu cuarto, de noche',fa=.3,fb=.2);tela(a+.55,-13,11,'te tapa',.7);tela(a+1.15,-17,12,'',.5);tic(a+2.95,-11,.7);luz_no(a+2.98,.5,-20,'apaga la luz')
