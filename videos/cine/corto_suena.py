@@ -24,3 +24,11 @@ def cierra(mus=None,curva=(),pegue=2.2,duck=4.,gan=1.,fxg=0.):
     y=(voz+fx+mus)*gan;k=n_(.35);y[-k:]*=np.linspace(1,0,k)[:,None];sf.write(AR[3],limitar(y),SR,subtype='PCM_24')
     r=lambda z,a,b:round(20*np.log10(np.sqrt((z[n_(a):n_(b)]**2).mean())+1e-9),1);print(len(M.log),'sonidos con nombre; voz',round(20*np.log10(vr),1));[print(f'{a:6.2f} {n}') for a,n,_ in sorted(M.log)]
     for s in range(0,int(FIN_)-1,4):print(s,'voz',r(voz,s,s+4),'fx',r(fx,s,s+4),'mus',r(mus,s,s+4))
+def musica(M0,L2,AC,ME,nb,T=None):   # musica propia: piano suave desde M0 y, en L2, entran las cuerdas. AC=[(bajo,(notas))], ME=[(nota,nota)], uno por compas; nb compases caben antes de L2
+    b=(L2-M0)/nb;P,S_,F_=[],[],[]
+    for i,(ba,ac) in enumerate(AC):
+        t=M0+i*b
+        if t>FIN_-.3:break
+        f=i>=nb;v=46+8*f;P+=[(t,ba,b*.98,v),(t,ba+12,b*.98,v-10)]+[(t+b/8*(j+1)+.008*((j*3)%4),ac[(0,1,2,3,2,1,2)[j]],b*.42,v-12-3*(j%2)) for j in range(7)];P+=[(t+.01,ME[i][0],b*.55,v+14),(t+b*.625,ME[i][1],b*.4,v+6)]
+        S_+=[(t,n,b*1.04,44+14*f) for n in(ba+12,)+ac[1:]] if f else [];F_+=[(t,n,b*1.05,40) for n in ac[:3]]
+    T=FIN_+.5;return voz_nota(P,0,T,0,hi=7500)+voz_nota(F_,89,T,-17,hi=2600,lo=150)+(voz_nota(S_,48,T,-10,hi=5200,lo=120) if S_ else 0)
