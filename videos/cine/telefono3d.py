@@ -1,7 +1,7 @@
 """«El telefono que no deja de buscar» (short de 50 s, 3D). Carguito es un personaje nuestro: un telefono con cara.
 blender -b --python telefono3d.py -- salida ancho muestras [gpu] segundos|a-b"""
 import sys,os,time,math,random;AQ=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,AQ)
-_s=open(os.path.join(AQ,'pueblo3d.py'),encoding='utf-8').read();exec(_s[_s.index('import sys,os'):_s.index('# ---------- el pueblo')]);_i=_s.index('def noche2');exec(_s[_i:_s.index('# ---------- escenas')])
+_q=open(os.path.join(AQ,'pueblo3d.py'),encoding='utf-8').read();exec(_q[_q.index('import sys,os'):_q.index('# ---------- el pueblo')]);exec(_q[_q.index('def noche2'):_q.index('# ---------- escenas')])
 VE,AM,RO='#3dff9a','#ffc23a','#ff4438'
 def tono(b):return VE if b>50 else AM if b>21 else RO
 def placa(n,w,h,d,r,ma,padre=None,p_=(0,0,0),rot=None,bis=.02,q=8):   # losa de esquinas redondas, de pie mirando a -y
@@ -13,7 +13,7 @@ def placa(n,w,h,d,r,ma,padre=None,p_=(0,0,0),rot=None,bis=.02,q=8):   # losa de 
     if rot:o.rotation_euler=rot
     return o
 def pila(padre,p_,b,k=1.,emi=6.,num=False):   # bateria: marco blanco y relleno
-    V=vacio('pila',padre,p_);V.scale=(k,)*3;bl=m.mat('pmar','#eef3ff',.4,emi=1.2);c=tono(b)
+    V=vacio('pila',padre,p_);V.scale=(k,)*3;bl=m.mat('pmar','#eef3ff',.4,emi=.7);c=tono(b)
     for q,dd in(((0,0,.24),(1.0,.05,.045)),((0,0,-.24),(1.0,.05,.045)),((-.5,0,0),(.045,.05,.52)),((.5,0,0),(.045,.05,.52)),((.565,0,0),(.07,.05,.20))):caja('pm',q,dd,bl,V,bis=.012)
     w=max(.02,.90*b/100);caja('pr',(-.45+w/2,0,0),(w,.045,.39),m.mat('pr'+c+str(emi),c,.4,emi=emi),V,bis=.008)
     if num:p.texto('%d%%'%round(b),(0,-.02,-.62),.42,c,emi=3,padre=V)
@@ -22,7 +22,7 @@ def fono(pos=(0,0,0),rot=(0,0,0),k=1.,b=100,gesto='feliz',mira=(0,0),t=0,brazos=
     """Carguito: mide 2.3 de alto con sus piernitas; b = bateria"""
     R=vacio('fono',None,pos,rot);R.scale=(k,)*3;V=vacio('fcu',R,(0,0,1.42-hunde));cu=m.mat('fcuerpo','#e8622c',.28,coat=.7);ng=m.mat('fnegro','#0a0d18',.12,coat=.9);placa('fc',1.16,2.06,.22,.22,cu,V,bis=.05)
     placa('fp',1.04,1.92,.03,.17,ng,V,(0,-.115,0),bis=.008);m.bola('flente',(0,-.135,.86),.022,m.mat('flen','#24304a',.1,coat=1),V,nu=14,nv=10)
-    caja('fbot',(.60,0,.35),(.05,.09,.34),cu,V,bis=.015);co='#8df0ff' if not avion else '#c9b8ff';E=m.mat('fojo%d'%round(luz*20),co,.3,emi=4.2*luz);y=-.14
+    caja('fbot',(.60,0,.35),(.05,.09,.34),cu,V,bis=.015);co='#8df0ff' if not avion else '#c9b8ff';E=m.mat('fojo%d'%round(luz*20),co,.3,emi=2.6*luz);y=-.14
     guante=m.mat('fguante','#fff6ea',.55,coat=.2);br=m.mat('fbrazo','#2a2233',.5)
     if not apagado:
         ab=(1-cierra)*(.62 if gesto=='cansado' else 1.);ex,ez=mira[0]*.13,mira[1]*.12
@@ -36,11 +36,11 @@ def fono(pos=(0,0,0),rot=(0,0,0),k=1.,b=100,gesto='feliz',mira=(0,0),t=0,brazos=
         if gesto=='susto':
             m.tubo('fbo',[(ex+.075*math.cos(a*math.pi/4),y,bz+.095*math.sin(a*math.pi/4)) for a in range(9)],.022,E,V)
         else:m.tubo('fbo',[(ex-.16,y,bz+s*.5),(ex-.08,y,bz-s*.35),(ex,y,bz-s*.7),(ex+.08,y,bz-s*.35),(ex+.16,y,bz+s*.5)],.024,E,V)
-        pila(V,(0,-.13,-.60),b,.44,3.2*luz)
+        pila(V,(0,-.13,-.60),b,.44,1.9*luz)
         if avion:avioncito(V,(0,-.14,.62),.30,co,(math.pi/2,0,0))
         elif ce>0:   # las rayitas de señal, buscando
             for i in range(4):on=(t*2.6)%4>i;caja('fse',(-.13+.085*i,-.135,.60+.03*i),(.055,.02,.08+.06*i),m.mat('fse%d'%on,co if on else '#26314a',.4,emi=3.2 if on else .2),V,bis=.005)
-        q=m.luz('AREA',(0,-.30,.1),(0,-3,-.1),22*luz*k*k,tono(b) if b<22 else co,.8*k);q.parent=V;q.location=(0,-.25,.1);q.rotation_euler=(math.pi/2,0,0)
+        q=m.luz('AREA',(0,-.30,.1),(0,-3,-.1),22*luz*k*k,tono(b) if b<22 else co,.8*k);q.parent=V;q.location=(0,-.25,.1);q.rotation_euler=(math.pi/2,0,0);q.visible_camera=False;q.visible_glossy=False
     for e in(-1,1):
         P=(brazos or {}).get(e) or [(e*.57,0,-.15),(e*.86,-.06,-.42),(e*.80,-.16,-.72)];m.tubo('fbr',P,.052,br,V);m.bola('fgu',P[-1],(.125,.11,.135),guante,V,nu=24,nv=16)
         if piernas:m.tubo('fpi',[(e*.26,0,.42-hunde),(e*.27,-.02,.24),(e*.28,0,.10)],.058,br,R);m.bola('fza',(e*.29,-.07,.085),(.15,.23,.09),guante,R,nu=24,nv=16)
@@ -108,12 +108,12 @@ def fuera(t,luz_=1.,torre=True,pulso=None):   # la cabaña en la nieve, entre mo
 # ---------- escenas
 def e_cien(t,d):   # lleno, feliz, en una mesa de madera
     k=t/d;e=S(0,1,k);cabana(t);sa=abs(math.sin(t*5.2))*.10*(1-S(1.6,2.2,t));al=.15+.1*math.sin(t*6)
-    fono((0,-.3,sa),(0,.05*math.sin(t*5.2),.12),1.,100,'feliz',(0,.15),t,{-1:[(-.57,0,-.05),(-.95,-.1,.15),(-.92,-.2,.62+al)],1:[(.57,0,-.05),(.95,-.1,.15),(.92,-.2,.62-al)]},cierra=max(0,1-abs(t-1.9)/.1));pila(None,(0,-.3,3.05+.05*math.sin(t*3)),100,.95,5)
-    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),170,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),60,AZ,2.)
+    fono((0,-.3,sa),(0,.05*math.sin(t*5.2),.12),1.,100,'feliz',(0,.15),t,{-1:[(-.57,0,-.05),(-.95,-.1,.15),(-.92,-.2,.62+al)],1:[(.57,0,-.05),(.95,-.1,.15),(.92,-.2,.62-al)]},cierra=max(0,1-abs(t-1.9)/.1));pila(None,(0,-.3,3.05+.05*math.sin(t*3)),100,.95,2.4)
+    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),620,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),160,AZ,2.)
     cam((lp(1.9,-.5,e),lp(-8.0,-6.3,e),lp(2.9,2.0,e)),(0,0,lp(1.9,1.85,e)),(0,-.4,1.6),2.6,40,lp(.03,-.01,k));return .6,.3
 def e_morir(t,d):   # se baja la luz; se asusta
     k=t/d;e=S(0,1,k);o=1-.75*S(.35,1.1,t);cabana(t,calor=o);b=100-3*S(.9,1.8,t);fono((0,-.3,0),(0,0,.05),1.,b,'susto' if t>.8 else 'serio',(.5*math.sin(t*3)*(t>1),.25),t,AB_(.30,.62) if t>.9 else None,luz=1.)
-    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),130*o,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),90,AZ,2.)
+    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),480*o+40,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),240,AZ,2.)
     cam((lp(-.9,.15,e),lp(-5.6,-3.9,e),lp(1.5,1.75,e)),(0,0,lp(1.65,1.62,e)),(0,-.4,1.6),2.,42,lp(-.03,.02,k));return .6,.35
 AB_=lambda z,x=.62,y=-.34:{-1:[(-.57,0,-.10),(-.92,-.14,.05),(-x,y,z)],1:[(.57,0,-.10),(.92,-.14,.05),(x,y,z)]}
 def e_cabana(t,d):   # afuera: una cabaña perdida entre montañas
@@ -123,7 +123,7 @@ def e_cabana(t,d):   # afuera: una cabaña perdida entre montañas
     if q>.02:m.tubo('tacha',[(-1.15,-.2,.95),(-1.15+2.3*q,-.2,.95-1.75*q)],.10,m.mat('tachar',RO,emi=6),V)
     cam((lp(5.5,-.5,e),lp(-21,-15.5,e),lp(7.0,4.0,e)),(lp(-2.0,-3.0,e),4,lp(4.6,4.0,e)),(-4,0,2),8,lp(34,38,e),lp(.02,-.01,k));return .7,.6
 def e_cierra(t,d):   # ni juegos ni videos: las dos cosas se apagan
-    k=t/d;e=S(0,1,k);cabana(t,.55);a=d*.46;fono((0,-.3,0),(0,0,.0),1.,92,'serio',(lp(-.9,.9,S(a-.15,a+.15,t)),.35),t,None,cierra=max(0,1-abs(t-a)/.1));m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),110,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),80,AZ,2.)
+    k=t/d;e=S(0,1,k);cabana(t,.55);a=d*.46;fono((0,-.3,0),(0,0,.0),1.,92,'serio',(lp(-.9,.9,S(a-.15,a+.15,t)),.35),t,None,cierra=max(0,1-abs(t-a)/.1));m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),400,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),210,AZ,2.)
     for i,(x,c,t0) in enumerate(((-1.30,'#8a5cff',.45),(1.30,'#ff4f6a',a+.45))):
         on=1-S(t0,t0+.15,t);V=vacio('app',None,(x,-.35,2.75+.07*math.sin(t*2.6+i)),(0,0,-.16*(1 if x>0 else -1)));placa('ap',.86,.86,.20,.22,m.mat('ap%d%d'%(i,round(on*8)),c if on>.5 else '#3a3f54',.35,coat=.6,emi=.9*on),V,bis=.04);w=m.mat('apb%d'%round(on*8),'#ffffff' if on>.5 else '#7a8098',.4,emi=2.2*on+.05)
         if i:m.malla('pl',[(-.13,-.14,-.19),(-.13,-.14,.19),(.20,-.14,0)],[(0,2,1)],w,V,suave=False,sol=.05)
@@ -133,56 +133,57 @@ def e_cierra(t,d):   # ni juegos ni videos: las dos cosas se apagan
 def e_busca(t,d):   # solo busca: ondas de señal alrededor
     k=t/d;e=S(0,1,k);cabana(t,.5);fono((0,-.3,0),(0,0,.35*math.sin(t*2.2)),1.,86,'preocupa',(.9*math.sin(t*2.2),.3),t,{-1:None,1:[(.57,0,-.05),(.98,-.1,.25),(.72,-.25,.86)]},ce=1)
     for i in range(3):q=((t*.75+i/3)%1);onda((0,-.3,1.7+q*1.3),.9+2.6*q,(1-q)*S(0,.3,t),rot=(.18,0,0))
-    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),100,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),90,AZ,2.);cam((lp(1.6,-1.2,e),lp(-7.4,-5.8,e),lp(3.7,2.6,e)),(0,0,lp(1.9,2.0,e)),(0,-.4,1.8),2.8,40,lp(-.03,.015,k));return .6,.35
+    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),330,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),240,AZ,2.);cam((lp(1.6,-1.2,e),lp(-7.4,-5.8,e),lp(3.7,2.6,e)),(0,0,lp(1.9,2.0,e)),(0,-.4,1.8),2.8,40,lp(-.03,.015,k));return .6,.35
 def e_antena(t,d):   # la señal sale de la cabaña y no llega a la torre
     k=t/d;e=S(0,1,k);fuera(t,.9);m.luz('SUN',(-30,-20,50),(0,0,0),1.7,'#a9c0ff',ang=.03)
     for i in range(4):q=((t*.36+i/4)%1);onda((-4,2,4.6+q*6),2.0+15*q,(1-q)**1.3,gr=.05+.03*q,rot=(-.42,.30,0))
     cam((lp(-7.5,2.5,e),lp(-13.5,-16,e),lp(4.6,7.6,e)),(lp(-3.0,5.0,e),lp(10,40,e),lp(4.6,11.5,e)),(-4,2,3),9,lp(36,32,e),lp(-.02,.01,k));return .75,.6
 def e_baja(t,d):   # ochenta, cincuenta, veinte
     k=t/d;e=S(0,1,k);T=J.get('baja') or [.1,d*.36,d*.68];b=100-20*S(T[0]-.05,T[0]+.3,t)-30*S(T[1]-.05,T[1]+.3,t)-30*S(T[2]-.05,T[2]+.3,t);f=(100-b)/80;cabana(t,.5-.3*f);fono((0,-.3,0),(.0,.10*f*math.sin(t*1.5),.10),1.,b,'preocupa' if b>55 else 'cansado',(.3*math.sin(t*1.3),-.1-.5*f),t,None,ce=1,luz=1-.35*f,hunde=.10*f)
-    V=pila(None,(0,-.1,3.55),b,1.75,6);c=tono(b);p.texto('%d'%round(b),(0,-.24,3.52),.60,'#ffffff',emi=3.2);m.luz('AREA',(0,-1.2,3.9),(0,-.4,1.2),90,c,1.6).visible_glossy=False
-    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),80,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),80,AZ,2.);cam((lp(-1.6,1.1,e),lp(-8.2,-7.0,e),lp(2.0,2.6,e)),(0,0,lp(2.35,2.45,e)),(0,-.4,2.),3.,40,lp(-.02,.02,k));return .65,.35
+    V=pila(None,(0,-.1,3.55),b,1.75,2.6);c=tono(b);p.texto('%d'%round(b),(0,-.1,4.42),.82,'#ffffff',emi=2.2);m.luz('AREA',(0,-1.2,3.9),(0,-.4,1.2),90,c,1.6).visible_glossy=False
+    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),260,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),210,AZ,2.);cam((lp(-1.6,1.1,e),lp(-8.2,-7.0,e),lp(2.0,2.6,e)),(0,0,lp(2.35,2.45,e)),(0,-.4,2.),3.,40,lp(-.02,.02,k));return .65,.35
 def e_solo(t,d):   # sentado en la mesa oscura: nadie lo usa
     k=t/d;e=S(0,1,k);cabana(t,.12);fono((0,-.2,-.38),(-.10,0,.28),1.,11,'triste',(-.2,-.6),t,{-1:[(-.57,0,-.25),(-.80,-.35,-.50),(-.52,-.62,-.62)],1:[(.57,0,-.25),(.80,-.35,-.50),(.52,-.62,-.62)]},piernas=False,luz=.55,cierra=S(1.6,1.75,t)*(1-S(1.9,2.05,t)))
     gu=m.mat('fguante','#fff6ea',.55);br=m.mat('fbrazo','#2a2233',.5)
     for s in(-1,1):m.tubo('pie',[(s*.26,-.3,.12),(s*.34,-.80,.16),(s*.36,-1.15,.10)],.058,br);m.bola('zap',(s*.37,-1.28,.14),(.13,.10,.20),gu,nu=24,nv=16)
-    m.luz('AREA',(-4.2,4.5,5.6),(0,-.4,.8),260,AZ,1.6);m.luz('AREA',(2.6,-4.,3.4),(0,0,1.),26,AZ,2.2);cam((lp(1.2,2.5,e),lp(-5.2,-8.4,e),lp(1.5,3.9,e)),(0,lp(0,1.2,e),lp(1.25,1.7,e)),(0,-.4,1.),2.8,40,lp(.01,-.01,k));return .7,.45
+    m.luz('AREA',(-4.2,4.5,5.6),(0,-.4,.8),260,AZ,1.6);m.luz('AREA',(2.6,-4.,3.4),(0,0,1.),110,AZ,2.2);cam((lp(1.2,2.5,e),lp(-5.2,-8.4,e),lp(1.5,3.9,e)),(0,lp(0,1.2,e),lp(1.25,1.7,e)),(0,-.4,1.),2.8,40,lp(.01,-.01,k));return .7,.45
 def e_avion(t,d):   # modo avion: por fin descansa
     k=t/d;e=S(0,1,k);T=J.get('avion',d*.62);q=S(T-.1,T+.25,t);cabana(t,.12+.6*q);fono((0,-.3,0),(0,.04*math.sin(t*2)*q,.05),1.,11,'duerme' if q>.9 else ('preocupa' if t<d*.3 else 'serio'),(.35*math.sin(t*1.8)*(1-q),.2*(1-q)),t,{-1:None,1:[(.57,0,-.05),(.92,-.15,.20),(lp(.90,.34,S(T-.5,T-.05,t)*(1-S(T+.3,T+.7,t))),-.36,lp(.0,.55,S(T-.5,T-.05,t)*(1-S(T+.3,T+.7,t))))]},luz=.7,avion=q>.5,ce=1-q)
     if q>.3:
-        a=(t-T)*2.1-1.2;r=1.9;avioncito(None,(r*math.cos(a),-.3+1.2*math.sin(a),2.1+.55*(t-T)),.42,'#ffffff',(.25,-.5,a),m.mat('papelb','#f4f7ff',.6,emi=.35))
-    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),60+90*q,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),90,AZ,2.);cam((lp(1.1,-.7,e),lp(-6.6,-5.6,e),lp(1.7,2.3,e)),(0,0,lp(1.65,1.95,e)),(0,-.4,1.6),2.6,40,lp(.02,-.015,k));return .65,.35
+        a=(t-T)*2.3-1.0;r=1.45;avioncito(None,(r*math.cos(a),-.3+1.2*math.sin(a),2.1+.55*(t-T)),.42,'#ffffff',(.25,-.5,a),m.mat('papelb','#f4f7ff',.6,emi=.35))
+    m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),170+330*q,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),240,AZ,2.);cam((lp(1.1,-.7,e),lp(-6.6,-5.6,e),lp(1.7,2.3,e)),(0,0,lp(1.65,1.95,e)),(0,-.4,1.6),2.6,40,lp(.02,-.015,k));return .65,.35
 def e_manana(t,d):   # amaneces al cien
-    k=t/d;e=S(0,1,k);cuarto(t);m.cielo([(-1,'#ffb27a'),(0,'#ffc98f'),(.10,'#ffe0b0'),(.35,'#8fc4ee'),(1,'#4a8fd0')],1.1)
+    k=t/d;e=S(0,1,k);cuarto(t);caja('pared_',(0,2.6,7.4),(14,.2,2.6),bpy.data.materials['pared']);m.cielo([(-1,'#ffb27a'),(0,'#ffc98f'),(.10,'#ffe0b0'),(.35,'#8fc4ee'),(1,'#4a8fd0')],1.1)
     for o in list(bpy.data.objects):
         if o.name.split('.')[0] in('foco',):bpy.data.objects.remove(o)
-    u=S(.1,.6,t);m.muchacho('feliz',pos=(0,.5,0),giro=.05,mira=(.1,.3),t=t,cierra=1-S(.15,.35,t),inclina=-.05*u,brazos={-1:[(-.44,0,1.58),(-.95,-.1,lp(1.5,2.1,u)),(-.98,-.1,lp(1.2,2.85+.05*math.sin(t*4),u))],1:[(.44,0,1.58),(.95,-.1,lp(1.5,2.1,u)),(.98,-.1,lp(1.2,2.85-.05*math.sin(t*4),u))]});pila(None,(0,.3,4.25+.05*math.sin(t*3)),100,1.15,5)
+    u=S(.1,.6,t);m.muchacho('feliz',pos=(0,.5,0),giro=.05,mira=(.1,.3),t=t,cierra=1-S(.15,.35,t),inclina=-.05*u,brazos={-1:[(-.44,0,1.58),(-.95,-.1,lp(1.5,2.1,u)),(-.98,-.1,lp(1.2,2.85+.05*math.sin(t*4),u))],1:[(.44,0,1.58),(.95,-.1,lp(1.5,2.1,u)),(.98,-.1,lp(1.2,2.85-.05*math.sin(t*4),u))]});pila(None,(0,.3,4.25+.05*math.sin(t*3)),100,1.15,2.6)
     m.luz('AREA',(.4,4.2,4.6),(0,-1.5,1.4),900,'#ffcf96',2.6);m.luz('AREA',(-2.4,-4.2,3.6),(0,0,2),220,'#ffdcb0',2.4);cam((lp(-1.0,.6,e),lp(-7.6,-6.5,e),lp(2.0,2.6,e)),(0,.4,lp(2.55,2.7,e)),(0,.3,2.4),3.,40,lp(-.02,.01,k));return .55,.15
 def e_tarde(t,d):   # a media tarde ya no puede; el telefono en la mano
-    k=t/d;e=S(0,1,k);cuarto(t);m.cielo([(-1,'#6a3a5a'),(0,'#e0764a'),(.12,'#f2a060'),(.4,'#6a5a98'),(1,'#2c3468')],.9);b=lp(20,6,S(0,d,t));g=S(.3,1.,t)
+    k=t/d;e=S(0,1,k);cuarto(t);caja('pared_',(0,2.6,7.4),(14,.2,2.6),bpy.data.materials['pared']);m.cielo([(-1,'#6a3a5a'),(0,'#e0764a'),(.12,'#f2a060'),(.4,'#6a5a98'),(1,'#2c3468')],.9);b=lp(20,6,S(0,d,t));g=S(.3,1.,t)
     for o in list(bpy.data.objects):
         if o.name.split('.')[0] in('cama','almohada'):bpy.data.objects.remove(o)
-    caja('esc',(0,-.55,1.08),(3.6,1.5,.10),m.mat('madera','#7a4634',.4,coat=.35,bump=(4,.35,'ruido')),bis=.03);m.muchacho('triste',pos=(0,.45,-.32),inclina=.10+.10*g,ladea=.10*g,mira=(.25,-.8),t=t,cierra=.35+.15*math.sin(t*1.2)+max(0,.5-abs(t-d*.55)/.12),brazos={-1:[(-.44,0,1.58),(-.85,-.45,1.62),(-.42,-.72,1.95)],1:[(.44,0,1.58),(.80,-.45,1.55),(.42,-.95,1.72)]});movil(None,(.42,-.72,1.48),(-.75,0,-.10),.8+.5*math.sin(t*6)**2)
+    caja('esc',(0,-.55,1.08),(3.6,1.5,.10),m.mat('madera','#7a4634',.4,coat=.35,bump=(4,.35,'ruido')),bis=.03);m.muchacho('triste',pos=(0,.45,-.32),inclina=.10+.10*g,ladea=.10*g,mira=(.25,-.8),t=t,cierra=.35+.15*math.sin(t*1.2)+max(0,.5-abs(t-d*.55)/.12),brazos={-1:[(-.44,0,1.58),(-.85,-.45,1.62),(-.42,-.72,1.95)],1:[(.44,0,1.58),(.80,-.45,1.55),(.42,-.95,1.72)]});movil(None,(.42,-.72,1.48),(-.75,0,-.10),.45+.3*math.sin(t*6)**2)
     for i in range(2):q=((t*.8+i/2)%1);onda((.42,-.70,1.62+q*.5),.25+1.0*q,(1-q)*.8,gr=.014,rot=(.3,0,0))
-    pila(None,(0,.3,3.95+.03*math.sin(t*2)),b,1.15,5 if (t*2.2)%1<.65 else 1.2);m.luz('AREA',(.4,4.2,3.6),(0,-1.5,1.4),420,'#ff9a5a',2.6);m.luz('AREA',(-2.8,-4.2,3.4),(0,0,2),120,AZ,2.2);m.luz('AREA',(.4,-1.6,2.2),(0,.2,2.3),16,'#bfe4ff',.5)
+    pila(None,(0,.3,3.95+.03*math.sin(t*2)),b,1.15,3 if (t*2.2)%1<.65 else 1.2);m.luz('AREA',(.4,4.2,3.6),(0,-1.5,1.4),420,'#ff9a5a',2.6);m.luz('AREA',(-2.8,-4.2,3.4),(0,0,2),120,AZ,2.2);m.luz('AREA',(.4,-1.6,2.2),(0,.2,2.3),16,'#bfe4ff',.5)
     cam((lp(1.3,-.5,e),lp(-6.8,-5.4,e),lp(2.9,2.5,e)),(0,.2,lp(2.55,2.5,e)),(0,-.2,2.3),2.6,40,lp(.02,-.015,k));return .6,.3
 def e_donde(t,d):   # buscando señal donde ya no hay
-    k=t/d;e=S(0,1,k);fuera(t,0.,True);m.luz('SUN',(-30,-20,50),(0,0,0),1.8,'#a9c0ff',ang=.03);z=1.35;m.roca('pe',(3.0,-7.5,-.3),2.4,5,'#4c5578',.75)
-    u=S(.2,.8,t);m.muchacho('triste',pos=(0,0,0),giro=math.pi-.35,t=t,mira=(0,.6),inclina=-.06,brazos={-1:BR()[-1],1:[(.44,0,1.58),(.70,-.20,2.1),(.50,-.34,lp(1.6,3.25,u)+.05*math.sin(t*3))]});mini('m',(3.0,-7.6,1.28),.72);a=math.pi-.35;movil(None,(3.0-.72*(.50*math.cos(a)*-1*-1)+.0,-7.6+.25,1.28+.72*(lp(1.6,3.25,u)+.22)),(0,0,a),1.4)
-    for i in range(2):q=((t*.55+i/2)%1);onda((2.65,-7.4,3.9+q*.8),.35+2.4*q,(1-q)*u,gr=.022,rot=(-.15,.1,0))
-    cam((lp(5.6,1.2,e),lp(-16.5,-15.2,e),lp(2.6,3.9,e)),(lp(2.2,4.2,e),4,lp(3.6,5.0,e)),(3,-7.6,2.5),5,lp(36,34,e),lp(.02,-.01,k));return .7,.55
+    k=t/d;e=S(0,1,k);fuera(t,0.,True);m.luz('SUN',(-30,-20,50),(0,0,0),1.8,'#a9c0ff',ang=.03);P=(3.0,-7.6,.22);m.roca('pe',(P[0],P[1]+.1,-.35),2.4,5,'#4c5578',.75);u=S(.15,.7,t);h=lp(1.7,3.3,u)+.05*math.sin(t*3)
+    m.muchacho('triste',pos=(0,0,0),giro=math.pi-.30,t=t,mira=(0,.6),inclina=-.06,brazos={-1:BR()[-1],1:[(.44,0,1.58),(.86,-.16,2.05),(.98,-.30,h)]});mini('m',P,.80);g=math.pi-.30;x,y=.98,-.38;movil(None,(P[0]+.80*(x*math.cos(g)-y*math.sin(g)),P[1]+.80*(x*math.sin(g)+y*math.cos(g)),P[2]+.80*(h+.28)),(.15,0,-.30),1.1).scale=(1.15,)*3
+    c=(P[0]+.80*(x*math.cos(g)-y*math.sin(g)),P[1],P[2]+.80*(h+.5))
+    for i in range(2):q=((t*.55+i/2)%1);onda((c[0],c[1]+.3*q,c[2]+q*.7),.25+2.0*q,(1-q)*u,gr=.018,rot=(-.15,.1,0))
+    m.luz('AREA',(6.2,-12.5,4.2),(3,-7.6,1.6),190,'#bcd0ff',1.6);cam((lp(5.4,1.9,e),lp(-14.6,-13.4,e),lp(2.0,2.9,e)),(lp(2.6,4.0,e),4,lp(3.2,4.4,e)),(3,-7.6,2.0),4,lp(36,34,e),lp(.02,-.01,k));return .7,.55
 def e_vuela(t,d):   # se sube a un avioncito de papel y sale el sol
     k=t/d;e=S(0,1,k);m.cielo([(-1,'#5a6ab0'),(-.05,'#ff9a6a'),(.03,'#ffc98a'),(.14,'#ffd9b0'),(.4,'#6fa4dc'),(1,'#2a5aa8')],1.1,sol=((.25,1,.10),'#ffdca0',.05,16))
     ra=random.Random(5);nu=m.mat('nube','#fff0e6',1.,sss=.2)
     for i in range(46):
         x,y=ra.uniform(-30,30),ra.uniform(-6,70);y=-6+(y+6-t*3.2)%76;r=ra.uniform(1.2,3.2);m.bola('nub',(x,y,-3.6-.35*r+ra.uniform(-.6,.4)),(r*1.5,r*1.2,r*.75),nu,nu=24,nv=16)
     V=vacio('vuelo',None,(0,0,.18*math.sin(t*1.9)),(.06+.04*math.sin(t*1.9),.10*math.sin(t*1.3),.0));avioncito(V,(0,0,0),2.6,'#ffffff',(0,0,0),m.mat('papelb','#f4f7ff',.6))
-    R=m.muchacho('feliz',pos=(0,-.55,.10),giro=math.pi+.55*S(d*.35,d*.6,t),t=t,inclina=-.02,mira=(.2,.2),brazos={-1:[(-.44,0,1.58),(-.95,-.05,1.75+.1*math.sin(t*3)),(-1.35,-.05,1.95+.15*math.sin(t*3))],1:[(.44,0,1.58),(.95,-.05,1.75-.1*math.sin(t*3)),(1.35,-.05,1.95-.15*math.sin(t*3))]});R.parent=V;R.scale=(.72,)*3
-    b=lp(8,100,S(d*.42,d*.92,t));pila(None,(0,-.5,2.95+.18*math.sin(t*1.9)),b,.95,5);m.luz('SUN',(8,40,9),(0,0,0),4.2,'#ffc890',ang=.03);m.luz('AREA',(-3,-6,4),(0,0,1.2),260,'#cfe0ff',3.)
+    R=m.muchacho('feliz',pos=(0,-.55,.10),giro=math.pi-(math.pi-.25)*S(d*.52,d*.74,t),t=t,inclina=-.02,mira=(.2,.2),brazos={-1:[(-.44,0,1.58),(-.95,-.05,1.75+.1*math.sin(t*3)),(-1.35,-.05,1.95+.15*math.sin(t*3))],1:[(.44,0,1.58),(.95,-.05,1.75-.1*math.sin(t*3)),(1.35,-.05,1.95-.15*math.sin(t*3))]});R.parent=V;R.scale=(.72,)*3
+    b=lp(8,100,S(d*.42,d*.92,t));pila(None,(0,-.5,2.95+.18*math.sin(t*1.9)),b,.95,2.6);m.luz('SUN',(8,40,9),(0,0,0),4.2,'#ffc890',ang=.03);m.luz('AREA',(-3,-6,4),(0,0,1.2),260,'#cfe0ff',3.)
     cam((lp(-4.6,2.4,e),lp(-7.2,-6.6,e),lp(1.5,3.0,e)),(0,lp(.4,.8,e),lp(1.5,1.55,e)),(0,-.5,1.4),4.,38,lp(-.05,.04,k));return .6,.1
 def e_envia(t,d):   # Carguito, descansado, saluda; a su lado uno en 1 %
     k=t/d;e=S(0,1,k);cabana(t,1.);u=S(.5,.9,t);fono((-.62,-.3,0),(0,0,.16),1.,100,'feliz',(.5*(1-u),.1),t,{-1:None,1:[(.57,0,-.05),(.98,-.15,.10),(1.02,-.30,lp(-.3,.72+.10*math.sin(t*9),u))]},cierra=max(0,1-abs(t-1.7)/.1))
-    fono((1.05,.15,0),(0,0,-.22),.74,1,'cansado',(-.5,.2),t+1,None,luz=.7,hunde=.06);m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),190,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),80,AZ,2.)
+    fono((1.05,.15,0),(0,0,-.22),.74,1,'cansado',(-.5,.2),t+1,None,luz=.7,hunde=.06);m.luz('AREA',(3.2,-4.,4.4),(0,0,1.4),620,'#ffd2a0',2.2);m.luz('AREA',(-3.6,-3,3.4),(0,0,1.4),210,AZ,2.)
     cam((lp(.9,-.3,e),lp(-7.0,-6.2,e),lp(2.4,1.9,e)),(.12,0,lp(1.65,1.6,e)),(0,-.4,1.6),2.8,40,lp(-.02,.01,k));return .6,.3
 FPS=24;J={}
 ESC=[(e_cien,0),(e_morir,3.2),(e_cabana,5.6),(e_cierra,8.3),(e_busca,11.),(e_antena,13.),(e_baja,17.3),(e_solo,20.8),(e_avion,24.6),(e_manana,30.2),(e_tarde,32.2),(e_donde,37.4),(e_vuela,40.2),(e_envia,46.3)];FINV=49.5

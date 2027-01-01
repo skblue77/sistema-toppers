@@ -73,9 +73,9 @@ def mini(R,p_,k=.46):o=bpy.data.objects[R];o.location=p_;o.scale=(k,k,k)
 BR=lambda s=0.,y=-.10:{-1:[(-.44,0,1.58),(-.62,-.04+s*.2,1.28),(-.60,y+s*.35,.98)],1:[(.44,0,1.58),(.62,-.04-s*.2,1.28),(.60,y-s*.35,.98)]}
 # ---------- escenas
 def e_pueblo(t,d):   # un pueblo dormido y una sola casa que se enciende
-    k=t/d;e=S(0,1,k);f=S(1.9,2.25,t)*(1-.35*math.exp(-max(0,t-2.25)*7)*math.cos((t-2.25)*40) if t>2.25 else 1)
+    k=t/d;e=S(0,1,k);L=J.get('luz',1.9);f=S(L,L+.35,t)*(1-.35*math.exp(-max(0,t-L-.35)*7)*math.cos((t-L-.35)*40) if t>L+.35 else 1)
     pueblo(t,ella=f,suya=False);noche2(lx=-26,lz=62);m.neblina(.0016,'#8fa8ff',150,.5,0,26)
-    cam((lp(-9,1.5,e),lp(-25,-9.5,e),lp(21,8.5,e)),(lp(1.5,3.2,e),lp(22,13.4,e),lp(7.5,3.4,e)),(3.2,13,3),11,lp(30,36,e),lp(-.03,.0,e));return .7,.75
+    cam((lp(-9,1.5,e),lp(-25,-9.5,e),lp(21,8.5,e)),(lp(1.5,3.2,e),lp(22,13.4,e),lp(7.5,3.4,e)),(3.2,13,3),11,lp(30,36,e),lp(-.03,.0,e));return .7,.95
 def e_apaga(t,d):   # sube y baja el interruptor; la lampara ni caso
     k=t/d;e=S(0,1,k);c=max(math.exp(-((t-q)/.10)**2) for q in(.45,.95,1.35,1.7));cuarto(t);noche_fuera(t,False)
     for o in list(bpy.data.objects):
@@ -151,11 +151,11 @@ def e_focos(t,d):   # se los quita todos y le siguen brillando en la caja
     m.luz('POINT',(0,-.98,1.95),(0,0,0),62,CAL,.35);so=m.mat('oscuro','#1a1020',.35);m.tubo('cable',[(0,.9,6.6),(0,.9,4.8)],.02,so);torno('soq',[(.001,4.85),(.10,4.85),(.12,4.62),(.001,4.62)],so,None,24).location=(0,.9,0);m.luz('POINT',(0,.9,4.45),(0,0,0),330,CAL,.2);m.bola('nada',(0,.9,4.52),.07,m.mat('nada_',CAL,emi=40),nu=14,nv=10)
     m.luz('AREA',(-2.8,-4.2,3.4),(0,0,2),70,AZ,2.2);cam((lp(.75,-.2,e),lp(-6.2,-5.0,k),lp(3.1,2.75,e)),(0,-.2,lp(2.25,2.3,e)),(0,-.6,2.1),2.2,40,lp(.02,-.01,k));return .6,.35
 def e_ventana(t,d):   # desde su cuarto, la casa de ella, apagada
-    k=t/d;e=S(0,1,k);cuarto(t)
+    k=t/d;e=S(0,1,k);cuarto(t);n0=next((a for a,w in J.get('pal',[]) if w=='todas'),J['esc'][7]+5.2)-J['esc'][7] if J else d*.7;u=max(0,(t-n0)/max(.1,d-n0))*3;lx,lz=(-8+5*k,50) if u<=0 else (lp(-46,58,(u+.35)%1),42+9*math.sin(((u+.35)%1)*math.pi))   # las noches pasan
     for o in list(bpy.data.objects):
         if o.name.split('.')[0] in('cama','almohada'):bpy.data.objects.remove(o)
-    m.muchacho('triste',pos=(lp(-.22,-.60,S(.2,.7,k)),.95,-.35),giro=math.pi+.12,t=t,inclina=-.02+.02*math.sin(t*1.4),brazos=BR());pueblo(t,esc=1.25,of=(-3.6,15,-4.6),orilla=False);noche2(2.1,-8,54);colgante(430,mece=.02*math.sin(t*2));m.luz('AREA',(2.6,-3.4,3.4),(0,1,2),130,'#ffc07a',1.8)
-    cam((lp(.9,.30,e),lp(-3.6,.6,S(.1,1,k)),lp(3.0,3.35,e)),(lp(.3,.42,e),31,lp(3.2,1.6,e)),(.4,31,2),lp(7,10,k),lp(36,52,e),lp(.015,0,k));return .5,.45
+    m.muchacho('triste',pos=(lp(-.22,-.60,S(.2,.7,k)),.95,-.35),giro=math.pi+.12,t=t,inclina=-.02+.02*math.sin(t*1.4),brazos=BR());pueblo(t,esc=1.25,of=(-3.6,15,-4.6),orilla=False);noche2(2.1 if u<=0 else .5+3.0*math.sin(((u+.35)%1)*math.pi)**2,lx,lz);colgante(430,mece=.02*math.sin(t*2));m.luz('AREA',(2.6,-3.4,3.4),(0,1,2),130,'#ffc07a',1.8)
+    z=S(.05,.72,k);cam((lp(.9,.98,z),lp(-3.6,2.0,z),lp(3.0,2.62,z)),(lp(.3,.55,z),31,lp(3.2,2.2,z)),(.4,31,2),lp(7,10,k),lp(36,lp(42,47,S(.7,1,k)),z),lp(.015,0,k));return .5,.55
 def e_gira(t,d):   # deja de mirar para alla
     k=t/d;e=S(0,1,k);g=S(.25,1.15,t);a=S(1.1,d,t);cuarto(t);noche_fuera(t,False)
     for o in list(bpy.data.objects):
@@ -193,7 +193,7 @@ def e_duerme(t,d):   # la luz se va apagando sola y el ya esta dormido
     colgante(520*on,on=on,z=4.9,mece=0);m.luz('SUN',(-2.2,9,6.6),(0,0,1.4),3.2,'#a8c0ff',ang=.03).visible_glossy=False;m.luz('AREA',(.2,2.4,4.2),(0,.6,1.2),lp(40,190,1-on),AZ,1.8);m.luz('AREA',(-2.6,-3.4,4.2),(0,.5,1.2),lp(90,40,1-on),'#ffb97a' if on>.5 else AZ,2.)
     cam((lp(1.25,.35,e),lp(-3.6,-2.6,k),lp(4.6,5.4,e)),(0,lp(.9,1.15,e),1.2),(0,1.0,1.4),2.6,lp(38,42,e),lp(.05,-.02,k));return .5,.45
 def e_rio(t,d):   # se cruza el rio y se le enciende a ella
-    k=t/d;e=S(0,1,k);q=d*.60;f=S(q,q+.10,t)*(1-.5*math.exp(-max(0,t-q-.1)*9)*abs(math.cos((t-q)*34)));pueblo(t,ella=f);noche2(2.0,16,46);m.neblina(.0012,'#8fa8ff',150,.5,0,20)
+    k=t/d;e=S(0,1,k);q=J['luz2']-J['esc'][11] if J else d*.60;f=S(q,q+.10,t)*(1-.5*math.exp(-max(0,t-q-.1)*9)*abs(math.cos((t-q)*34)));pueblo(t,ella=f);noche2(2.0,16,46);m.neblina(.0012,'#8fa8ff',150,.5,0,20)
     if f>.3:
         x,y=ELLA;so=m.mat('silu','#1a0c08',1);w=m.malla;zz=alt(y);R=p.ella(gesto='triste',pos=(0,0,0),t=t,brazos=BR());mini('ella',(x+.12,y-3.1,zz+.0),.50);R.rotation_euler=(0,0,-.10)
     cam((lp(-3.2,2.6,e),lp(-8.4,1.6,S(0,1,k)),lp(1.5,2.1,e)),(lp(2.2,3.7,e),13,lp(3.6,3.3,e)),(3.2,12,3),5.6,lp(34,40,e),lp(-.02,.008,k));return .75,.65
@@ -207,16 +207,16 @@ def bote(q,g,t):
 def e_orilla(t,d):   # el en la orilla, el bote y la casa de ella encendida
     k=t/d;e=S(0,1,k);pueblo(t,ella=1.);noche2(1.9,-15,50);m.muchacho('serio',pos=(0,0,0),giro=math.pi-.12+.5*S(2.3,3.2,t)*(1-S(3.9,4.6,t)),t=t,inclina=-.02,brazos=BR());mini('m',(-.55,-8.3,.55),.50);bote((1.05,-6.9,.05),.42,t)
     m.luz('AREA',(-2.6,-13,4.6),(-.5,-8.3,1.6),60,AZ,2.);m.luz('AREA',(1.6,-4.2,2.4),(-.5,-8.3,1.4),60,CAL,1.);x,y=ELLA;R=p.ella(gesto='triste',t=t,brazos=BR());mini('ella',(x+.12,y-3.1,alt(y)),.50);R.rotation_euler=(0,0,-.25);m.neblina(.0012,'#8fa8ff',150,.5,0,20)
-    cam((lp(-2.3,-.9,e),lp(-14.6,-13.0,k),lp(1.5,2.3,e)),(lp(.3,1.0,e),4,lp(2.1,2.5,e)),(-.5,-8.3,1.6),4.2,lp(38,44,e),lp(.016,-.008,k));return .7,.6
+    cam((lp(.75,.95,e),lp(-15.0,-14.0,k),lp(1.5,2.3,e)),(lp(-.2,-.25,e),4,lp(2.1,2.5,e)),(-.5,-8.3,1.6),4.2,lp(38,41,e),lp(.016,-.008,k));return .7,.6
 def e_final(t,d):   # se van encendiendo casas... y la tuya?
     k=t/d;e=S(0,1,k);R=sitios();ra=random.Random(6);T=[.35+2.9*ra.random()**.8 if ra.random()<.72 else 99 for _ in R];pueblo(t,on=lambda i,s:round(S(T[i],T[i]+.12,t)*(.55+.45*((i*7)%5)/5),1),ella=1.);noche2(1.8,-20,66);m.neblina(.0016,'#8fa8ff',150,.5,0,26)
     for i,(x,y,g,kk,s) in enumerate(R):
         if t>T[i] and y<34 and abs(x)<20:m.luz('POINT',(x,y-3.0,alt(y)+2.4),(0,0,0),110*S(T[i],T[i]+.12,t),CAL,.3).visible_glossy=False
     cam((lp(3.4,-1.5,e),lp(-7,-27,e),lp(6.2,20,e)),(lp(3.2,.5,e),lp(14,21,e),lp(4.2,8.5,e)),(2,16,4),11,lp(38,30,e),lp(.0,.025,e));return .75,.7
-FPS=24
+FPS=24;J={}
 ESC=[(e_pueblo,0),(e_apaga,4.3),(e_reloj,6.3),(e_vecinos,8.6),(e_meses,10.9),(e_cobija,13.9),(e_focos,16.2),(e_ventana,18.9),(e_gira,25.1),(e_fogata,27.3),(e_duerme,30.0),(e_rio,34.0),(e_orilla,38.6),(e_final,43.6)];FINV=50.0
 if os.path.exists(os.path.join(AQ,'pueblo_tiempos.json')):
-    import json;_t=json.load(open(os.path.join(AQ,'pueblo_tiempos.json')));ESC=[(f,a) for (f,_),a in zip(ESC,_t['esc'])];FINV=_t['fin']
+    import json;_t=json.load(open(os.path.join(AQ,'pueblo_tiempos.json')));ESC=[(f,a) for (f,_),a in zip(ESC,_t['esc'])];FINV=_t['fin'];J=_t
 def cuadro(q,f,w,n,gpu):
     s=q/FPS;i=max(j for j,(_,a) in enumerate(ESC) if s>=a-1e-6);fn,a=ESC[i];b=ESC[i+1][1] if i+1<len(ESC) else FINV;m.limpia();br,ex=fn(s-a,b-a);disco();m.saca(f,w,n,gpu,brillo=br,contraste='AgX - Medium High Contrast',expo=ex)
 f,w,n=A[0],int(A[1]),int(A[2]);gpu='gpu' in A;t0=time.time();u=A[-1]

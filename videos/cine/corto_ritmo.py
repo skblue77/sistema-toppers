@@ -26,5 +26,9 @@ for i in range(len(S)-1):
     h=S[i+1][0]-S[i][1];S[i][1]=S[i+1][0] if h<.45 else S[i][1]+.1
 S[-1][1]=min(S[-1][1]+.3,FIN-.1)
 esc=[0. if z==0 else round(max(0,T[next(x for x,(q,_) in enumerate(pal) if q==i)]+d),3) for z,(n,i,d) in enumerate(E)]
-json.dump(dict(esc=esc,nom=[e[0] for e in E],fin=FIN,subs=[[round(x,3),round(y,3),t] for x,y,t in S]),open(sys.argv[4],'w'),ensure_ascii=False)
+pal_=[[round(t,3),w] for t,w in zip(T,a)];X={}
+for q in sys.argv[5:]:   # marca=palabra[:cual][+seg]  p. ej. luz2=encendio:0+.1
+    n,v=q.split('=');v,_,o=v.partition('+');w,_,c=v.partition(':');X[n]=round([t for t,z in pal_ if z==w][int(c or 0)]+float(o or 0),3)
+print(X)
+json.dump(dict(**X,pal=pal_,esc=esc,nom=[e[0] for e in E],fin=FIN,subs=[[round(x,3),round(y,3),t] for x,y,t in S]),open(sys.argv[4],'w'),ensure_ascii=False)
 print(f'{bien} de {len(a)} palabras calzan');[print(f'{t:6.2f} {n}') for t,(n,_,_) in zip(esc,E)];[print(f'   {x:6.2f}-{y:6.2f} {t}') for x,y,t in S]

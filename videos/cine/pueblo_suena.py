@@ -2,7 +2,7 @@
 import os;exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'corto_suena.py')).read())
 L=J['luz'];L2=J['luz2']   # cuando se enciende la casa (escena 1) y la de ella (escena del rio)
 # el pueblo de noche
-amb('crickets',0,E['apaga']+.1,-31,2200,7000,nombre='grillos',fa=.25,fb=.2);fondo(0,E['apaga'],-34,90,500,[(0,1),(E['apaga']-.1,1),(E['apaga'],0)],3,'noche')
+amb('crickets',0,E['apaga']+.1,-28,2200,7000,nombre='grillos',fa=.25,fb=.2);fondo(0,E['apaga'],-34,90,500,[(0,1),(E['apaga']-.1,1),(E['apaga'],0)],3,'noche')
 for i,z in enumerate((0,.13,.24)):tic(L+z,-17+i,1.1)
 luz_si(L+.30,-10,1.,'se enciende la casa')
 # el interruptor no hace caso
@@ -11,25 +11,25 @@ for i,q in enumerate((.45,.95,1.35,1.7)):
 # las dos de la manana
 t0=E['reloj'];clon(t0+.56,-17,.42,0,'aguja del reloj');c=pico(rms(esc('5-219044-A-46',lo=90,hi=5500)));A(norm(fade(c[:n_(2.4)],.003,1.2)),t0+.64,-13,.15,small=-10,name='campana de la torre')   # reloj de iglesia, CC0
 # los vecinos
-pasos([E['vecinos']+.15,E['vecinos']+.55,E['vecinos']+.95],-19,90,3,'vecinos en la calle',.3);aire(E['vecinos']+1.15,.5,-26,500,1500,.2,9,'murmullo',.5)
+pasos([E['vecinos']+.15,E['vecinos']+.55,E['vecinos']+.95],-12,90,3,'vecinos en la calle',.3);aire(E['vecinos']+1.15,.5,-20,500,1500,.2,9,'murmullo',.5)
 # siete meses
-hojas(E['meses'],E['cobija'],7,-20,s=4,nombre='hojas que pasan');fondo(E['meses'],E['cobija'],-29,150,900,[(E['meses'],0),(E['meses']+.5,1),(E['cobija']-.3,1),(E['cobija'],0)],6,'viento')
+hojas(E['meses'],E['cobija'],7,-14,s=4,nombre='hojas que pasan');fondo(E['meses'],E['cobija'],-23,150,900,[(E['meses'],0),(E['meses']+.5,1),(E['cobija']-.3,1),(E['cobija'],0)],6,'viento')
 # cobija y focos
 tela(E['cobija']+.15,-12,31,'tapa la ventana',.5);A(sub(.3,120,70,.03,.08,1.5,.3),E['cobija']+.58,-17)
 t0=E['focos']
-for i,z in enumerate((.10,.34,.62)):A(modal(np.array([2100,3600,5900])*(1+.07*i),[.05,.03,.02],[1,.6,.35],.25,.5,i),t0+z,-17,-.2+.2*i,small=-13,name='focos en la caja' if i==0 else '')
-A(norm(sum(np.sin(TAU*f*tt(1.5))*a for f,a in((120,1),(240,.5),(360,.25)))*env(1.5,[(0,0),(.25,1),(1.1,.8),(1.5,0)])),W_('brilla')-.1,-25,small=-12,name='siguen zumbando')
+for i,z in enumerate((.10,.34,.62)):A(modal(np.array([2100,3600,5900])*(1+.07*i),[.05,.03,.02],[1,.6,.35],.25,.5,i),t0+z,-12,-.2+.2*i,small=-13,name='focos en la caja' if i==0 else '')
+A(norm(sum(np.sin(TAU*f*tt(1.5))*a for f,a in((120,1),(240,.5),(360,.25)))*env(1.5,[(0,0),(.25,1),(1.1,.8),(1.5,0)])),W_('brilla')-.1,-17,small=-12,name='siguen zumbando')
 # la casa de ella, del otro lado del rio
-cubre(E['ventana'],E['gira'],[(E['ventana'],0),(E['ventana']+.7,1),(E['gira']-.5,1),(E['gira'],0)],norm(filt(R(8).standard_normal(n_(E['gira']-E['ventana'])+1),180,1100)*(.7+.3*np.sin(np.arange(n_(E['gira']-E['ventana'])+1)/SR*2.1))),-31,'el rio lejos')
+cubre(E['ventana'],E['gira'],[(E['ventana'],0),(E['ventana']+.7,1),(E['gira']-.5,1),(E['gira'],0)],norm(filt(R(8).standard_normal(n_(E['gira']-E['ventana'])+1),180,1100)*(.7+.3*np.sin(np.arange(n_(E['gira']-E['ventana'])+1)/SR*2.1))),-21,'el rio lejos')
 # vuelve a vivir
-aire(E['gira']+.45,.6,-19,400,2300,.2,12,'cierra la cortina',.6);pasos([E['gira']+1.2+.42*i for i in range(3) if E['gira']+1.2+.42*i<E['fogata']-.1],-19,100,5,'se va caminando',.2)
+aire(E['gira']+.45,.6,-13,400,2300,.2,12,'cierra la cortina',.6);pasos([E['gira']+1.2+.42*i for i in range(3) if E['gira']+1.2+.42*i<E['fogata']-.1],-13,100,5,'se va caminando',.2)
 y=bucle(rms(esc('4-181563-A-12',lo=120,hi=8000)),E['duerme']-E['fogata']+.1)   # fuego de verdad, CC0 (ESC-50)
-cubre(E['fogata'],E['duerme'],[(E['fogata'],0),(E['fogata']+.12,1),(E['duerme']-.25,1),(E['duerme'],0)],norm(y),-17,'fogata')
+cubre(E['fogata'],E['duerme'],[(E['fogata'],0),(E['fogata']+.12,1),(E['duerme']-.25,1),(E['duerme'],0)],norm(y),-11,'fogata')
 # se durmio a oscuras
-luz_no(E['duerme']+.55,1.8,-23,'la luz se apaga sola');tic(E['duerme']+2.3,-17,.6);amb('crickets',E['duerme']+1.6,E['rio']+1.,-33,2200,7000,1,'grillos otra vez')
+luz_no(E['duerme']+.55,1.8,-17,'la luz se apaga sola');tic(E['duerme']+2.3,-17,.6);amb('crickets',E['duerme']+1.6,E['rio']+1.,-27,2200,7000,1,'grillos otra vez')
 # el rio y la casa de ella
-d=E['final']-E['rio'];cubre(E['rio'],E['final'],[(E['rio'],0),(E['rio']+.6,1),(E['final']-.6,.8),(E['final'],0)],norm(filt(R(9).standard_normal(n_(d)+1),160,1500)*(.65+.35*np.sin(np.arange(n_(d)+1)/SR*1.7)*np.sin(np.arange(n_(d)+1)/SR*.6))),-28,'el rio')
-luz_si(L2,-9,1.19,'se enciende la de ella');madera(E['orilla']+1.1,-20,.7,7,'el bote');gota(E['orilla']+1.9,-22,.8);madera(E['orilla']+2.9,-22,.75,9)
+d=E['final']-E['rio'];cubre(E['rio'],E['final'],[(E['rio'],0),(E['rio']+.6,1),(E['final']-.6,.8),(E['final'],0)],norm(filt(R(9).standard_normal(n_(d)+1),160,1500)*(.65+.35*np.sin(np.arange(n_(d)+1)/SR*1.7)*np.sin(np.arange(n_(d)+1)/SR*.6))),-20,'el rio')
+luz_si(L2,-9,1.19,'se enciende la de ella');madera(E['orilla']+1.1,-15,.7,7,'el bote');gota(E['orilla']+1.9,-17,.8);madera(E['orilla']+2.9,-17,.75,9)
 # se encienden las demas
 for i,(z,k) in enumerate(((.55,1.),(1.0,1.12),(1.5,1.26),(1.95,1.34),(2.45,1.5),(3.0,1.68))):
     if E['final']+z<FIN_-.6:luz_si(E['final']+z,-19-.4*i,k,'mas casas' if i==0 else '')

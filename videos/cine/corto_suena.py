@@ -1,9 +1,9 @@
 """Base de sonido de los cortos sin clip (31 dic). Cada <tema>_suena.py: exec de este archivo, coloca sus efectos con las escenas de tiempos.json y llama a cierra().
 python <tema>_suena.py voz.wav tiempos.json salida.wav [sin]   (sin = sin musica). La musica es nuestra (instrumentos FluidR3, licencia MIT): no da reclamos."""
 import sys,os,json
-AR=sys.argv[:];D=os.path.dirname(os.path.abspath(__file__));J=json.load(open(AR[2]));E=dict(zip(J['nom'],J['esc']));FIN_=J['fin'];E['fin']=FIN_
+AR_=sys.argv[:];AR=AR_;D=os.path.dirname(os.path.abspath(__file__));J=json.load(open(AR[2]));E=dict(zip(J['nom'],J['esc']));FIN_=J['fin'];E['fin']=FIN_
 T_=open(D+'/dos_d/largo_suena.py').read();sys.argv=['largo_suena.py','x','x']
-exec(T_[:T_.index('# 0 la cola')].replace('FIN=321.0','FIN=%r'%FIN_))
+exec(T_[:T_.index('# 0 la cola')].replace('FIN=321.0','FIN=%r'%FIN_));AR=AR_
 def W_(frase,k=0,n=0):   # segundo en que se dice una palabra (k: cual de sus apariciones)
     q=[t for t,w in J['pal'] if w==frase];return q[k]
 def madera(t,g,k=1.,s=0,nombre=''):A(modal(np.array([240,520,980,1720])*k,[.05,.035,.02,.01],[1,.7,.4,.25],.16,.5,s),t,g,.2*np.sin(s*2),small=-14,name=nombre)
