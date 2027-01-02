@@ -5,3 +5,5 @@ Los videos nuevos en 2D ya la traen desde `dos_d/motor2d.js` y los de «Sabias q
 2. `alinea.py video.mp4`: si el primer numero pasa de .8, ya trae la marca chica y el segundo es su tamano (29 o 31): usar ese mismo para que no salga doble. Si no, 36.
 3. `haz_marca.py marca36.png .40 .8 36 .6 70` (igual para 29 y 31).
 4. `pon.sh 0 entrada.mp4 CODIGO tamano veryfast 13 [nombre_del_entero]`: conserva el audio y el ritmo de cuadros, comprueba todo y deja piezas de 24 MB. Nuevos: `faster 14`.
+5. Videos horizontales (1920x1080): `haz_marca.py marcah31.png .40 .8 31 .6 70 1920 1080 52 70` y en `pon.sh` el tamano es `h31`. Comprobado: 31 calza exacto con la marca chica que ya trae el largo.
+6. Muchos videos: `orden.txt` (una linea por video: entrada CODIGO tamano preset crf [nombre]) y dos `obrero.sh N` a la vez; cada uno toma el siguiente libre y lo anota en `tomados.txt`.
