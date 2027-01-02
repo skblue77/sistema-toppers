@@ -4,7 +4,7 @@
 - Cada `TEMA2d.js` define funciones de escena `(t,d)` que devuelven `{brillo,vin,tono}` y `ESCENAS(j)` con `[funcion, segundo, transicion, color]`.
 - Filmar: `node filma_corto.cjs TEMA carpeta desde hasta` (salta los cuadros que ya existen) o `=1.2,3.4` para segundos sueltos. Con 4 procesos tarda de 4 a 7 minutos por short (unos 10 los de más de un minuto).
 - Unir: `ffmpeg -framerate 30 -i carpeta/%04d.jpg -i mezcla.wav ...` (libx264, crf 18, bt709, aac 256k).
-- Cuidar: letras en y=1420 (lo importante entre 350 y 1350), marca en y=286; nombres `const` de arriba no se repiten entre archivos (si chocan, el archivo entero no carga); `encima` lleva numeros de brazo (0 o 1); cuerpos sin piernas solo si algo tapa el borde de abajo.
+- Cuidar: letras en y=1420 (lo importante entre 350 y 1350), marca arriba a la izquierda (y=286) y al centro (y=1152): `marca(K)` ya pone las dos; nombres `const` de arriba no se repiten entre archivos (si chocan, el archivo entero no carga); `encima` lleva numeros de brazo (0 o 1); cuerpos sin piernas solo si algo tapa el borde de abajo.
 
 ## Ayudantes (carpeta herramientas/)
 - `v2d.sh tema cols "t1,t2" salida.jpg [ancho]`: hoja con los segundos que se pidan, para revisar una escena sin filmarla.

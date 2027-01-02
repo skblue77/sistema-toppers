@@ -4,4 +4,6 @@ const SIN_MARCA='polilla paloma planta pez luna rana corazon hormigas recuerdo n
 const MARCA='@loqueteibaacontar';
 function marca(t){if(typeof FR=='undefined'||SIN_MARCA.includes(v))return;const k=ss(.05,.5,t)*(1-ss(45.1,45.5,t));if(k<=0)return;
   c.save();c.resetTransform();c.globalAlpha=k*.48;c.globalCompositeOperation='source-over';c.filter='none';c.textAlign='left';c.textBaseline='alphabetic';c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=7;
-  c.font='800 29px Montserrat';c.fillStyle='#fff';c.fillText(MARCA,52,286);c.restore()}
+  c.font='800 36px Montserrat';c.globalAlpha=k*.78;c.fillStyle='#fff';c.fillText(MARCA,52,286);
+  c.font='800 70px Montserrat';c.globalAlpha=k*.4;c.textAlign='center';c.fillText(MARCA,540,1177);   // la del centro: pipo, 1 ene, porque le roban los videos
+  c.restore()}

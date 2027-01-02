@@ -1,0 +1,7 @@
+# Marca @loqueteibaacontar en videos ya hechos (regla de pipo, 1 ene)
+Una arriba a la izquierda y otra al centro (60 % de la altura, encima de las letras y debajo de las caras), blanca y transparente.
+Los videos nuevos en 2D ya la traen desde `dos_d/motor2d.js` y los de «Sabias que» desde `sabias-que/motor/marca.js`. Los 3D y los viejos: con esto.
+1. Letra: pasar `dos_d/fuentes/montserrat-latin-800-normal.woff2` a `m800.ttf` con fontTools.
+2. `alinea.py video.mp4`: si el primer numero pasa de .8, ya trae la marca chica y el segundo es su tamano (29 o 31): usar ese mismo para que no salga doble. Si no, 36.
+3. `haz_marca.py marca36.png .40 .8 36 .6 70` (igual para 29 y 31).
+4. `pon.sh 0 entrada.mp4 CODIGO tamano veryfast 13 [nombre_del_entero]`: conserva el audio y el ritmo de cuadros, comprueba todo y deja piezas de 24 MB. Nuevos: `faster 14`.
