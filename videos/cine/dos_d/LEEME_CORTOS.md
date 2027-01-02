@@ -48,3 +48,8 @@ Revisar siempre: que ninguna mano o brazo salga suelto sin ser de nadie, que nad
 - Antes de tener voz: `herramientas/prueba_t.py carpeta tema` pone tiempos de mentira; `herramientas/v2d.sh tema 8 "$(python3 herramientas/tt.py tema | tail -1)" hoja.jpg 250` saca dos cuadros por escena; `herramientas/prueba_sonido.sh tema` prueba los sonidos.
 - `node herramientas/dup.js tema2d.js` avisa si un nombre ya existe en los archivos compartidos.
 - En los `_suena.py` no usar la variable `M` (es la mezcladora).
+
+### Enero, de la voz al archivo (2 ene)
+En la carpeta de trabajo (`obra/ene`): `elige.py carpeta…` compara las dos tomas de cada frase; `pone.py tema tema`; `mezcla.sh tema tema ESCENA` (la escena donde cae el segundo 37 de la cancion; que empiece antes del 37 para que suene desde el 0; empareja todo a -14.6 LUFS). En los de rayo: `FUERTE=rayo,fin CALLA=ojos,ojos+.5`.
+Se mira la hoja con los tiempos reales, se crea `tema/APROBADO` y `cola_ene.sh tema:SALIDA …` filma y arma uno tras otro (8 min cada uno) y borra los cuadros. Luego `revisa_uno.sh tema SALIDA`.
+En la hoja buscar SIEMPRE: brazos que terminan a media pantalla o entran por donde no hay nadie, antebrazos sin mano, letras palidas en cajas blancas (el brillo las lava: caja oscura) y cajas fuera de la zona de arriba.
