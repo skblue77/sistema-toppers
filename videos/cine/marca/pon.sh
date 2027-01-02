@@ -6,7 +6,7 @@ grep -q "^${c}_MARCA |" $B/hechos.txt 2>/dev/null && exit 0
 [ -s "$in" ] || { echo "NO EXISTE $in"; exit 1; }
 ffmpeg -v error -y -i "$in" -i $B/marca$t.png -filter_complex "[1]format=rgba,scale=out_color_matrix=bt709:out_range=tv,format=yuva444p[m];[0:v][m]overlay=format=yuv420:eof_action=repeat,format=yuv420p[v]" -map "[v]" -map 0:a -c:a copy -fps_mode passthrough -enc_time_base demux -c:v libx264 -preset $pr -crf $q -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart "$o" || { echo "FALLO $c"; exit 1; }
 cu(){ ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$1"; }
-e=$(ffmpeg -v error -i "$o" -f null - 2>&1 | head -3); a=$(cu "$in"); b=$(cu "$o")
+e=$(ffmpeg -v error -i "$o" -fps_mode passthrough -enc_time_base demux -f null - 2>&1 | head -3); a=$(cu "$in"); b=$(cu "$o")
 m1=$(ffmpeg -v error -i "$in" -map 0:a -c copy -f md5 -); m2=$(ffmpeg -v error -i "$o" -map 0:a -c copy -f md5 -)
 [ -z "$e" ] && [ "$a" = "$b" ] && [ "$m1" = "$m2" ] || { echo "REVISAR $c err=[$e] cuadros $a/$b audio $m1 $m2"; exit 1; }
 n=$(( ($(stat -c %s "$o")+23999999)/24000000 )); split -b 24000000 -d -a 1 "$o" $D/${c}_MARCA__
