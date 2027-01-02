@@ -40,3 +40,11 @@ Todos los shorts llevan su cancion, menos los de un personaje que pida otra y lo
 - En los sonidos, `aire(t,d,...,pico)`: `t` es el segundo del golpe más fuerte, no el inicio.
 
 Revisar siempre: que ninguna mano o brazo salga suelto sin ser de nadie, que nada tape una cara y que el subtítulo no tape lo importante.
+
+## Videos de enero 2027 (13)
+- Uno por archivo: `<tema>2d.js`, `../<tema>_suena.py` y `guiones_enero/<tema>/` (guion.json con la voz de cada línea, frases.txt con las letras por escena, une.json con las tomas elegidas, los silencios y las escenas mudas).
+- Piezas compartidas: `enero.js` (teléfono grande `celu`, mano `pulgarE`, mesa, casa de noche, persona invisible `quienV`).
+- Orden de trabajo: voces en `p2/NN_toma.wav` → `herramientas/pone.py carpeta tema` (une y saca tiempos) → `herramientas/mezcla.sh carpeta tema K` (K = escena donde cae el segundo 37 de la canción) → `herramientas/filma2d.sh tema` → `herramientas/arma2d.sh tema vN SALIDA` → `revisa.py`.
+- Antes de tener voz: `herramientas/prueba_t.py carpeta tema` pone tiempos de mentira; `herramientas/v2d.sh tema 8 "$(python3 herramientas/tt.py tema | tail -1)" hoja.jpg 250` saca dos cuadros por escena; `herramientas/prueba_sonido.sh tema` prueba los sonidos.
+- `node herramientas/dup.js tema2d.js` avisa si un nombre ya existe en los archivos compartidos.
+- En los `_suena.py` no usar la variable `M` (es la mezcladora).
