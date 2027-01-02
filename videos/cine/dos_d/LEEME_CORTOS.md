@@ -25,6 +25,13 @@ Con historia nueva, nunca estirando lo que ya hay. La versión larga termina en 
 4. Sonidos: en `../TEMA_suena.py`, lo nuevo va dentro de `if 'escena' in E`, así la versión corta sigue saliendo igual. La música entra cuando ya se le habla a la persona. Correr con `ESC50=carpeta_de_ESC-50/audio/`. Volumen final: cerca de -14 LUFS.
 5. Revisar con `v2d.sh`, filmar con la cola, hoja de movimiento, unir, oír y entregar.
 
+## La cancion de siempre (regla de pipo, 1 ene)
+Todos los shorts llevan su cancion, menos los de un personaje que pida otra y los largos de YouTube. `/mnt/project-files/material-serie/cancion_completa.mp4` (60 s).
+1. Mezcla sin musica, con los brillos afinados con ella: `CANCION=1 ESC50=... python3 ../TEMA_suena.py voz.wav tiempos.json base.wav sin`.
+2. `python3 ../pon_cancion.py base.wav voz.wav cancion.wav K salida.wav`: suena al 10 % desde el inicio y su segundo 37 cae en el segundo K del video. Escoger K entre 37 y 40, donde se habla de esa persona, para que entre completa.
+3. Cambiar solo el audio del mp4 (`-c:v copy`) y comparar con oye_mp4.py: si se pierden palabras, `APARTA=5.5`.
+4. Sacar tambien una version de 59 s o menos para YouTube.
+
 ## Trucos que costaron tiempo
 - `CEJ=-1;` al inicio de cada TEMA2d.js: cejas negativas son tristes y positivas enojadas. Sin esa línea las caras tristes parecen enojadas.
 - Para desvanecer a un personaje, pasar `a` en la luz (`quien(...,{...LUZ,a:1-o})`); `c.globalAlpha` no le hace nada.

@@ -6,8 +6,13 @@ T_=open(D+'/dos_d/largo_suena.py').read();sys.argv=['largo_suena.py','x','x']
 exec(T_[:T_.index('# 0 la cola')].replace('FIN=321.0','FIN=%r'%FIN_));AR=AR_
 def W_(frase,k=0,n=0):   # segundo en que se dice una palabra (k: cual de sus apariciones)
     q=[t for t,w in J['pal'] if w==frase];return q[k]
+TONO=1.
+if os.environ.get('CANCION'):   # va a llevar la cancion de pipo (Do menor / Mi bemol mayor, 22 centesimos arriba): los brillos y las luces se afinan con ella
+    TONO=1.073;_br=brillo
+    def brillo(t,g,b=880,s=0,nombre=''):_br(t,g,min((472.,630.,944.,1260.),key=lambda z:abs(np.log(z/b))),s,nombre)
 def madera(t,g,k=1.,s=0,nombre=''):A(modal(np.array([240,520,980,1720])*k,[.05,.035,.02,.01],[1,.7,.4,.25],.16,.5,s),t,g,.2*np.sin(s*2),small=-14,name=nombre)
-def luz_si(t,g=-12,k=1.,nombre=''):   # se prende una luz: clic, golpe suave y calor que sube
+def luz_si(t,g=-12,k=1.,nombre=''):
+    k=k*TONO   # se prende una luz: clic, golpe suave y calor que sube
     tic(t,g-1,.7*k);A(sub(.5,95*k,60,.03,.16,1.6,.3),t,g+1,small=-12);x=sum(a*np.sin(TAU*f*k*tt(1.5)) for f,a in((220,1),(330,.6),(440,.45),(660,.2)));A(norm(x*env(1.5,[(0,0),(.10,1),(.5,.45),(1.5,0)])),t,g-7,small=-10,name=nombre)
 def luz_no(t,d,g,nombre=''):q=tt(d);f=np.interp(q,[0,d],[330,110]);A(norm(np.sin(TAU*np.cumsum(f)/SR)*env(d,[(0,0),(.1,.6),(d*.6,1),(d,0)])),t,g,small=-10,name=nombre)
 def voz_nota(ev,prog,T,g,pan=0.,hi=None,lo=None):   # instrumento real ya puesto en su sitio, estereo
