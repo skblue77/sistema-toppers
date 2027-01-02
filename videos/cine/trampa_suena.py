@@ -31,7 +31,7 @@ a,b=e_['dije'],e_['visto'];resorte(a,-5,'¡zas!')
 for j in range(4):A(modal([1244*(1,1.19,1.5,1.33)[j]],[.16],[1],.3,0,j),a+.5+.14*j,-23,.4*(-1)**j,small=-8,name='estrellitas' if j==0 else '')
 # 6 visto
 a,b=e_['visto'],e_['ultima'];VV=S('visto','visto')-.12
-for j in range(4):pop(a+.05+.16*j,-17,1.1+.06*j,'mensajes' if j==0 else '')
+for j,z_ in enumerate((.10,.62,1.42,2.42)):pop(a+z_,-16,1.1+.06*j,'mensajes' if j==0 else '')
 golpe(VV,-12,-10,'visto',62);A(modal(np.array([740,555,1480]),[.5,.5,.15],[1,.7,.2],.9,.1,4),VV+.02,-16,small=-7)
 # 7 la lupa
 a,b=e_['ultima'],e_['chat'];UU=S('ultima','ultima')-.15;tela(a+.05,-17,11,'debajo de la cobija',.5);amb('crickets',a,b,-32,2200,7000,0,'',.1,.1);pop(UU,-13,.9,'2:47');aire(a+.4,.5,-22,500,2400,.3,12,'',.5)

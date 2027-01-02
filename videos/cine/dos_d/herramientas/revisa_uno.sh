@@ -11,7 +11,7 @@ import glob,os
 n=os.environ.get('WM','small')
 m=WhisperModel(n,compute_type='int8',cpu_threads=2)
 s=' '.join(a.text for a in m.transcribe(x,language='es',beam_size=5)[0])
-L=lambda z:re.findall(r'[a-záéíóúñü0-9]+',z.lower())
+import unicodedata as U;L=lambda z:re.findall(r'[a-z0-9]+',''.join(c for c in U.normalize('NFD',z.lower()) if not U.combining(c)))
 g=' '.join(a for _,a in json.load(open(f'/home/user/sistema-toppers/videos/cine/dos_d/tiempos/{t}.json'))['pal'])
 A,B=L(g),L(s);r=difflib.SequenceMatcher(None,A,B)
 print('OIDO',round(r.ratio(),3),[(A[a:b],B[c:d]) for o,a,b,c,d in r.get_opcodes() if o!='equal'])

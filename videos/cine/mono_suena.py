@@ -73,4 +73,6 @@ while t<P_-.3:latido(t,-14);t+=.8
 granos(P_+.05,P_+.5,-12,'abres la mano',14);aire(P_+.5,1.0,-13,350,4200,0,61,'sale',.8)
 for i in range(7):tela(P_+.3+.13*i,-19-i,62+i)
 for i,f in enumerate((315,397,472,630,794,944,1260)):A(modal([f,f*2],[1.3,.4],[1,.25],1.9,.02,i),P_+.12+.11*i,-15,.35*np.sin(i*2),small=-3,name='libre' if i==0 else '')
+aire(P_+1.95,.7,-14,500,5200,0,67,'sale al cielo',.5);amb('chirping_birds',P_+2.1,FIN_,-22,1200,8000,0,'cielo abierto',.3,.4)
+for i in range(9):tela(P_+2.15+.15*i,-21-.5*i,71+i)
 cierra(None,gan=float(os.environ.get('GAN','1.25')))

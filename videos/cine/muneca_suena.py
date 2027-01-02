@@ -47,7 +47,10 @@ for i in range(4):madera(a+.25+(CO-a-.3)*i/4,-17,1.3+.1*i,i,'los pedazos' if i==
 for i in range(5):A(modal([630*(1,1.26,1.5,2,2.52)[i],1260*(1,1.26,1.5,2,2.52)[i]],[1.0,.4],[1,.25],1.6,0,i),CO+.07*i,-13,.3*np.sin(i*2),small=-5,name='completo' if i==0 else '')
 latido(CO+.5,-13);latido(CO+1.25,-13)
 # 15 y tu
-a=e_['final'];F_=S('nombre','final')-.2;caja(a+.3,FIN_-.3,-25,'');aire(a+.1,.5,-18,500,2600,.3,22,'tu muñeca',.6)
+a=e_['final'];F_=S('nombre','final')-.2;
+for i_,n_m in enumerate(('Ana','Luis','Sofía','José','Camila')):
+    for q_ in range(len(n_m)):tic(F_+.30+.37*i_+.126*q_/len(n_m),-25,1.2+.05*(q_%3),.15)
+caja(a+.3,FIN_-.3,-25,'');aire(a+.1,.5,-18,500,2600,.3,22,'tu muñeca',.6)
 for i in range(int((FIN_-a-.8)/.83)):tic(a+.7+.83*i,-22,1.2)
 nombre_s(F_,-15,'que nombre')
 cierra(None,gan=float(os.environ.get('GAN','1.25')))
