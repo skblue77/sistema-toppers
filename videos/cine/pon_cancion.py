@@ -16,6 +16,9 @@ z=float(np.flatnonzero(e>.008)[-1]/SR);ini=d/SR
 CU=[(0,-20),(K-.9,-20),(K+.6,-4),(z+.1,-4),(z+.7,-1.5),(D+9,-1.5)]
 DU=np.interp(t,[K-.9,K+.6],[0,float(os.environ.get('APARTA','3.5'))]);g=db(np.interp(t,*zip(*CU)))*db(-DU*h)
 fa=np.interp(t,[ini,ini+(.5 if i<0 else .15)],[0,1])*(np.interp(t,[fin-1.6,fin],[1,0]) if fin<D-.05 else np.interp(t,[D-.9,D-.02],[1,0]))
+CA=os.environ.get('CALLA');FU=os.environ.get('FUERTE')   # "a,b" segundos: silencio de la cancion (un chiste) o tramo sin voz donde sube (el rayo)
+if FU:a_,b_=map(float,FU.split(','));g*=db(np.interp(t,[a_-.1,a_+.15,b_-.1,b_+.15],[0,2.6,2.6,0]))
+if CA:a_,b_=map(float,CA.split(','));g*=np.interp(t,[a_,a_+.07,b_,b_+.9],[1,0,0,1])
 m*=(g*fa)[:,None];f=lambda x,a,z_:sosfiltfilt(butter(2,[a,z_],'band',fs=SR,output='sos'),x,axis=0)
 m-=f(m,900,5500)*(.5*h*np.interp(t,[K-.9,K+.6],[.4,1]))[:,None]
 y=b+m;lim=db(-1.5);p=np.abs(y).max(1);w=int(.006*SR);r=np.minimum(1,lim/np.maximum(maximum_filter1d(p,2*w+1),1e-9));r=uniform_filter1d(r,w);y*=r[:,None];y=np.clip(y,-lim,lim)
